@@ -4,459 +4,335 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>APEX Motors | Giới thiệu siêu xe</title>
+    <link rel="icon" type="image/png" href="../images/logo.png">
     <link rel="stylesheet" href="../css/baikiemtra.css">
+    <script src="../js/scroll-effects.js" defer></script>
 </head>
 <body>
-    <header class="header">
-        <nav class="menu">
+    <audio id="am-thanh-dong-co" preload="auto" aria-hidden="true">
+        <source src="../audio/lamborghini-v12-engine.mp3" type="audio/mpeg">
+    </audio>
+    <dialog class="man-chao" id="man-chao" aria-labelledby="tieu-de-chao-mung" aria-describedby="mo-ta-man-chao">
+        <div class="khung-canh-man-chao" aria-hidden="true">
+            <div class="duong-trong-man-chao"></div>
+            <div class="vet-toc-do-man-chao"><span></span><span></span><span></span></div>
+            <img class="xe-trong-man-chao" src="../images/lamborghini-welcome.png" alt="">
+        </div>
+        <div class="noi-dung-man-chao">
+            <div class="logo-man-chao" aria-label="APEX Motors">
+                <span>APEX</span>
+                <small>MOTORS</small>
+            </div>
+            <div class="gioi-thieu-man-chao">
+                <p class="nhan-de-muc"><span class="den-trang-thai-man-chao"></span> APEX MOTORS · V12 EXPERIENCE</p>
+                <h2 id="tieu-de-chao-mung">Chào mừng đến với<br><span>APEX Motors</span></h2>
+                <p id="mo-ta-man-chao">Khám phá thiết kế, công nghệ và hiệu năng của những cỗ máy tốc độ đặc biệt.</p>
+                <button class="nut-vao-trang" id="nut-vao-trang" type="button">
+                    <span class="noi-dung-nut-vao">
+                        <small>BẮT ĐẦU KHÁM PHÁ</small>
+                        <strong id="nhan-nut-vao-trang">VÀO APEX MOTORS</strong>
+                    </span>
+                    <span class="mui-ten-vao-trang" aria-hidden="true">↗</span>
+                </button>
+                <div class="cac-nut-man-chao">
+                    <button class="nut-phu-man-chao" id="nut-bo-qua-man-chao" type="button">BỎ QUA GIỚI THIỆU</button>
+                    <button class="nut-phu-man-chao" id="nut-tat-bat-am-thanh" type="button" aria-pressed="false">TẮT ÂM THANH</button>
+                </div>
+            </div>
+            <p class="nguon-am-thanh">Âm thanh Lamborghini V12:
+                <a href="https://freesound.org/people/cheesepuff/sounds/112076/" target="_blank" rel="noopener noreferrer">“lambo rev” · cheesepuff</a>
+                · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a>
+            </p>
+        </div>
+    </dialog>
+
+    <header class="dau-trang">
+        <nav class="thanh-dieu-huong">
             <a class="logo" href="index.html">
                 <img src="../images/logo.png" alt="Logo APEX MOTORS">
-                <span class="logo-copy">
+                <span class="chu-logo">
                     <strong>APEX</strong>
                     <small>MOTORS</small>
                 </span>
             </a>
 
-            <ul class="menu-list">
-                <li><a class="active" href="index.html">Trang chủ</a></li>
+            <ul class="danh-sach-dieu-huong">
+                <li><a class="dang-chon" href="index.html">Trang chủ</a></li>
                 <li><a href="gioithieu.html">Giới thiệu</a></li>
                 <li><a href="sanpham.html">Sản phẩm nổi bật</a></li>
-                <li><a href="#bo-suu-tap">Các mẫu xe</a></li>
+                <li><a href="sanpham.html">Các mẫu xe</a></li>
                 <li><a href="lienhe.html">Liên hệ</a></li>
-                <li><a class="menu-favorites" id="pinnedLink" href="#bo-suu-tap" aria-label="Xe đã ghim, 0 xe">Xe đã ghim <span id="pinnedCount">0</span></a></li>
+                <li><a class="lien-ket-xe-ghim" id="lien-ket-xe-da-ghim" href="index.html?favorites=1#bo-suu-tap" aria-label="Xe đã ghim, 0 xe"><span class="chu-lien-ket-xe-ghim">Xe đã ghim</span><span id="so-xe-da-ghim">0</span></a></li>
+                <li class="muc-chon-ngon-ngu">
+                    <label class="nhan-chon-ngon-ngu" for="chon-ngon-ngu">Ngôn ngữ</label>
+                    <select class="chon-ngon-ngu" id="chon-ngon-ngu" aria-label="Chọn ngôn ngữ">
+                        <option value="vi">Tiếng Việt</option>
+                        <option value="en">English</option>
+                        <option value="ja">日本語</option>
+                        <option value="zh">简体中文</option>
+                        <option value="ko">한국어</option>
+                        <option value="fr">Français</option>
+                        <option value="es">Español</option>
+                    </select>
+                </li>
             </ul>
         </nav>
     </header>
 
-    <main class="content" id="goi-y">
-        <section class="hero-banner" aria-label="Các siêu xe nổi bật">
-            <div class="hero-slides" id="heroSlides" aria-live="polite">
-                <article class="hero-slide active">
+    <main class="noi-dung-trang" id="goi-y">
+        <section class="banner-xe" aria-label="Các siêu xe nổi bật">
+            <div class="danh-sach-trinh-chieu" id="danh-sach-banner-xe" aria-live="polite">
+                <a class="anh-trinh-chieu dang-chon" href="#bo-suu-tap" data-car="777" aria-label="Xem thông số xe 777 Hypercar">
                     <img src="../images/777-hypercar-325.jpg" alt="777 Hypercar màu bạc và vàng">
-                    <div class="hero-copy">
-                        <p class="eyebrow">SIÊU XE NỔI BẬT · 01</p>
+                    <div class="noi-dung-banner">
+                        <p class="nhan-de-muc">SIÊU XE NỔI BẬT · 01</p>
                         <h1>777<br>Hypercar</h1>
-                        <p>Siêu xe đường đua nổi bật với tạo hình đầy khí chất.</p>
+                        <p>Mẫu hypercar chế tạo dành riêng cho đường đua, nổi bật với thiết kế khí động học và tập trung vào trải nghiệm lái hiệu năng cao.</p>
+                        <span class="nut-chi-tiet-banner">XEM THÔNG SỐ <span aria-hidden="true">↗</span></span>
                     </div>
-                </article>
-                <article class="hero-slide">
+                </a>
+                <a class="anh-trinh-chieu" href="#bo-suu-tap" data-car="tourbillon" aria-label="Xem thông số xe Bugatti Tourbillon">
                     <img src="../images/tourbillon-preview.jpg" alt="Bugatti Tourbillon trên nền tối">
-                    <div class="hero-copy">
-                        <p class="eyebrow">SIÊU XE NỔI BẬT · 02</p>
-                        <h1>Bugatti<br>Tourbillon</h1>
-                        <p>Động cơ V16 kết hợp hệ truyền động hybrid thế hệ mới.</p>
+                    <div class="noi-dung-banner">
+                        <p class="nhan-de-muc">SIÊU XE NỔI BẬT · 02</p>
+                        <h2>Bugatti<br>Tourbillon</h2>
+                        <p>Bugatti Tourbillon kết hợp động cơ V16 hút khí tự nhiên với ba mô-tơ điện, tạo nên hệ truyền động hybrid thế hệ mới.</p>
+                        <span class="nut-chi-tiet-banner">XEM THÔNG SỐ <span aria-hidden="true">↗</span></span>
                     </div>
-                </article>
-                <article class="hero-slide">
-                    <img src="../images/Lamborghini Aventador SVJ (LP770-4)1.jpg" alt="Lamborghini Aventador SVJ nhìn từ phía trước">
-                    <div class="hero-copy">
-                        <p class="eyebrow">SIÊU XE NỔI BẬT · 03</p>
-                        <h1>Lamborghini<br>Aventador SVJ</h1>
-                        <p>V12 770 mã lực, dáng xe khí động học đậm chất đường đua.</p>
+                </a>
+                <a class="anh-trinh-chieu" href="#bo-suu-tap" data-car="aventador" aria-label="Xem thông số xe Lamborghini Aventador SVJ">
+                    <img src="../images/aventador-svj-1.jpg" alt="Lamborghini Aventador SVJ nhìn từ phía trước">
+                    <div class="noi-dung-banner">
+                        <p class="nhan-de-muc">SIÊU XE NỔI BẬT · 03</p>
+                        <h2>Lamborghini<br>Aventador SVJ</h2>
+                        <p>Động cơ V12 công suất 770 mã lực, hệ dẫn động bốn bánh và thiết kế khí động học đậm chất đường đua.</p>
+                        <span class="nut-chi-tiet-banner">XEM THÔNG SỐ <span aria-hidden="true">↗</span></span>
                     </div>
-                </article>
-                <article class="hero-slide">
-                    <img src="../images/Lamborghini Veneno Roadster (2).jpg" alt="Lamborghini Veneno Roadster nhìn từ phía trước">
-                    <div class="hero-copy">
-                        <p class="eyebrow">SIÊU XE NỔI BẬT · 04</p>
-                        <h1>Lamborghini<br>Veneno Roadster</h1>
-                        <p>Roadster V12 giới hạn với thiết kế khí động học táo bạo.</p>
+                </a>
+                <a class="anh-trinh-chieu" href="#bo-suu-tap" data-car="veneno" aria-label="Xem thông số xe Lamborghini Veneno Roadster">
+                    <img src="../images/veneno-roadster-1.jpg" alt="Lamborghini Veneno Roadster nhìn từ phía trước">
+                    <div class="noi-dung-banner">
+                        <p class="nhan-de-muc">SIÊU XE NỔI BẬT · 04</p>
+                        <h2>Lamborghini<br>Veneno Roadster</h2>
+                        <p>Phiên bản roadster V12 cực hiếm, gây ấn tượng với những đường nét khí động học táo bạo và khác biệt.</p>
+                        <span class="nut-chi-tiet-banner">XEM THÔNG SỐ <span aria-hidden="true">↗</span></span>
                     </div>
-                </article>
-                <article class="hero-slide">
-                    <img src="../images/mclaren-solus-gt-gia-xe-2023-motosaigon-13.jpg" alt="McLaren Solus GT nhìn ngang trên đường đua">
-                    <div class="hero-copy">
-                        <p class="eyebrow">SIÊU XE NỔI BẬT · 05</p>
-                        <h1>McLaren<br>Solus GT</h1>
-                        <p>Hypercar đường đua một chỗ ngồi với động cơ V10 hút khí tự nhiên.</p>
+                </a>
+                <a class="anh-trinh-chieu" href="#bo-suu-tap" data-car="mclaren-solus" aria-label="Xem thông số xe McLaren Solus GT">
+                    <img src="../images/mclaren-solus-2.jpg" alt="McLaren Solus GT nhìn ngang trên đường đua">
+                    <div class="noi-dung-banner">
+                        <p class="nhan-de-muc">SIÊU XE NỔI BẬT · 05</p>
+                        <h2>McLaren<br>Solus GT</h2>
+                        <p>Hypercar một chỗ ngồi dành riêng cho đường đua, sử dụng động cơ V10 hút khí tự nhiên và hộp số tuần tự.</p>
+                        <span class="nut-chi-tiet-banner">XEM THÔNG SỐ <span aria-hidden="true">↗</span></span>
                     </div>
-                </article>
-                <article class="hero-slide">
+                </a>
+                <a class="anh-trinh-chieu" href="#bo-suu-tap" data-car="bugatti-mistral" aria-label="Xem thông số xe Bugatti W16 Mistral">
                     <img src="../images/bugatti-mistral-front.jpg" alt="Bugatti W16 Mistral Sur Mesure nhìn từ phía trước">
-                    <div class="hero-copy">
-                        <p class="eyebrow">SIÊU XE NỔI BẬT · 06</p>
-                        <h1>Bugatti<br>W16 Mistral</h1>
-                        <p>Roadster W16 mạnh mẽ với cấu hình cá nhân hóa Sur Mesure.</p>
+                    <div class="noi-dung-banner">
+                        <p class="nhan-de-muc">SIÊU XE NỔI BẬT · 06</p>
+                        <h2>Bugatti<br>W16 Mistral</h2>
+                        <p>Roadster W16 thuộc dòng xe giới hạn của Bugatti, sở hữu cấu hình cá nhân hóa Sur Mesure trong hình ảnh.</p>
+                        <span class="nut-chi-tiet-banner">XEM THÔNG SỐ <span aria-hidden="true">↗</span></span>
                     </div>
-                </article>
-                <article class="hero-slide">
-                    <img src="../images/xedoisong_5_million_euro_hypercar_pagani_huayra_imola_of_oleg_egorov_topcar_design_h7_zusq.jpg" alt="Pagani Huayra Imola màu đen cam với cửa mở">
-                    <div class="hero-copy">
-                        <p class="eyebrow">SIÊU XE NỔI BẬT · 07</p>
-                        <h1>Pagani<br>Huayra Imola</h1>
-                        <p>Phiên bản Huayra hiệu năng cao, sản xuất giới hạn chỉ 5 chiếc.</p>
+                </a>
+                <a class="anh-trinh-chieu" href="#bo-suu-tap" data-car="pagani-imola" aria-label="Xem thông số xe Pagani Huayra Imola">
+                    <img src="../images/pagani-imola-4.jpg" alt="Pagani Huayra Imola màu đen cam với cửa mở">
+                    <div class="noi-dung-banner">
+                        <p class="nhan-de-muc">SIÊU XE NỔI BẬT · 07</p>
+                        <h2>Pagani<br>Huayra Imola</h2>
+                        <p>Phiên bản hiệu năng cao của Huayra với động cơ V12 tăng áp kép, thiết kế khí động học riêng và số lượng chỉ 5 chiếc.</p>
+                        <span class="nut-chi-tiet-banner">XEM THÔNG SỐ <span aria-hidden="true">↗</span></span>
                     </div>
-                </article>
+                </a>
             </div>
-            <div class="hero-controls">
-                <button class="hero-arrow" id="heroPrevious" type="button" aria-label="Xe trước">←</button>
-                <span id="heroCounter" aria-live="polite">01 / 07</span>
-                <button class="hero-arrow" id="heroNext" type="button" aria-label="Xe tiếp theo">→</button>
+            <div class="dieu-khien-banner">
+                <button class="nut-chuyen-banner" id="nut-banner-truoc" type="button" aria-label="Xe trước">←</button>
+                <span id="so-thu-tu-banner" aria-live="polite">01 / 07</span>
+                <button class="nut-chuyen-banner" id="nut-banner-tiep" type="button" aria-label="Xe tiếp theo">→</button>
             </div>
         </section>
 
-        <section class="search-section">
-            <h1>Bạn đang tìm siêu xe nào?</h1>
-            <p class="section-description">Chọn hãng xe và nhập khoảng ngân sách để xem các gợi ý phù hợp.</p>
-
-            <form class="search-form" id="brandForm">
-                <div class="form-field">
-                    <label for="brandSelect">Hãng xe</label>
-                    <select id="brandSelect">
-                        <option value="Tất cả">Tất cả hãng xe</option>
-                        <option value="Lamborghini">Lamborghini</option>
-                        <option value="Ferrari">Ferrari</option>
-                        <option value="Bugatti">Bugatti</option>
-                        <option value="Pagani">Pagani</option>
-                        <option value="McLaren">McLaren</option>
-                        <option value="Porsche">Porsche</option>
-                    </select>
-                </div>
-                <div class="form-field">
-                    <label for="minPrice">Giá từ (tỷ đồng)</label>
-                    <input type="number" id="minPrice" min="0" placeholder="Ví dụ: 10">
-                </div>
-                <div class="form-field">
-                    <label for="maxPrice">Đến (tỷ đồng)</label>
-                    <input type="number" id="maxPrice" min="0" placeholder="Ví dụ: 50">
-                </div>
-                <button class="search-button" type="submit">Gợi ý hãng xe</button>
-            </form>
-
-            <p class="price-note">Khoảng giá dưới đây chỉ mang tính tham khảo; giá thực tế thay đổi theo mẫu xe, phiên bản và thuế.</p>
-
-            <div class="suggestions">
-                <div class="suggestions-heading">
-                    <h2>Các hãng siêu xe nổi tiếng</h2>
-                    <p>Chọn một hãng để đưa vào ô tìm kiếm.</p>
-                </div>
-                <div class="brand-list">
-                    <button class="brand-card" type="button" data-brand="Lamborghini">
-                        <strong>Lamborghini</strong>
-                        <span>Thiết kế táo bạo · khoảng 15–50 tỷ</span>
-                    </button>
-                    <button class="brand-card" type="button" data-brand="Ferrari">
-                        <strong>Ferrari</strong>
-                        <span>Thể thao Ý · khoảng 15–60 tỷ</span>
-                    </button>
-                    <button class="brand-card" type="button" data-brand="Bugatti">
-                        <strong>Bugatti</strong>
-                        <span>Hiệu suất cực cao · khoảng 80 tỷ trở lên</span>
-                    </button>
-                    <button class="brand-card" type="button" data-brand="Pagani">
-                        <strong>Pagani</strong>
-                        <span>Hypercar thủ công · mẫu giới hạn</span>
-                    </button>
-                    <button class="brand-card" type="button" data-brand="McLaren">
-                        <strong>McLaren</strong>
-                        <span>Công nghệ đường đua · khoảng 15–35 tỷ</span>
-                    </button>
-                    <button class="brand-card" type="button" data-brand="Porsche">
-                        <strong>Porsche</strong>
-                        <span>Thể thao đa dụng · khoảng 8–25 tỷ</span>
-                    </button>
-                </div>
+        <section class="bo-suu-tap" id="bo-suu-tap" aria-labelledby="tieu-de-bo-suu-tap">
+            <div class="tieu-de-bo-suu-tap">
+                <p class="nhan-de-muc">APEX MOTORS · SIÊU XE</p>
+                <h2 id="tieu-de-bo-suu-tap">Ba cỗ máy tiêu biểu</h2>
+                <p>Đây là trang giới thiệu thông tin và hình ảnh siêu xe, không phải cửa hàng bán xe. Chọn một mẫu để xem thông số; mở trang sản phẩm để khám phá đủ bảy mẫu xe.</p>
             </div>
-
-            <div class="recommendation" id="recommendation" aria-live="polite">
-                Nhập khoảng giá rồi nhấn “Gợi ý hãng xe” để xem kết quả.
-            </div>
-        </section>
-
-        <section class="about-section" id="gioi-thieu" aria-labelledby="aboutTitle">
-            <div class="about-copy">
-                <p class="eyebrow">VỀ APEX MOTORS</p>
-                <h2 id="aboutTitle">Nơi khám phá những cỗ máy đặc biệt.</h2>
-                <p>APEX Motors giúp bạn khám phá các mẫu siêu xe qua hình ảnh nhiều góc, thông số nổi bật và giá tham khảo. Chọn mẫu xe yêu thích rồi gửi đăng ký để được tư vấn theo nhu cầu.</p>
-                <a class="about-link" href="#bo-suu-tap">XEM CÁC MẪU XE <span aria-hidden="true">↘</span></a>
-            </div>
-            <div class="about-highlights" aria-label="Điểm nổi bật">
-                <div><strong>4 GÓC</strong><span>Chọn góc nhìn xe</span></div>
-                <div><strong>THÔNG SỐ</strong><span>Thông tin tham khảo</span></div>
-                <div><strong>MIỄN PHÍ</strong><span>Đăng ký tư vấn</span></div>
-            </div>
-        </section>
-
-        <section class="cars-section" id="bo-suu-tap">
-            <div class="cars-heading">
-                <p class="eyebrow">APEX MOTORS · SIÊU XE</p>
-                <h2>Những mẫu xe nổi bật</h2>
-                <p>Chọn xe để xem hình ảnh nhiều góc, thông số và giá tham khảo; ghim những mẫu bạn yêu thích.</p>
-                <p class="sales-rate-note">Giá quy đổi tham khảo: 1 EUR ≈ 1,08 USD · 1 USD ≈ 26.000 ₫. Giá xe có thể thay đổi theo phiên bản, thuế và thị trường.</p>
-            </div>
-
-            <div class="cars-grid">
-                <article class="car-card car-card-spin" id="car-777" data-car="777">
-                    <div class="spin-viewer" id="carSpinViewer" tabindex="0" role="button"
-                         aria-label="Mở thông tin và xem các góc của 777 Hypercar">
-                        <div class="spin-glow"></div>
-                        <img id="spinCarImage" src="../images/777-view-01.png" alt="777 Hypercar, góc nhìn phía trước" draggable="false">
-                        <span class="spin-prompt">NHẤN ĐỂ XEM CÁC GÓC</span>
+            <div class="luoi-xe">
+                <p class="thong-bao-chua-ghim" id="thong-bao-chua-co-xe-ghim" role="status" hidden>Chưa có xe được ghim. Hãy chọn “Ghim xe” ở mẫu bạn yêu thích.</p>
+                <article class="the-xe the-xe-xoay" id="xe-777" data-car="777">
+                    <div class="khung-xem-xe-xoay" id="khung-xem-xe-777" tabindex="0" role="button" aria-label="Mở thông tin và xem các góc của 777 Hypercar">
+                        <div class="anh-sang-xoay"></div>
+                        <img id="anh-xe-777" src="../images/777-view-01.png" alt="777 Hypercar, góc nhìn phía trước" draggable="false">
+                        <span class="goi-y-xoay-xe">NHẤN ĐỂ XEM CÁC GÓC</span>
                     </div>
-                    <div class="car-caption">
-                        <p>HYPERCAR · TRACK FOCUSED</p>
+                    <div class="thong-tin-xe">
+                        <p>777 MOTORS · TRACK-ONLY</p>
                         <h3>777 Hypercar</h3>
-                        <button class="car-details-trigger" type="button" data-car="777">XEM THÔNG SỐ <span>↗</span></button>
+                        <p class="mo-ta-xe">Hypercar đường đua chỉ sản xuất bảy chiếc, kết hợp động cơ V8 hút khí tự nhiên với khí động học của Dallara.</p>
+                        <button class="nut-xem-chi-tiet-xe" type="button" data-car="777">XEM THÔNG SỐ <span>↗</span></button>
                     </div>
                 </article>
-
-                <article class="car-card" id="car-tourbillon" data-car="tourbillon">
-                    <button class="car-photo car-photo-video" type="button" aria-label="Xem các góc của Bugatti Tourbillon" data-car="tourbillon">
+                <article class="the-xe" id="xe-tourbillon" data-car="tourbillon">
+                    <button class="anh-xe anh-xe-nhieu-goc" type="button" aria-label="Xem các góc của Bugatti Tourbillon" data-car="tourbillon">
                         <img src="../images/tourbillon-preview.jpg" alt="Bugatti Tourbillon trên nền tối">
-                        <span class="video-car-badge">XEM 4 GÓC · TOURBILLON</span>
+                        <span class="nhan-goc-xe">V16 HYBRID</span>
                     </button>
-                    <div class="car-caption">
+                    <div class="thong-tin-xe">
                         <p>BUGATTI · V16 HYBRID</p>
                         <h3>Tourbillon</h3>
-                        <button class="car-details-trigger" type="button" data-car="tourbillon">XEM THÔNG SỐ <span>↗</span></button>
+                        <p class="mo-ta-xe">Thế hệ Bugatti mới kết hợp động cơ V16 hút khí tự nhiên và ba mô-tơ điện.</p>
+                        <button class="nut-xem-chi-tiet-xe" type="button" data-car="tourbillon">XEM THÔNG SỐ <span>↗</span></button>
                     </div>
                 </article>
-
-                <article class="car-card" id="car-bugatti-mistral" data-car="bugatti-mistral">
-                    <button class="car-photo car-photo-video" type="button" aria-label="Xem các góc và khoang lái của Bugatti W16 Mistral" data-car="bugatti-mistral">
-                        <img src="../images/bugatti-mistral-front.jpg" alt="Bugatti W16 Mistral Sur Mesure nhìn từ phía trước">
-                        <span class="video-car-badge">XEM 3 GÓC & KHOANG LÁI · W16 MISTRAL</span>
+                <article class="the-xe" id="xe-aventador" data-car="aventador">
+                    <button class="anh-xe anh-xe-nhieu-goc" type="button" aria-label="Xem các góc của Lamborghini Aventador SVJ" data-car="aventador">
+                        <img src="../images/aventador-svj-1.jpg" alt="Lamborghini Aventador SVJ nhìn từ phía trước">
+                        <span class="nhan-goc-xe">V12 · 770 CV</span>
                     </button>
-                    <div class="car-caption">
-                        <p>BUGATTI · W16 ROADSTER · SUR MESURE</p>
-                        <h3>W16 Mistral</h3>
-                        <button class="car-details-trigger" type="button" data-car="bugatti-mistral">XEM THÔNG SỐ <span>↗</span></button>
-                    </div>
-                </article>
-
-                <article class="car-card" id="car-pagani-imola" data-car="pagani-imola">
-                    <button class="car-photo car-photo-video" type="button" aria-label="Xem bốn góc của Pagani Huayra Imola" data-car="pagani-imola">
-                        <img src="../images/xedoisong_5_million_euro_hypercar_pagani_huayra_imola_of_oleg_egorov_topcar_design_h7_zusq.jpg" alt="Pagani Huayra Imola màu đen cam nhìn chéo phía trước">
-                        <span class="video-car-badge">XEM 4 GÓC · HUAYRA IMOLA</span>
-                    </button>
-                    <div class="car-caption">
-                        <p>PAGANI · V12 TWIN-TURBO</p>
-                        <h3>Huayra Imola</h3>
-                        <button class="car-details-trigger" type="button" data-car="pagani-imola">XEM THÔNG SỐ <span>↗</span></button>
-                    </div>
-                </article>
-
-                <article class="car-card" id="car-aventador" data-car="aventador">
-                    <button class="car-photo car-photo-video" type="button" aria-label="Xem bốn góc của Lamborghini Aventador SVJ" data-car="aventador">
-                        <img src="../images/Lamborghini Aventador SVJ (LP770-4)1.jpg" alt="Lamborghini Aventador SVJ nhìn từ phía trước">
-                        <span class="video-car-badge">XEM 4 GÓC · AVENTADOR SVJ</span>
-                    </button>
-                    <div class="car-caption">
+                    <div class="thong-tin-xe">
                         <p>LAMBORGHINI · V12</p>
-                        <h3>Aventador SVJ (LP770-4)</h3>
-                        <button class="car-details-trigger" type="button" data-car="aventador">XEM THÔNG SỐ <span>↗</span></button>
-                    </div>
-                </article>
-
-                <article class="car-card" id="car-veneno" data-car="veneno">
-                    <button class="car-photo car-photo-video" type="button" aria-label="Xem bốn góc của Lamborghini Veneno Roadster" data-car="veneno">
-                        <img src="../images/Lamborghini Veneno Roadster (2).jpg" alt="Lamborghini Veneno Roadster nhìn từ phía trước">
-                        <span class="video-car-badge">XEM 4 GÓC · VENENO ROADSTER</span>
-                    </button>
-                    <div class="car-caption">
-                        <p>LAMBORGHINI · V12 ROADSTER</p>
-                        <h3>Veneno Roadster</h3>
-                        <button class="car-details-trigger" type="button" data-car="veneno">XEM THÔNG SỐ <span>↗</span></button>
-                    </div>
-                </article>
-
-                <article class="car-card" id="car-mclaren-solus" data-car="mclaren-solus">
-                    <button class="car-photo car-photo-video" type="button" aria-label="Xem bốn góc của McLaren Solus GT" data-car="mclaren-solus">
-                        <img src="../images/mclaren-solus-gt-gia-xe-2023-motosaigon-11.jpg" alt="McLaren Solus GT nhìn từ phía trước">
-                        <span class="video-car-badge">XEM 4 GÓC · SOLUS GT</span>
-                    </button>
-                    <div class="car-caption">
-                        <p>MCLAREN · V10 TRACK-ONLY</p>
-                        <h3>Solus GT</h3>
-                        <button class="car-details-trigger" type="button" data-car="mclaren-solus">XEM THÔNG SỐ <span>↗</span></button>
+                        <h3>Aventador SVJ</h3>
+                        <p class="mo-ta-xe">Siêu xe V12 với hệ thống khí động học chủ động ALA 2.0 và dẫn động bốn bánh.</p>
+                        <button class="nut-xem-chi-tiet-xe" type="button" data-car="aventador">XEM THÔNG SỐ <span>↗</span></button>
                     </div>
                 </article>
             </div>
-        </section>
-
-        <section class="consultation-section" id="consultation" aria-labelledby="consultationTitle" tabindex="-1">
-            <div class="consultation-layout">
-                <div class="consultation-copy">
-                    <p class="eyebrow">APEX MOTORS · TƯ VẤN RIÊNG</p>
-                    <h2 id="consultationTitle">Tìm chiếc xe<br><span>đúng chất riêng.</span></h2>
-                    <p>Để lại thông tin, đội ngũ tư vấn sẽ giúp bạn chọn dòng xe và mẫu xe phù hợp.</p>
-                    <div class="consultation-promise">
-                        <strong>MIỄN PHÍ</strong>
-                        <span>Tư vấn theo nhu cầu và khu vực của bạn</span>
-                    </div>
-                </div>
-
-                <form class="consultation-form" id="consultationForm">
-                    <h3>Đăng ký tư vấn miễn phí</h3>
-                    <p class="consultation-form-intro">Điền thông tin để bắt đầu lựa chọn siêu xe.</p>
-                    <div class="consultation-fields">
-                        <label for="consultationName">Họ và tên
-                            <input id="consultationName" name="name" autocomplete="name" placeholder="Tên của bạn" required>
-                        </label>
-                        <label for="consultationPhone">Số điện thoại
-                            <input id="consultationPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Số điện thoại liên hệ" required>
-                        </label>
-                        <label for="consultationLine">Dòng xe quan tâm
-                            <select id="consultationLine" name="line" required>
-                                <option value="" selected disabled>Chọn dòng xe</option>
-                                <option value="McLaren">McLaren</option>
-                                <option value="Lamborghini">Lamborghini</option>
-                                <option value="Bugatti">Bugatti</option>
-                                <option value="Pagani">Pagani</option>
-                                <option value="Hypercar đường đua">Hypercar đường đua</option>
-                                <option value="Chưa xác định">Chưa xác định</option>
-                            </select>
-                        </label>
-                        <label for="consultationRegion">Khu vực
-                            <select id="consultationRegion" name="region" required>
-                                <option value="" selected disabled>Chọn khu vực</option>
-                                <option value="Miền Bắc">Miền Bắc</option>
-                                <option value="Miền Trung">Miền Trung</option>
-                                <option value="Miền Nam">Miền Nam</option>
-                                <option value="Khác">Khác / nước ngoài</option>
-                            </select>
-                        </label>
-                        <label class="consultation-field-wide" for="consultationProduct">Sản phẩm quan tâm
-                            <select id="consultationProduct" name="product" required>
-                                <option value="" selected disabled>Chọn mẫu xe</option>
-                                <option value="777 Hypercar">777 Hypercar</option>
-                                <option value="Bugatti Tourbillon">Bugatti Tourbillon</option>
-                                <option value="Bugatti W16 Mistral Sur Mesure">Bugatti W16 Mistral Sur Mesure</option>
-                                <option value="Pagani Huayra Imola">Pagani Huayra Imola</option>
-                                <option value="McLaren Solus GT">McLaren Solus GT</option>
-                                <option value="Lamborghini Aventador SVJ">Lamborghini Aventador SVJ</option>
-                                <option value="Lamborghini Veneno Roadster">Lamborghini Veneno Roadster</option>
-                                <option value="Chưa xác định">Chưa xác định</option>
-                            </select>
-                        </label>
-                    </div>
-                    <button class="consultation-submit" type="submit">ĐĂNG KÝ TƯ VẤN MIỄN PHÍ <span aria-hidden="true">↗</span></button>
-                    <p class="consultation-demo-note">Bản demo: thông tin chưa được lưu hoặc gửi đến cửa hàng.</p>
-                    <p class="consultation-status" id="consultationStatus" role="status" aria-live="polite"></p>
-                </form>
-            </div>
+            <a class="nut-lien-ket-gioi-thieu" href="sanpham.html">XEM TOÀN BỘ 7 MẪU XE <span aria-hidden="true">↗</span></a>
         </section>
     </main>
 
-    <footer class="contact-footer" id="lien-he" aria-labelledby="contactTitle">
-        <div class="contact-footer-inner">
-            <div class="contact-info">
-                <p class="eyebrow">APEX MOTORS · LIÊN HỆ</p>
-                <h2 id="contactTitle">Kết nối với chúng tôi</h2>
-                <p class="contact-intro">Liên hệ để hỏi thêm thông tin về xe hoặc đăng ký tư vấn miễn phí.</p>
-                <address class="contact-details">
+    <footer class="chan-trang-lien-he" id="lien-he" aria-labelledby="tieu-de-lien-he">
+        <div class="chan-trang-noi-dung">
+            <div class="lien-he-noi-dung">
+                <p class="nhan-de-muc">APEX MOTORS · LIÊN HỆ</p>
+                <h2 id="tieu-de-lien-he">Kết nối với chúng tôi</h2>
+                <p class="mo-ta-lien-he">Liên hệ nếu bạn muốn trao đổi về nội dung giới thiệu siêu xe trên website.</p>
+                <address class="thong-tin-lien-he">
                     <a href="tel:0365353455"><span aria-hidden="true">☎</span><span>0365353455</span></a>
                     <a href="mailto:ln7504023@gmail.com"><span aria-hidden="true">✉</span><span>ln7504023@gmail.com</span></a>
-                    <a href="https://zalo.me/0365353455" target="_blank" rel="noopener noreferrer"><span class="contact-zalo-mark" aria-hidden="true">Zalo</span><span>Nhắn tin qua Zalo</span></a>
-                    <a href="https://www.facebook.com/share/1EembGBRPw/" target="_blank" rel="noopener noreferrer"><span class="contact-facebook-mark" aria-hidden="true">f</span><span>Facebook</span></a>
-                    <p class="contact-address"><span aria-hidden="true">⌖</span><span>Tổ 42, ấp Vườn Dừa, Phước Tân, Đồng Nai</span></p>
+                    <a href="https://zalo.me/0365353455" target="_blank" rel="noopener noreferrer"><span class="bieu-tuong-zalo" aria-hidden="true">Zalo</span><span>Nhắn tin qua Zalo</span></a>
+                    <a href="https://www.facebook.com/share/1EembGBRPw/" target="_blank" rel="noopener noreferrer"><span class="bieu-tuong-facebook" aria-hidden="true">f</span><span>Facebook</span></a>
+                    <p class="dia-chi-lien-he"><span aria-hidden="true">⌖</span><span>Đồng Nai</span></p>
                 </address>
             </div>
-            <a class="contact-map" href="https://www.google.com/maps/search/?api=1&amp;query=To+42+ap+Vuon+Dua+Phuoc+Tan+Dong+Nai" target="_blank" rel="noopener noreferrer" aria-label="Mở bản đồ khu vực Tổ 42, ấp Vườn Dừa, Phước Tân, Đồng Nai">
-                <div class="contact-map-art" aria-hidden="true">
+            <a class="ban-do-lien-he" href="https://www.google.com/maps/search/?api=1&amp;query=Dong+Nai" target="_blank" rel="noopener noreferrer" aria-label="Mở bản đồ khu vực Đồng Nai">
+                <div class="ban-do-minh-hoa" aria-hidden="true">
                     <svg viewBox="0 0 640 360" focusable="false">
                         <path d="M-20 76 112 132 220 92 330 145 440 97 670 162M-16 279 102 220 211 263 327 204 432 260 667 193M135-20 163 75 137 167 177 258 154 380M372-20 343 71 379 154 347 240 381 380M542-20 506 82 542 164 512 271 550 380" />
-                        <path class="map-route" d="m75 315 98-71 95 30 88-79 111 15 91-82" />
+                        <path class="duong-di-ban-do" d="m75 315 98-71 95 30 88-79 111 15 91-82" />
                         <circle cx="370" cy="195" r="13" />
-                        <path class="map-pin" d="M370 189c-14 0-23 10-23 22 0 16 23 43 23 43s23-27 23-43c0-12-9-22-23-22zm0 30a8 8 0 1 1 0-16 8 8 0 0 1 0 16z" />
+                        <path class="dau-ban-do" d="M370 189c-14 0-23 10-23 22 0 16 23 43 23 43s23-27 23-43c0-12-9-22-23-22zm0 30a8 8 0 1 1 0-16 8 8 0 0 1 0 16z" />
                     </svg>
-                    <strong>TỔ 42 · PHƯỚC TÂN</strong>
+                    <strong>ĐỒNG NAI</strong>
                 </div>
                 <span>MỞ BẢN ĐỒ <span aria-hidden="true">↗</span></span>
             </a>
         </div>
-        <div class="contact-footer-bottom">APEX MOTORS · Thông tin xe và giá chỉ mang tính tham khảo.</div>
+        <div class="chan-trang-cuoi">APEX MOTORS · Thông tin xe và giá chỉ mang tính tham khảo.</div>
     </footer>
 
-    <div class="consultation-widget" id="consultationWidget">
-        <div class="consultation-menu" id="consultationMenu" role="group" aria-label="Tùy chọn tư vấn" hidden>
-            <div class="consultation-menu-top">
-                <span>Đăng ký tư vấn</span>
-                <a class="consultation-action consultation-register" id="consultationRegister" href="#consultation" aria-label="Mở phiếu đăng ký tư vấn">
+    <div class="khung-tu-van" id="khung-tu-van">
+        <div class="thuc-don-tu-van" id="thuc-don-tu-van" role="group" aria-label="Tùy chọn liên hệ" hidden>
+            <div class="dau-thuc-don-tu-van">
+                <span>Liên hệ APEX Motors</span>
+                <a class="nut-tu-van nut-dang-ky-tu-van" id="nut-dang-ky-tu-van" href="lienhe.html" aria-label="Mở trang liên hệ">
                     <svg viewBox="0 0 32 32" aria-hidden="true">
                         <path d="M7 5h14l4 4v8M21 5v5h5M10 14h10M10 18h7M10 22h5"></path>
                         <path d="m19 25 7-7 3 3-7 7-4 1z"></path>
                     </svg>
                 </a>
             </div>
-            <div class="consultation-menu-actions">
-                <a class="consultation-action" href="tel:0365353455" aria-label="Gọi 0365353455">
-                    <svg class="consultation-phone-icon" viewBox="0 0 32 32" aria-hidden="true">
+            <div class="cac-nut-tu-van">
+                <a class="nut-tu-van" href="tel:0365353455" aria-label="Gọi 0365353455">
+                    <svg class="bieu-tuong-dien-thoai" viewBox="0 0 32 32" aria-hidden="true">
                         <path d="M9 4 5 7c-.8.6-.6 3.2.5 5.7 2.8 6.1 7.7 11 13.8 13.8 2.5 1.1 5.1 1.3 5.7.5l3-4-6-4-2.7 2.7a20 20 0 0 1-8.5-8.5L13.5 11z"></path>
                     </svg>
                 </a>
-                <a class="consultation-action consultation-zalo" href="https://zalo.me/0365353455" target="_blank" rel="noopener noreferrer" aria-label="Nhắn tin qua Zalo">Zalo</a>
-                <button class="consultation-action consultation-close" id="consultationClose" type="button" aria-label="Đóng tùy chọn tư vấn">×</button>
+                <a class="nut-tu-van nut-zalo" href="https://zalo.me/0365353455" target="_blank" rel="noopener noreferrer" aria-label="Nhắn tin qua Zalo">Zalo</a>
+                <button class="nut-tu-van nut-dong-tu-van" id="nut-dong-tu-van" type="button" aria-label="Đóng tùy chọn tư vấn">×</button>
             </div>
-            <p class="consultation-contact-hint">Gọi điện hoặc nhắn Zalo để được hỗ trợ.</p>
+            <p class="ghi-chu-tu-van">Thông tin giới thiệu chỉ mang tính tham khảo.</p>
         </div>
-        <button class="consultation-toggle" id="consultationToggle" type="button" aria-expanded="false" aria-controls="consultationMenu">
-            <span class="consultation-toggle-icon" aria-hidden="true">✦</span>
-            <span>TƯ VẤN MIỄN PHÍ</span>
+        <button class="nut-mo-tu-van" id="nut-mo-tu-van" type="button" aria-label="Mở các lựa chọn liên hệ" aria-expanded="false" aria-controls="thuc-don-tu-van">
+            <span class="bieu-tuong-mo-tu-van" aria-hidden="true">✦</span>
+            <span>LIÊN HỆ</span>
         </button>
     </div>
 
-    <dialog class="car-details" id="carDetails" aria-labelledby="detailsName">
-        <div class="details-screen">
-            <button class="details-close" id="detailsClose" type="button" aria-label="Đóng thông tin xe">×</button>
-            <div class="details-hero" id="detailsHero">
-                <img id="detailsImage" src="" alt="">
-                <canvas class="details-turntable-canvas" id="turntableCanvas" role="img" aria-label="Hình ảnh góc nhìn xe được chọn." hidden></canvas>
-                <div class="details-hero-shade"></div>
-                <div class="details-title">
-                    <p class="eyebrow" id="detailsBrand"></p>
-                    <h2 id="detailsName"></h2>
-                    <p id="detailsTagline"></p>
-                    <div class="details-price">
+    <dialog class="chi-tiet-xe" id="hop-thoai-chi-tiet-xe" aria-labelledby="ten-xe-chi-tiet">
+        <div class="khung-chi-tiet">
+            <button class="nut-dong-chi-tiet" id="nut-dong-chi-tiet-xe" type="button" aria-label="Đóng thông tin xe">×</button>
+            <div class="anh-dau-chi-tiet" id="anh-dau-chi-tiet">
+                <img id="anh-chi-tiet-xe" src="" alt="">
+                <canvas class="khung-xoay-chi-tiet" id="khung-hinh-xoay-xe" role="img" aria-label="Hình ảnh góc nhìn xe được chọn." hidden></canvas>
+                <div class="lop-phu-anh-chi-tiet"></div>
+                <div class="tieu-de-chi-tiet">
+                    <p class="nhan-de-muc" id="hang-xe-chi-tiet"></p>
+                    <h2 id="ten-xe-chi-tiet"></h2>
+                    <p id="mo-ta-xe-chi-tiet"></p>
+                    <div class="gia-chi-tiet">
                         <span>GIÁ THAM KHẢO</span>
-                        <strong id="detailsPrice"></strong>
-                        <strong id="detailsPriceUsd"></strong>
+                        <strong id="gia-chi-tiet"></strong>
+                        <strong id="gia-chi-tiet-usd"></strong>
                     </div>
                 </div>
-                <div class="turntable-angle" id="turntableAngleBadge" hidden>
-                    <strong id="turntableAngle">ĐẦU XE</strong>
+                <div class="goc-xoay-xe" id="nhan-goc-xe" hidden>
+                    <strong id="goc-xe-dang-xem">ĐẦU XE</strong>
                 </div>
-                <span class="turntable-hint" id="turntableHint" hidden>CHỌN GÓC NHÌN BÊN DƯỚI</span>
-                <div class="turntable-controls" id="turntableControls" hidden>
+                <span class="goi-y-goc-xoay" id="goi-y-chon-goc-xe" hidden>CHỌN GÓC NHÌN BÊN DƯỚI</span>
+                <div class="dieu-khien-xoay-xe" id="cac-nut-chon-goc-xe" hidden>
                     <button type="button" data-angle="0" aria-pressed="false">ĐẦU XE</button>
                     <button type="button" data-angle="90" aria-pressed="false">HÔNG TRÁI</button>
                     <button type="button" data-angle="180" aria-pressed="false">ĐUÔI XE</button>
                     <button type="button" data-angle="270" aria-pressed="false">HÔNG PHẢI</button>
                 </div>
-                <span class="turntable-status" id="turntableStatus" role="status" hidden></span>
+                <span class="trang-thai-xoay-xe" id="trang-thai-goc-xe" role="status" hidden></span>
             </div>
 
-            <section class="details-content" aria-label="Thông số và hiệu năng">
-                <div class="performance-panel">
-                    <div class="performance-heading">
-                        <p class="eyebrow">HIỆU NĂNG</p>
+            <section class="noi-dung-chi-tiet" aria-label="Thông số và hiệu năng">
+                <div class="bang-hieu-nang">
+                    <div class="tieu-de-hieu-nang">
+                        <p class="nhan-de-muc">HIỆU NĂNG</p>
                         <h3>Được tạo nên để vượt giới hạn</h3>
                     </div>
-                    <div class="speedometer" id="speedometer" role="img">
-                        <div class="speedometer-face">
-                            <span class="speedometer-label">TỐC ĐỘ TỐI ĐA</span>
-                            <strong id="detailsTopSpeed"></strong>
-                            <span class="speedometer-unit">KM/H</span>
-                            <span class="speedometer-note" id="detailsSpeedNote"></span>
+                    <div class="dong-ho-toc-do" id="dong-ho-toc-do" role="img">
+                        <div class="mat-dong-ho">
+                            <span class="nhan-dong-ho" id="nhan-toc-do">TỐC ĐỘ TỐI ĐA</span>
+                            <strong id="toc-do-toi-da-chi-tiet"></strong>
+                            <span class="don-vi-toc-do">KM/H</span>
+                            <span class="ghi-chu-dong-ho" id="ghi-chu-toc-do"></span>
                         </div>
                     </div>
-                    <div class="performance-metrics">
-                        <div><span>CÔNG SUẤT</span><strong id="detailsPower"></strong></div>
-                        <div><span>0–100 KM/H</span><strong id="detailsAcceleration"></strong></div>
+                    <div class="chi-so-hieu-nang">
+                        <div><span>CÔNG SUẤT</span><strong id="cong-suat-chi-tiet"></strong></div>
+                        <div><span>0–100 KM/H</span><strong id="gia-toc-chi-tiet"></strong></div>
                     </div>
                 </div>
-                <div class="specification-panel">
-                    <div class="performance-heading">
-                        <p class="eyebrow">THÔNG SỐ KỸ THUẬT</p>
+                <div class="bang-thong-so">
+                    <div class="tieu-de-hieu-nang">
+                        <p class="nhan-de-muc">THÔNG SỐ KỸ THUẬT</p>
                         <h3>Mọi chi tiết đều có lý do</h3>
                     </div>
-                    <dl class="specification-list" id="detailsSpecifications"></dl>
-                    <p class="details-disclaimer">Thông số và giá mang tính tham khảo theo thông tin công bố; có thể khác theo phiên bản, thị trường và thuế.</p>
+                    <dl class="danh-sach-thong-so" id="thong-so-xe-chi-tiet"></dl>
+                    <p class="ghi-chu-chi-tiet">Thông số và giá mang tính tham khảo theo thông tin công bố; có thể khác theo phiên bản, thị trường và thuế.</p>
                 </div>
+                <section class="cau-chuyen-xe" aria-labelledby="tieu-de-cau-chuyen-xe">
+                    <div class="tieu-de-hieu-nang">
+                        <p class="nhan-de-muc">THÔNG TIN XE</p>
+                        <h3 id="tieu-de-cau-chuyen-xe">Câu chuyện và điểm nổi bật</h3>
+                    </div>
+                    <p id="gioi-thieu-xe-chi-tiet"></p>
+                    <a id="nguon-xe-chi-tiet" class="nguon-thong-tin-xe" href="#" target="_blank" rel="noopener noreferrer">
+                        XEM NGUỒN THÔNG TIN CHÍNH THỨC <span aria-hidden="true">↗</span>
+                    </a>
+                </section>
             </section>
         </div>
     </dialog>
 
+    <script src="../js/ngon-ngu.js"></script>
     <script src="../js/baikiemtra.js"></script>
 </body>
 </html>
