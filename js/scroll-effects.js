@@ -7,18 +7,18 @@
     }
 
     var revealElements = document.querySelectorAll(
-        ".search-section, .about-section, .cars-heading, .car-card, .consultation-section, .page-info-card, .contact-next-step"
+        ".muc-tim-kiem, .muc-gioi-thieu, .tieu-de-bo-suu-tap, .the-xe, .the-thong-tin-trang, .buoc-tiep-theo-lien-he"
     );
     if (!revealElements.length) {
         return;
     }
 
-    document.body.classList.add("scroll-effects-enabled");
+    document.body.classList.add("bat-hieu-ung-cuon");
     var cardIndex = 0;
     revealElements.forEach(function (element) {
-        element.classList.add("scroll-reveal");
-        if (element.matches(".car-card, .page-info-card")) {
-            element.classList.add(cardIndex % 2 === 0 ? "scroll-reveal-from-left" : "scroll-reveal-from-right");
+        element.classList.add("hien-khi-cuon");
+        if (element.matches(".the-xe, .the-thong-tin-trang")) {
+            element.classList.add(cardIndex % 2 === 0 ? "hien-tu-ben-trai" : "hien-tu-ben-phai");
             element.style.setProperty("--scroll-delay", (cardIndex % 3) * 70 + "ms");
             cardIndex++;
         }
@@ -26,7 +26,7 @@
 
     var observer = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
-            entry.target.classList.toggle("is-revealed", entry.isIntersecting);
+            entry.target.classList.toggle("da-hien", entry.isIntersecting);
         });
     }, {
         threshold: 0.14,
