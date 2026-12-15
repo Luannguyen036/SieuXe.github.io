@@ -111,6 +111,18 @@ var apolloEvoFrames = [
     "../images/apollo-evo-3.jpg",
     "../images/apollo-evo-4.jpg"
 ];
+var bmwM4Frames = [
+    "../images/bmw-m4-1.jpg",
+    "../images/bmw-m4-2.jpg",
+    "../images/bmw-m4-3.jpg",
+    "../images/bmw-m4-4.jpg"
+];
+var apolloIeFrames = [
+    "../images/apollo-ie-1.jpg",
+    "../images/apollo-ie-2.jpg",
+    "../images/apollo-ie-3.jpg",
+    "../images/apollo-ie-4.jpg"
+];
 var turntableFramesByCar = {
     "777": spinFrames,
     "tourbillon": tourbillonFrames,
@@ -120,7 +132,9 @@ var turntableFramesByCar = {
     "bugatti-mistral": bugattiMistralFrames,
     "pagani-imola": paganiImolaFrames,
     "mclaren-720s": mclaren720sFrames,
-    "apollo-evo": apolloEvoFrames
+    "apollo-evo": apolloEvoFrames,
+    "bmw-m4": bmwM4Frames,
+    "apollo-ie": apolloIeFrames
 };
 var turntableFrameIndexes = Object.create(null);
 var carDetailsDialog = document.getElementById("hop-thoai-chi-tiet-xe");
@@ -385,6 +399,68 @@ var carDetailsData = {
             ["Lực ép khí động học", "Tối đa khoảng 1.350 kg"],
             ["Số lượng", "Giới hạn 10 chiếc"],
             ["Sử dụng", "Chỉ dành cho đường đua"]
+        ]
+    },
+    "bmw-m4": {
+        brand: "BMW · I6 TWIN-TURBO",
+        name: "M4 Competition",
+        tagline: "Coupé hiệu năng cao với động cơ 6 xy-lanh thẳng hàng tăng áp kép 3.0 lít, 510 mã lực.",
+        story: "BMW M4 Competition (G82) dùng động cơ S58 3.0 lít 6 xy-lanh thẳng hàng tăng áp kép, công suất 510 PS tại 6.250 vòng/phút và mô-men xoắn 650 Nm từ 2.750 đến 5.500 vòng/phút. Xe kết hợp hộp số tự động 8 cấp M Steptronic với Drivelogic, dẫn động cầu sau và vi sai chủ động M, tăng tốc 0–100 km/h trong 3,9 giây; tốc độ tối đa được giới hạn ở 250 km/h, hoặc 290 km/h khi trang bị gói M Driver's Package. Mui xe bằng sợi carbon là trang bị chuẩn, trọng lượng DIN khoảng 1.725 kg.",
+        sourceUrl: "https://www.bmw-m.com/en/all-models/overview-m-and-m-performance/bmw-m4-coupe/2024/bmw-m4-coupe-and-m4-competition-coupe.html",
+        sourceLabel: "Nguồn chính thức: BMW M",
+        price: "Từ khoảng €104.700 tại Đức (đã gồm VAT 19%)",
+        priceSecondary: "Giá niêm yết tại Đức, đã gồm VAT 19%, chưa gồm phí trước bạ và lăn bánh",
+        cardPrice: "Từ khoảng €104.700 tại Đức",
+        priceEUR: 104700,
+        topSpeed: "250",
+        speedNote: "KM/H · THÔNG SỐ CÔNG BỐ",
+        speedValue: 250,
+        power: "510 PS",
+        acceleration: "3,9 giây",
+        specifications: [
+            ["Động cơ", "I6 3.0L tăng áp kép (S58)"],
+            ["Dung tích", "2.993 cc"],
+            ["Công suất", "510 PS tại 6.250 vòng/phút"],
+            ["Mô-men xoắn", "650 Nm tại 2.750–5.500 vòng/phút"],
+            ["Hộp số", "Tự động 8 cấp M Steptronic"],
+            ["Hệ dẫn động", "Cầu sau"],
+            ["Tăng tốc 0–100 km/h", "3,9 giây"],
+            ["Tốc độ tối đa", "250 km/h (290 km/h với gói M Driver's Package)"],
+            ["Trọng lượng", "Khoảng 1.725 kg (DIN)"],
+            ["Kích thước (D × R × C)", "4.794 × 1.887 × 1.393 mm"],
+            ["Chiều dài cơ sở", "2.857 mm"],
+            ["Số lượng", "Sản xuất hàng loạt"]
+        ]
+    },
+    "apollo-ie": {
+        brand: "APOLLO · V12 HÚT KHÍ TỰ NHIÊN",
+        name: "Intensa Emozione",
+        tagline: "Siêu xe V12 hút khí tự nhiên 6.3 lít, 780 mã lực, thân carbon và lực ép khí động học hơn 1.350 kg.",
+        story: "Apollo Intensa Emozione (IE) ra mắt năm 2017 là siêu xe động cơ đặt giữa của Apollo Automobil, được hoàn thiện tại Đức bởi HWA AG và Manifattura Automobili Torino. Động cơ V12 hút khí tự nhiên 6.3 lít phát triển từ khối F140 của Ferrari, tinh chỉnh bởi Autotecnica Motori và HWA AG, sản sinh 780 PS tại 8.500 vòng/phút, 760 Nm tại 6.000 vòng/phút và vòng tua tối đa 9.000 vòng/phút. Xe dùng hộp số tuần tự Hewland 6 cấp với lẫy chuyển số điện - khí nén, khung liền khối carbon nặng khoảng 105 kg, trọng lượng khoảng 1.250 kg và tạo hơn 1.350 kg lực ép khí động học ở 300 km/h. Chỉ 10 chiếc được sản xuất.",
+        sourceUrl: "https://www.apollo-automobil.com/",
+        sourceLabel: "Nguồn chính thức: Apollo Automobil",
+        price: "Từ khoảng €2,3 triệu (chưa gồm thuế)",
+        priceSecondary: "Giá công bố khi ra mắt, chưa gồm thuế và phí",
+        cardPrice: "Từ khoảng €2,3 triệu · giới hạn 10 chiếc",
+        priceEUR: 2300000,
+        topSpeed: "335",
+        speedNote: "KM/H · THÔNG SỐ CÔNG BỐ",
+        speedValue: 335,
+        power: "780 PS",
+        acceleration: "2,7 giây",
+        specifications: [
+            ["Động cơ", "V12 hút khí tự nhiên"],
+            ["Dung tích", "6.3L"],
+            ["Công suất", "780 PS tại 8.500 vòng/phút"],
+            ["Mô-men xoắn", "760 Nm tại 6.000 vòng/phút"],
+            ["Hộp số", "Tuần tự 6 cấp Hewland"],
+            ["Hệ dẫn động", "Cầu sau"],
+            ["Tăng tốc 0–100 km/h", "2,7 giây"],
+            ["Tốc độ tối đa", "335 km/h"],
+            ["Trọng lượng", "Khoảng 1.250 kg"],
+            ["Khung xe", "Monocoque sợi carbon (khoảng 105 kg)"],
+            ["Lực ép khí động học", "Hơn 1.350 kg ở 300 km/h"],
+            ["Số lượng", "Giới hạn 10 chiếc"]
         ]
     }
 };
@@ -750,6 +826,18 @@ function activateTurntable(carId) {
         dich("GÓC SAU"),
         dich("CẬN ĐUÔI")
     ];
+    var bmwViewLabels = [
+        dich("ĐẦU XE"),
+        dich("HÔNG XE"),
+        dich("GÓC SAU"),
+        dich("CẬN ĐUÔI")
+    ];
+    var apolloIeViewLabels = [
+        dich("GÓC TRƯỚC"),
+        dich("GÓC TRÊN"),
+        dich("ĐUÔI XE"),
+        dich("GÓC SAU")
+    ];
     turntableAngleButtons.forEach(function (button, index) {
         button.textContent = carId === "bugatti-mistral"
             ? mistralViewLabels[index]
@@ -759,7 +847,11 @@ function activateTurntable(carId) {
                     ? mclarenViewLabels[index]
                     : carId === "apollo-evo"
                         ? apolloViewLabels[index]
-                        : standardViewLabels[index];
+                        : carId === "bmw-m4"
+                            ? bmwViewLabels[index]
+                            : carId === "apollo-ie"
+                                ? apolloIeViewLabels[index]
+                                : standardViewLabels[index];
     });
     activeTurntableImages = activeTurntableFrames.map(getTurntableImage);
     detailsImage.hidden = true;
@@ -861,6 +953,8 @@ function showCarDetails(carId) {
         || carId === "mclaren-solus"
         || carId === "mclaren-720s"
         || carId === "apollo-evo"
+        || carId === "bmw-m4"
+        || carId === "apollo-ie"
     ) {
         activateTurntable(carId);
     }
