@@ -123,6 +123,18 @@ var apolloIeFrames = [
     "../images/apollo-ie-3.jpg",
     "../images/apollo-ie-4.jpg"
 ];
+var fxxkEvoFrames = [
+    "../images/fxxk-evo-1.jpg",
+    "../images/fxxk-evo-2.jpg",
+    "../images/fxxk-evo-3.jpg",
+    "../images/fxxk-evo-4.jpg"
+];
+var bugattiDivoFrames = [
+    "../images/bugatti-divo-1.jpg",
+    "../images/bugatti-divo-2.jpg",
+    "../images/bugatti-divo-3.jpg",
+    "../images/bugatti-divo-4.jpg"
+];
 var turntableFramesByCar = {
     "777": spinFrames,
     "tourbillon": tourbillonFrames,
@@ -134,7 +146,9 @@ var turntableFramesByCar = {
     "mclaren-720s": mclaren720sFrames,
     "apollo-evo": apolloEvoFrames,
     "bmw-m4": bmwM4Frames,
-    "apollo-ie": apolloIeFrames
+    "apollo-ie": apolloIeFrames,
+    "fxxk-evo": fxxkEvoFrames,
+    "bugatti-divo": bugattiDivoFrames
 };
 var turntableFrameIndexes = Object.create(null);
 var carDetailsDialog = document.getElementById("hop-thoai-chi-tiet-xe");
@@ -461,6 +475,73 @@ var carDetailsData = {
             ["Khung xe", "Monocoque sợi carbon (khoảng 105 kg)"],
             ["Lực ép khí động học", "Hơn 1.350 kg ở 300 km/h"],
             ["Số lượng", "Giới hạn 10 chiếc"]
+        ]
+    },
+    "fxxk-evo": {
+        brand: "FERRARI · V12 HY-KERS",
+        name: "FXX-K Evo",
+        tagline: "Siêu xe đường đua V12 1.050 mã lực của chương trình XX, lực ép khí động học tăng 23% so với FXX-K.",
+        story: "Ferrari FXX-K Evo ra mắt cuối năm 2017 trong chương trình XX của Ferrari Corse Clienti, dành cho những chủ xe tham gia các ngày chạy trên đường đua do Ferrari tổ chức. Xe phát triển từ FXX-K với động cơ V12 65 độ 6.262 cc kết hợp hệ hybrid HY-KERS, đạt 1.050 mã lực và mô-men xoắn 900 Nm theo công bố của Ferrari. Gói nâng cấp Evo bổ sung cánh gió sau cố định, bộ chia gió trước và sàn xe mới, giúp tăng 23% lực ép khí động học so với FXX-K và 75% so với LaFerrari, đạt 640 kg ở 200 km/h. Xe không được thiết kế để chạy trên đường công cộng.",
+        sourceUrl: "https://www.ferrari.com/en-EN/corse-clienti/fxx-k-evo",
+        sourceLabel: "Nguồn chính thức: Ferrari Corse Clienti",
+        price: "Chưa công bố",
+        priceSecondary: "Ferrari không công bố giá bán; xe chỉ dành cho chương trình XX của Corse Clienti",
+        cardPrice: "Liên hệ báo giá",
+        priceEUR: null,
+        topSpeed: "350+",
+        speedNote: "KM/H · THAM KHẢO",
+        speedValue: 350,
+        power: "1.050 CV",
+        acceleration: "Chưa công bố chính thức",
+        specifications: [
+            ["Động cơ", "V12 65° + hybrid HY-KERS"],
+            ["Dung tích", "6.262 cc"],
+            ["Công suất", "1.050 CV"],
+            ["Mô-men xoắn", "900 Nm"],
+            ["Hộp số", "Ly hợp kép 7 cấp kiểu F1"],
+            ["Hệ dẫn động", "Cầu sau"],
+            ["Lực ép khí động học", "640 kg ở 200 km/h (tăng 23% so với FXX-K)"],
+            ["Chiều dài cơ sở", "2.665 mm"],
+            ["Chiều cao", "1.116 mm"],
+            ["Lốp", "285/650 R19 trước · 345/725 R20 sau"],
+            ["Phanh", "Má phanh carbon-ceramic 398 × 223 × 36 mm trước · 380 × 253 × 34 mm sau"],
+            ["Số lượng", "Khoảng 60 chiếc (FXX-K và FXX-K Evo)"],
+            ["Sử dụng", "Chỉ dành cho đường đua (chương trình XX)"]
+        ]
+    },
+    "bugatti-divo": {
+        brand: "BUGATTI · W16 QUAD-TURBO",
+        name: "Divo",
+        tagline: "Phiên bản giới hạn 40 chiếc với động cơ W16 1.500 mã lực, khí động học và hệ thống treo tinh chỉnh cho đường đua.",
+        story: "Bugatti Divo là mẫu xe thân thể rời (coach-built) đầu tiên của Bugatti trong thế kỷ 21, ra mắt tháng 8 năm 2018 tại Pebble Beach và mang tên phi công Albert Divo, người từng ba lần vô địch Targa Florio cùng Bugatti. Trên nền tảng Chiron, Divo giữ nguyên động cơ W16 8.0 lít bốn bộ tăng áp 1.500 PS và hộp số ly hợp kép 7 cấp, dẫn động bốn bánh toàn thời gian, nhưng được thiết kế lại khí động học với cánh gió sau cố định, bộ chia gió trước mới và hệ thống treo cứng hơn, giúp tăng 90 kg lực ép so với Chiron. Bugatti chỉ sản xuất 40 chiếc với giá công bố ban đầu khoảng 5 triệu euro (chưa gồm thuế), toàn bộ đã bán hết.",
+        sourceUrl: "https://www.bugatti.com/en/models/divo",
+        sourceLabel: "Nguồn chính thức: Bugatti Divo",
+        price: "Khoảng €5 triệu (giá công bố ban đầu)",
+        priceSecondary: "Giá công bố khi ra mắt, chưa gồm thuế và phí",
+        cardPrice: "Khoảng €5 triệu (giá công bố ban đầu)",
+        priceEUR: 5000000,
+        topSpeed: "380",
+        speedNote: "KM/H · GIỚI HẠN ĐIỆN TỬ",
+        speedValue: 380,
+        power: "1.500 PS",
+        acceleration: "2,4 giây",
+        specifications: [
+            ["Động cơ", "W16 8.0L, 4 bộ tăng áp"],
+            ["Dung tích", "7.993 cc"],
+            ["Công suất", "1.500 PS tại 6.700 vòng/phút"],
+            ["Mô-men xoắn", "1.600 Nm tại 2.000–6.000 vòng/phút"],
+            ["Hộp số", "Ly hợp kép 7 cấp"],
+            ["Hệ dẫn động", "4 bánh toàn thời gian"],
+            ["Tăng tốc 0–100 km/h", "2,4 giây"],
+            ["Tốc độ tối đa", "380 km/h (giới hạn điện tử)"],
+            ["Trọng lượng", "Khoảng 1.995 kg (DIN)"],
+            ["Kích thước (D × R × C)", "4.641 × 2.018 × 1.212 mm"],
+            ["Chiều dài cơ sở", "2.711 mm"],
+            ["Lực ép khí động học", "456 kg (nhiều hơn 90 kg so với Chiron)"],
+            ["Gia tốc ngang", "1,6 g (chế độ Handling)"],
+            ["Phanh", "Đĩa 420 mm trước · 400 mm sau"],
+            ["Lốp", "285/30 R20 trước · 355/25 R21 sau"],
+            ["Số lượng", "Giới hạn 40 chiếc"]
         ]
     }
 };
@@ -838,6 +919,18 @@ function activateTurntable(carId) {
         dich("ĐUÔI XE"),
         dich("GÓC SAU")
     ];
+    var fxxkEvoViewLabels = [
+        dich("ĐẦU XE"),
+        dich("HÔNG XE"),
+        dich("ĐUÔI XE"),
+        dich("GÓC SAU")
+    ];
+    var divoViewLabels = [
+        dich("ĐẦU XE"),
+        dich("HÔNG XE"),
+        dich("GÓC TRƯỚC"),
+        dich("ĐUÔI XE")
+    ];
     turntableAngleButtons.forEach(function (button, index) {
         button.textContent = carId === "bugatti-mistral"
             ? mistralViewLabels[index]
@@ -851,7 +944,11 @@ function activateTurntable(carId) {
                             ? bmwViewLabels[index]
                             : carId === "apollo-ie"
                                 ? apolloIeViewLabels[index]
-                                : standardViewLabels[index];
+                                : carId === "fxxk-evo"
+                                    ? fxxkEvoViewLabels[index]
+                                    : carId === "bugatti-divo"
+                                        ? divoViewLabels[index]
+                                        : standardViewLabels[index];
     });
     activeTurntableImages = activeTurntableFrames.map(getTurntableImage);
     detailsImage.hidden = true;
@@ -955,6 +1052,8 @@ function showCarDetails(carId) {
         || carId === "apollo-evo"
         || carId === "bmw-m4"
         || carId === "apollo-ie"
+        || carId === "fxxk-evo"
+        || carId === "bugatti-divo"
     ) {
         activateTurntable(carId);
     }
