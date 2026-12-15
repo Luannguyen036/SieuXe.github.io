@@ -42,6 +42,11 @@ var mucGia = [
         hang: "BMW",
         gia: 2.94,
         noiDung: "BMW M4 Competition có giá niêm yết tại Đức từ khoảng €104.700 (xấp xỉ 2,94 tỷ đồng), đã gồm VAT."
+    },
+    {
+        hang: "Bugatti",
+        gia: 140.4,
+        noiDung: "Bugatti Divo có giá công bố ban đầu khoảng €5 triệu (xấp xỉ 140,4 tỷ đồng), chưa gồm thuế."
     }
 ];
 
@@ -71,7 +76,9 @@ function hienThiKetQua(hangXe, giaTu, giaDen) {
 
     ketQua.textContent = dich(hangXe === "Lamborghini"
         ? "Hai mẫu Lamborghini trong bộ sưu tập chưa có giá công khai để so khớp ngân sách."
-        : "Chưa tìm thấy mẫu có giá công bố nằm trong khoảng này. Giá xe chỉ mang tính tham khảo.");
+        : hangXe === "Ferrari"
+            ? "Ferrari FXX-K Evo chưa có giá công bố công khai để so khớp ngân sách."
+            : "Chưa tìm thấy mẫu có giá công bố nằm trong khoảng này. Giá xe chỉ mang tính tham khảo.");
 }
 
 formGoiYGia.addEventListener("submit", function (event) {
