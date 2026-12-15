@@ -5,154 +5,260 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Khám phá những mẫu siêu xe nổi bật tại APEX Motors.">
     <title>APEX Motors | Sản phẩm nổi bật</title>
+    <link rel="icon" type="image/png" href="../images/logo.png">
     <link rel="stylesheet" href="../css/baikiemtra.css">
+    <script src="../js/scroll-effects.js" defer></script>
+    <script src="../js/goi-y-gia.js" defer></script>
 </head>
 <body>
-    <header class="header">
-        <nav class="menu" aria-label="Điều hướng chính">
+    <header class="dau-trang">
+        <nav class="thanh-dieu-huong" aria-label="Điều hướng chính">
             <a class="logo" href="index.html">
                 <img src="../images/logo.png" alt="Logo APEX Motors">
-                <span class="logo-copy"><strong>APEX</strong><small>MOTORS</small></span>
+                <span class="chu-logo"><strong>APEX</strong><small>MOTORS</small></span>
             </a>
-            <ul class="menu-list">
+            <ul class="danh-sach-dieu-huong">
                 <li><a href="index.html">Trang chủ</a></li>
                 <li><a href="gioithieu.html">Giới thiệu</a></li>
-                <li><a class="active" href="sanpham.html">Sản phẩm nổi bật</a></li>
-                <li><a href="index.html#bo-suu-tap">Các mẫu xe</a></li>
+                <li><a class="dang-chon" href="sanpham.html">Sản phẩm nổi bật</a></li>
+                <li><a href="#tieu-de-danh-sach-xe">Các mẫu xe</a></li>
                 <li><a href="lienhe.html">Liên hệ</a></li>
+                <li><a class="lien-ket-xe-ghim" href="index.html?favorites=1#bo-suu-tap">Xe đã ghim</a></li>
+                <li class="muc-chon-ngon-ngu">
+                    <label class="nhan-chon-ngon-ngu" for="chon-ngon-ngu">Ngôn ngữ</label>
+                    <select class="chon-ngon-ngu" id="chon-ngon-ngu" aria-label="Chọn ngôn ngữ">
+                        <option value="vi">Tiếng Việt</option>
+                        <option value="en">English</option>
+                        <option value="ja">日本語</option>
+                        <option value="zh">简体中文</option>
+                        <option value="ko">한국어</option>
+                        <option value="fr">Français</option>
+                        <option value="es">Español</option>
+                    </select>
+                </li>
             </ul>
         </nav>
     </header>
 
-    <main class="content featured-products-page">
-        <section class="page-intro about-section" aria-labelledby="featuredTitle">
-            <div class="about-copy">
-                <p class="eyebrow">APEX MOTORS · TUYỂN CHỌN</p>
-                <h1 id="featuredTitle">Những sản phẩm nổi bật.</h1>
-                <p>Khám phá các mẫu siêu xe được quan tâm với hình ảnh, điểm nhấn và giá tham khảo. Chọn “Xem mẫu xe” để mở vị trí chiếc xe tương ứng trên trang chủ và xem thêm thông tin.</p>
-                <a class="about-link" href="index.html#consultation">ĐĂNG KÝ TƯ VẤN <span aria-hidden="true">↗</span></a>
+    <main class="noi-dung-trang trang-san-pham-noi-bat">
+        <section class="gioi-thieu-trang muc-gioi-thieu" aria-labelledby="tieu-de-san-pham-noi-bat">
+            <div class="gioi-thieu-noi-dung">
+                <p class="nhan-de-muc">APEX MOTORS · TUYỂN CHỌN</p>
+                <h1 id="tieu-de-san-pham-noi-bat">Những sản phẩm nổi bật.</h1>
+                <p>Đây là trang giới thiệu và tham khảo, không phải cửa hàng bán xe. Chọn một mẫu để mở thông số chi tiết; các mức giá chỉ là giá công bố ban đầu nếu có.</p>
+                <a class="nut-lien-ket-gioi-thieu" href="index.html#bo-suu-tap">XEM XE TIÊU BIỂU <span aria-hidden="true">↗</span></a>
             </div>
-            <div class="about-highlights" aria-label="Điểm nổi bật">
+            <div class="gioi-thieu-diem-noi-bat" aria-label="Điểm nổi bật">
                 <div><strong>HIỆU NĂNG</strong><span>Động cơ và công nghệ ấn tượng</span></div>
                 <div><strong>THIẾT KẾ</strong><span>Phong cách riêng từ mỗi thương hiệu</span></div>
                 <div><strong>THAM KHẢO</strong><span>Thông tin và giá được ghi chú rõ</span></div>
             </div>
         </section>
 
-        <section class="cars-section page-sections" aria-labelledby="productsTitle">
-            <div class="cars-heading">
-                <p class="eyebrow">APEX MOTORS · SẢN PHẨM</p>
-                <h2 id="productsTitle">Tuyển chọn siêu xe</h2>
+        <section class="muc-tim-kiem" aria-labelledby="tieu-de-tim-xe-theo-gia">
+            <h2 id="tieu-de-tim-xe-theo-gia">Tìm xe theo khoảng giá</h2>
+            <p class="mo-ta-muc">Nhập khoảng ngân sách để xem các mẫu có giá công bố nằm trong khoảng đó.</p>
+            <form class="bieu-mau-tim-kiem" id="bieu-mau-hang-xe">
+                <div class="truong-bieu-mau">
+                    <label for="chon-hang-xe">Hãng xe</label>
+                    <select id="chon-hang-xe">
+                        <option value="Tất cả">Tất cả hãng xe</option>
+                        <option value="777 Motors">777 Motors</option>
+                        <option value="Lamborghini">Lamborghini</option>
+                        <option value="Bugatti">Bugatti</option>
+                        <option value="Pagani">Pagani</option>
+                        <option value="McLaren">McLaren</option>
+                        <option value="Apollo">Apollo</option>
+                    </select>
+                </div>
+                <div class="truong-bieu-mau">
+                    <label for="gia-tu">Giá từ (tỷ đồng)</label>
+                    <input id="gia-tu" type="number" min="0" step="0.1" placeholder="Ví dụ: 80" required>
+                </div>
+                <div class="truong-bieu-mau">
+                    <label for="gia-den">Đến (tỷ đồng)</label>
+                    <input id="gia-den" type="number" min="0" step="0.1" placeholder="Ví dụ: 150" required>
+                </div>
+                <button class="nut-tim-kiem" type="submit">GỢI Ý MẪU XE</button>
+            </form>
+            <p class="ghi-chu-gia">Tỷ giá quy đổi tham khảo: 1 EUR ≈ 1,08 USD · 1 USD ≈ 26.000 ₫. Thuế, phiên bản và thị trường có thể làm thay đổi giá.</p>
+            <div class="ket-qua-goi-y-gia" id="ket-qua-goi-y-gia" aria-live="polite">Nhập khoảng giá rồi chọn “Gợi ý mẫu xe”.</div>
+        </section>
+
+        <section class="muc-so-sanh" aria-labelledby="tieu-de-so-sanh">
+            <div class="tieu-de-bo-suu-tap">
+                <p class="nhan-de-muc">SO SÁNH NHANH</p>
+                <h2 id="tieu-de-so-sanh">Ba mẫu xe, ba cá tính</h2>
+                <p>Số liệu được tổng hợp từ thông tin hãng công bố; dấu “—” nghĩa là chưa tìm thấy thông số chính thức tương ứng.</p>
+            </div>
+            <div class="khung-bang-so-sanh" role="region" aria-label="Bảng so sánh thông số ba mẫu xe" tabindex="0">
+                <table class="bang-so-sanh">
+                    <thead>
+                        <tr>
+                            <th scope="col">Thông số</th>
+                            <th scope="col">777 Hypercar</th>
+                            <th scope="col">Bugatti Tourbillon</th>
+                            <th scope="col">Lamborghini Aventador SVJ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">Công suất</th><td data-label="777 Hypercar">800 hp</td><td data-label="Bugatti Tourbillon">1.800 PS</td><td data-label="Lamborghini Aventador SVJ">770 CV</td></tr>
+                        <tr><th scope="row">0–100 km/h</th><td data-label="777 Hypercar">Chưa công bố</td><td data-label="Bugatti Tourbillon">Dưới 2 giây</td><td data-label="Lamborghini Aventador SVJ">2,8 giây</td></tr>
+                        <tr><th scope="row">Tốc độ tối đa</th><td data-label="777 Hypercar">Chưa công bố</td><td data-label="Bugatti Tourbillon">445 km/h với Speed Key</td><td data-label="Lamborghini Aventador SVJ">Trên 350 km/h</td></tr>
+                        <tr><th scope="row">Giá công bố ban đầu</th><td data-label="777 Hypercar">Khoảng €7 triệu</td><td data-label="Bugatti Tourbillon">Khoảng €3,8 triệu</td><td data-label="Lamborghini Aventador SVJ">Liên hệ / tùy thị trường</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="bo-suu-tap cac-muc-trang" aria-labelledby="tieu-de-danh-sach-xe">
+            <div class="tieu-de-bo-suu-tap">
+                <p class="nhan-de-muc">APEX MOTORS · SẢN PHẨM</p>
+                <h2 id="tieu-de-danh-sach-xe">Tuyển chọn siêu xe</h2>
                 <p>Giá xe chỉ mang tính tham khảo; các phiên bản giới hạn và xe đã qua sử dụng có thể thay đổi theo cấu hình, tình trạng và thị trường.</p>
             </div>
 
-            <div class="cars-grid">
-                <article class="car-card">
-                    <a class="car-photo featured-product-photo" href="index.html#car-777" aria-label="Xem 777 Hypercar trên trang chủ">
+            <div class="luoi-xe">
+                <article class="the-xe">
+                    <a class="anh-xe anh-san-pham-noi-bat" href="index.html?xe=777" aria-label="Xem thông số 777 Hypercar">
                         <img src="../images/777-view-01.png" alt="777 Hypercar nhìn từ phía trước">
-                        <span class="video-car-badge">TRACK-ONLY HYPERCAR</span>
+                        <span class="nhan-goc-xe">TRACK-ONLY HYPERCAR</span>
                     </a>
-                    <div class="car-caption">
+                    <div class="thong-tin-xe">
                         <p>777 MOTORS · TRACK-ONLY</p>
                         <h3>777 Hypercar</h3>
-                        <div class="car-card-price is-contact-price">Giá theo cấu hình · liên hệ</div>
-                        <p class="featured-product-copy">Siêu xe đường đua giới hạn, tập trung vào cảm giác lái và khí động học.</p>
-                        <a class="about-link" href="index.html#car-777">XEM MẪU XE <span aria-hidden="true">↗</span></a>
+                        <div class="gia-xe">Khoảng €7 triệu theo giá công bố</div>
+                        <p class="mo-ta-san-pham-noi-bat">Siêu xe đường đua giới hạn, tập trung vào cảm giác lái và khí động học.</p>
+                        <a class="nut-lien-ket-gioi-thieu" href="index.html?xe=777">XEM THÔNG SỐ <span aria-hidden="true">↗</span></a>
                     </div>
                 </article>
 
-                <article class="car-card">
-                    <a class="car-photo featured-product-photo" href="index.html#car-tourbillon" aria-label="Xem Bugatti Tourbillon trên trang chủ">
+                <article class="the-xe">
+                    <a class="anh-xe anh-san-pham-noi-bat" href="index.html?xe=tourbillon" aria-label="Xem thông số Bugatti Tourbillon">
                         <img src="../images/tourbillon-preview.jpg" alt="Bugatti Tourbillon trên nền tối">
-                        <span class="video-car-badge">V16 HYBRID</span>
+                        <span class="nhan-goc-xe">V16 HYBRID</span>
                     </a>
-                    <div class="car-caption">
+                    <div class="thong-tin-xe">
                         <p>BUGATTI · V16 HYBRID</p>
                         <h3>Tourbillon</h3>
-                        <div class="car-card-price">Từ khoảng €3,8 triệu trước thuế</div>
-                        <p class="featured-product-copy">Thế hệ Bugatti mới kết hợp động cơ V16 hút khí tự nhiên và hệ truyền động điện.</p>
-                        <a class="about-link" href="index.html#car-tourbillon">XEM MẪU XE <span aria-hidden="true">↗</span></a>
+                        <div class="gia-xe">Từ khoảng €3,8 triệu trước thuế</div>
+                        <p class="mo-ta-san-pham-noi-bat">Thế hệ Bugatti mới kết hợp động cơ V16 hút khí tự nhiên và hệ truyền động điện.</p>
+                        <a class="nut-lien-ket-gioi-thieu" href="index.html?xe=tourbillon">XEM THÔNG SỐ <span aria-hidden="true">↗</span></a>
                     </div>
                 </article>
 
-                <article class="car-card">
-                    <a class="car-photo featured-product-photo" href="index.html#car-bugatti-mistral" aria-label="Xem Bugatti W16 Mistral trên trang chủ">
+                <article class="the-xe">
+                    <a class="anh-xe anh-san-pham-noi-bat" href="index.html?xe=bugatti-mistral" aria-label="Xem thông số Bugatti W16 Mistral">
                         <img src="../images/bugatti-mistral-front.jpg" alt="Bugatti W16 Mistral Sur Mesure nhìn từ phía trước">
-                        <span class="video-car-badge">W16 ROADSTER</span>
+                        <span class="nhan-goc-xe">W16 ROADSTER</span>
                     </a>
-                    <div class="car-caption">
+                    <div class="thong-tin-xe">
                         <p>BUGATTI · W16 ROADSTER</p>
                         <h3>W16 Mistral</h3>
-                        <div class="car-card-price is-contact-price">Liên hệ báo giá</div>
-                        <p class="featured-product-copy">Roadster giới hạn với phối màu cá nhân hóa Sur Mesure; giá xe trong ảnh chưa được công bố.</p>
-                        <a class="about-link" href="index.html#car-bugatti-mistral">XEM MẪU XE <span aria-hidden="true">↗</span></a>
+                        <div class="gia-xe gia-can-lien-he">Liên hệ báo giá</div>
+                        <p class="mo-ta-san-pham-noi-bat">Roadster giới hạn với phối màu cá nhân hóa Sur Mesure; giá xe trong ảnh chưa được công bố.</p>
+                        <a class="nut-lien-ket-gioi-thieu" href="index.html?xe=bugatti-mistral">XEM THÔNG SỐ <span aria-hidden="true">↗</span></a>
                     </div>
                 </article>
 
-                <article class="car-card">
-                    <a class="car-photo featured-product-photo" href="index.html#car-pagani-imola" aria-label="Xem Pagani Huayra Imola trên trang chủ">
-                        <img src="../images/xedoisong_5_million_euro_hypercar_pagani_huayra_imola_of_oleg_egorov_topcar_design_h7_zusq.jpg" alt="Pagani Huayra Imola màu đen cam nhìn chéo phía trước">
-                        <span class="video-car-badge">V12 TWIN-TURBO</span>
+                <article class="the-xe">
+                    <a class="anh-xe anh-san-pham-noi-bat" href="index.html?xe=pagani-imola" aria-label="Xem thông số Pagani Huayra Imola">
+                        <img src="../images/pagani-imola-4.jpg" alt="Pagani Huayra Imola màu đen cam nhìn chéo phía trước">
+                        <span class="nhan-goc-xe">V12 TWIN-TURBO</span>
                     </a>
-                    <div class="car-caption">
+                    <div class="thong-tin-xe">
                         <p>PAGANI · V12 TWIN-TURBO</p>
                         <h3>Huayra Imola</h3>
-                        <div class="car-card-price">Khoảng €5 triệu lúc ra mắt</div>
-                        <p class="featured-product-copy">Phiên bản hiệu năng cao của Huayra với thiết kế khí động học chuyên biệt, giới hạn 5 chiếc.</p>
-                        <a class="about-link" href="index.html#car-pagani-imola">XEM MẪU XE <span aria-hidden="true">↗</span></a>
+                        <div class="gia-xe">Khoảng €5 triệu lúc ra mắt</div>
+                        <p class="mo-ta-san-pham-noi-bat">Phiên bản hiệu năng cao của Huayra với thiết kế khí động học chuyên biệt, giới hạn 5 chiếc.</p>
+                        <a class="nut-lien-ket-gioi-thieu" href="index.html?xe=pagani-imola">XEM THÔNG SỐ <span aria-hidden="true">↗</span></a>
                     </div>
                 </article>
 
-                <article class="car-card">
-                    <a class="car-photo featured-product-photo" href="index.html#car-aventador" aria-label="Xem Lamborghini Aventador SVJ trên trang chủ">
-                        <img src="../images/Lamborghini Aventador SVJ (LP770-4)1.jpg" alt="Lamborghini Aventador SVJ nhìn từ phía trước">
-                        <span class="video-car-badge">V12 · 770 CV</span>
+                <article class="the-xe">
+                    <a class="anh-xe anh-san-pham-noi-bat" href="index.html?xe=aventador" aria-label="Xem thông số Lamborghini Aventador SVJ">
+                        <img src="../images/aventador-svj-1.jpg" alt="Lamborghini Aventador SVJ nhìn từ phía trước">
+                        <span class="nhan-goc-xe">V12 · 770 CV</span>
                     </a>
-                    <div class="car-caption">
+                    <div class="thong-tin-xe">
                         <p>LAMBORGHINI · V12</p>
                         <h3>Aventador SVJ</h3>
-                        <div class="car-card-price is-contact-price">Liên hệ báo giá</div>
-                        <p class="featured-product-copy">Siêu xe V12 tập trung vào hiệu năng đường đua với hệ dẫn động bốn bánh.</p>
-                        <a class="about-link" href="index.html#car-aventador">XEM MẪU XE <span aria-hidden="true">↗</span></a>
+                        <div class="gia-xe gia-can-lien-he">Liên hệ báo giá</div>
+                        <p class="mo-ta-san-pham-noi-bat">Siêu xe V12 tập trung vào hiệu năng đường đua với hệ dẫn động bốn bánh.</p>
+                        <a class="nut-lien-ket-gioi-thieu" href="index.html?xe=aventador">XEM THÔNG SỐ <span aria-hidden="true">↗</span></a>
                     </div>
                 </article>
 
-                <article class="car-card">
-                    <a class="car-photo featured-product-photo" href="index.html#car-veneno" aria-label="Xem Lamborghini Veneno Roadster trên trang chủ">
-                        <img src="../images/Lamborghini Veneno Roadster (2).jpg" alt="Lamborghini Veneno Roadster nhìn từ phía trước">
-                        <span class="video-car-badge">V12 ROADSTER</span>
+                <article class="the-xe">
+                    <a class="anh-xe anh-san-pham-noi-bat" href="index.html?xe=veneno" aria-label="Xem thông số Lamborghini Veneno Roadster">
+                        <img src="../images/veneno-roadster-1.jpg" alt="Lamborghini Veneno Roadster nhìn từ phía trước">
+                        <span class="nhan-goc-xe">V12 ROADSTER</span>
                     </a>
-                    <div class="car-caption">
+                    <div class="thong-tin-xe">
                         <p>LAMBORGHINI · V12 ROADSTER</p>
                         <h3>Veneno Roadster</h3>
-                        <div class="car-card-price is-contact-price">Liên hệ báo giá</div>
-                        <p class="featured-product-copy">Roadster giới hạn với thiết kế khí động học táo bạo và động cơ V12 hút khí tự nhiên.</p>
-                        <a class="about-link" href="index.html#car-veneno">XEM MẪU XE <span aria-hidden="true">↗</span></a>
+                        <div class="gia-xe gia-can-lien-he">Liên hệ báo giá</div>
+                        <p class="mo-ta-san-pham-noi-bat">Roadster giới hạn với thiết kế khí động học táo bạo và động cơ V12 hút khí tự nhiên.</p>
+                        <a class="nut-lien-ket-gioi-thieu" href="index.html?xe=veneno">XEM THÔNG SỐ <span aria-hidden="true">↗</span></a>
                     </div>
                 </article>
 
-                <article class="car-card">
-                    <a class="car-photo featured-product-photo" href="index.html#car-mclaren-solus" aria-label="Xem McLaren Solus GT trên trang chủ">
-                        <img src="../images/mclaren-solus-gt-gia-xe-2023-motosaigon-11.jpg" alt="McLaren Solus GT nhìn từ phía trước">
-                        <span class="video-car-badge">V10 · TRACK-ONLY</span>
+                <article class="the-xe">
+                    <a class="anh-xe anh-san-pham-noi-bat" href="index.html?xe=mclaren-solus" aria-label="Xem thông số McLaren Solus GT">
+                        <img src="../images/mclaren-solus-1.jpg" alt="McLaren Solus GT nhìn từ phía trước">
+                        <span class="nhan-goc-xe">V10 · TRACK-ONLY</span>
                     </a>
-                    <div class="car-caption">
+                    <div class="thong-tin-xe">
                         <p>MCLAREN · V10 TRACK-ONLY</p>
                         <h3>Solus GT</h3>
-                        <div class="car-card-price">Giá ban đầu: trên £2,5 triệu</div>
-                        <p class="featured-product-copy">Hypercar một chỗ ngồi chỉ dành cho đường đua, phát triển từ concept Vision GT.</p>
-                        <a class="about-link" href="index.html#car-mclaren-solus">XEM MẪU XE <span aria-hidden="true">↗</span></a>
+                        <div class="gia-xe">Giá ban đầu: trên £2,5 triệu</div>
+                        <p class="mo-ta-san-pham-noi-bat">Hypercar một chỗ ngồi chỉ dành cho đường đua, phát triển từ concept Vision GT.</p>
+                        <a class="nut-lien-ket-gioi-thieu" href="index.html?xe=mclaren-solus">XEM THÔNG SỐ <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+
+                <article class="the-xe">
+                    <a class="anh-xe anh-san-pham-noi-bat" href="index.html?xe=mclaren-720s" aria-label="Xem thông số McLaren 720S">
+                        <img src="../images/mclaren-720s-1.jpg" alt="McLaren 720S nhìn từ phía trước với cửa mở">
+                        <span class="nhan-goc-xe">V8 TWIN-TURBO</span>
+                    </a>
+                    <div class="thong-tin-xe">
+                        <p>MCLAREN · V8 TWIN-TURBO</p>
+                        <h3>720S</h3>
+                        <div class="gia-xe">Giá ban đầu: từ khoảng £208.600</div>
+                        <p class="mo-ta-san-pham-noi-bat">Siêu xe động cơ V8 tăng áp kép 4.0 lít, 720 mã lực, khung liền khối bằng sợi carbon.</p>
+                        <a class="nut-lien-ket-gioi-thieu" href="index.html?xe=mclaren-720s">XEM THÔNG SỐ <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+
+                <article class="the-xe">
+                    <a class="anh-xe anh-san-pham-noi-bat" href="index.html?xe=apollo-evo" aria-label="Xem thông số Apollo EVO">
+                        <img src="../images/apollo-evo-1.jpg" alt="Apollo EVO nhìn chéo từ phía trước">
+                        <span class="nhan-goc-xe">V12 · TRACK-ONLY</span>
+                    </a>
+                    <div class="thong-tin-xe">
+                        <p>APOLLO · V12 TRACK-ONLY</p>
+                        <h3>EVO</h3>
+                        <div class="gia-xe">Từ khoảng €3 triệu · giới hạn 10 chiếc</div>
+                        <p class="mo-ta-san-pham-noi-bat">Siêu xe đường đua dùng động cơ V12 hút khí tự nhiên 6.3 lít, 800 mã lực và khí động học chủ động.</p>
+                        <a class="nut-lien-ket-gioi-thieu" href="index.html?xe=apollo-evo">XEM THÔNG SỐ <span aria-hidden="true">↗</span></a>
                     </div>
                 </article>
             </div>
         </section>
+        <section class="nguon-anh-tham-khao" aria-labelledby="tieu-de-nguon-anh">
+            <h2 id="tieu-de-nguon-anh">Nguồn thông tin và ảnh</h2>
+            <p>Thông tin xe tham khảo từ các trang chính thức của <a href="https://www.777hypercar.com/777-hypercar" target="_blank" rel="noopener noreferrer">777 Motors</a>, <a href="https://www.bugatti.com/en/models/tourbillon" target="_blank" rel="noopener noreferrer">Bugatti</a>, <a href="https://www.pagani.com/" target="_blank" rel="noopener noreferrer">Pagani</a>, <a href="https://www.lamborghini.com/en-en/history/aventador-svj" target="_blank" rel="noopener noreferrer">Lamborghini</a> và <a href="https://www.mclaren.com/cars/gl_en/ultimate-models/solus-gt" target="_blank" rel="noopener noreferrer">McLaren</a>.</p>
+            <p>Ảnh Lamborghini ở màn chào và bộ ảnh Pagani Huayra Imola do người dùng cung cấp. Các ảnh xe còn lại là tư liệu minh họa trong dự án; hãy xác minh quyền sử dụng và bổ sung đúng tác giả trước khi công khai website.</p>
+        </section>
     </main>
 
-    <footer class="contact-footer home-footer">
-        <div class="contact-footer-bottom">
+    <footer class="chan-trang-lien-he chan-trang-chinh">
+        <div class="chan-trang-cuoi">
             APEX MOTORS · Giá và thông số mang tính tham khảo.
             <a href="lienhe.html">Liên hệ</a>
         </div>
     </footer>
+    <script src="../js/ngon-ngu.js"></script>
 </body>
 </html>
