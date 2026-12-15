@@ -32,6 +32,16 @@ var mucGia = [
         hang: "Apollo",
         gia: 84.24,
         noiDung: "Apollo EVO có giá khởi điểm khoảng €3 triệu (xấp xỉ 84,24 tỷ đồng), chưa gồm thuế."
+    },
+    {
+        hang: "Apollo",
+        gia: 64.58,
+        noiDung: "Apollo Intensa Emozione có giá công bố khi ra mắt khoảng €2,3 triệu (xấp xỉ 64,58 tỷ đồng), chưa gồm thuế."
+    },
+    {
+        hang: "BMW",
+        gia: 2.94,
+        noiDung: "BMW M4 Competition có giá niêm yết tại Đức từ khoảng €104.700 (xấp xỉ 2,94 tỷ đồng), đã gồm VAT."
     }
 ];
 
