@@ -55,36 +55,60 @@
             </div>
         </section>
 
-        <section class="muc-tim-kiem" aria-labelledby="tieu-de-tim-xe-theo-gia">
-            <h2 id="tieu-de-tim-xe-theo-gia">Tìm xe theo khoảng giá</h2>
-            <p class="mo-ta-muc">Nhập khoảng ngân sách để xem các mẫu có giá công bố nằm trong khoảng đó.</p>
-            <form class="bieu-mau-tim-kiem" id="bieu-mau-hang-xe">
-                <div class="truong-bieu-mau">
-                    <label for="chon-hang-xe">Hãng xe</label>
-                    <select id="chon-hang-xe">
-                        <option value="Tất cả">Tất cả hãng xe</option>
-                        <option value="777 Motors">777 Motors</option>
-                        <option value="Lamborghini">Lamborghini</option>
-                        <option value="Bugatti">Bugatti</option>
-                        <option value="Pagani">Pagani</option>
-                        <option value="McLaren">McLaren</option>
-                        <option value="Apollo">Apollo</option>
-                        <option value="BMW">BMW</option>
-                        <option value="Ferrari">Ferrari</option>
-                    </select>
-                </div>
-                <div class="truong-bieu-mau">
-                    <label for="gia-tu">Giá từ (tỷ đồng)</label>
-                    <input id="gia-tu" type="number" min="0" step="0.1" placeholder="Ví dụ: 80" required>
-                </div>
-                <div class="truong-bieu-mau">
-                    <label for="gia-den">Đến (tỷ đồng)</label>
-                    <input id="gia-den" type="number" min="0" step="0.1" placeholder="Ví dụ: 150" required>
-                </div>
-                <button class="nut-tim-kiem" type="submit">GỢI Ý MẪU XE</button>
-            </form>
-            <p class="ghi-chu-gia">Tỷ giá quy đổi tham khảo: 1 EUR ≈ 1,08 USD · 1 USD ≈ 26.000 ₫. Thuế, phiên bản và thị trường có thể làm thay đổi giá.</p>
-            <div class="ket-qua-goi-y-gia" id="ket-qua-goi-y-gia" aria-live="polite">Nhập khoảng giá rồi chọn “Gợi ý mẫu xe”.</div>
+        <section class="muc-tim-kiem muc-chon-hang-xe" aria-labelledby="tieu-de-chon-hang-xe">
+            <h2 id="tieu-de-chon-hang-xe">Chọn hãng xe</h2>
+            <p class="mo-ta-muc">Chọn một hãng để xem tất cả mẫu xe của hãng đó.</p>
+            <div class="bang-chon-hang" id="bang-chon-hang" role="group" aria-label="Chọn hãng xe">
+                <button class="nut-chon-hang dang-chon" type="button" data-hang="tat-ca" aria-pressed="true" aria-label="Tất cả hãng xe">
+                    <img src="../images/logo-hang-tat-ca.svg" alt="Tất cả hãng xe" loading="lazy">
+                    <span class="ten-hang">Tất cả hãng xe</span>
+                </button>
+                <button class="nut-chon-hang" type="button" data-hang="777-motors" aria-pressed="false" aria-label="777 Motors">
+                    <img src="../images/logo-hang-777-motors.svg" alt="777 Motors" loading="lazy">
+                    <span class="ten-hang">777 Motors</span>
+                </button>
+                <button class="nut-chon-hang" type="button" data-hang="lamborghini" aria-pressed="false" aria-label="Lamborghini">
+                    <img src="../images/logo-hang-lamborghini.png" alt="Lamborghini" loading="lazy">
+                    <span class="ten-hang">Lamborghini</span>
+                </button>
+                <button class="nut-chon-hang" type="button" data-hang="bugatti" aria-pressed="false" aria-label="Bugatti">
+                    <img src="../images/logo-hang-bugatti.png" alt="Bugatti" loading="lazy">
+                    <span class="ten-hang">Bugatti</span>
+                </button>
+                <button class="nut-chon-hang" type="button" data-hang="pagani" aria-pressed="false" aria-label="Pagani">
+                    <img src="../images/logo-hang-pagani.png" alt="Pagani" loading="lazy">
+                    <span class="ten-hang">Pagani</span>
+                </button>
+                <button class="nut-chon-hang" type="button" data-hang="mclaren" aria-pressed="false" aria-label="McLaren">
+                    <img src="../images/logo-hang-mclaren.png" alt="McLaren" loading="lazy">
+                    <span class="ten-hang">McLaren</span>
+                </button>
+                <button class="nut-chon-hang" type="button" data-hang="apollo" aria-pressed="false" aria-label="Apollo">
+                    <img src="../images/logo-hang-apollo.png" alt="Apollo" loading="lazy">
+                    <span class="ten-hang">Apollo</span>
+                </button>
+                <button class="nut-chon-hang" type="button" data-hang="bmw" aria-pressed="false" aria-label="BMW">
+                    <img src="../images/logo-hang-bmw.png" alt="BMW" loading="lazy">
+                    <span class="ten-hang">BMW</span>
+                </button>
+                <button class="nut-chon-hang" type="button" data-hang="ferrari" aria-pressed="false" aria-label="Ferrari">
+                    <img src="../images/logo-hang-ferrari.png" alt="Ferrari" loading="lazy">
+                    <span class="ten-hang">Ferrari</span>
+                </button>
+                <button class="nut-chon-hang" type="button" data-hang="maybach" aria-pressed="false" aria-label="Maybach">
+                    <img src="../images/logo-hang-maybach.png" alt="Maybach" loading="lazy">
+                    <span class="ten-hang">Maybach</span>
+                </button>
+                <button class="nut-chon-hang" type="button" data-hang="rolls-royce" aria-pressed="false" aria-label="Rolls-Royce">
+                    <img src="../images/logo-hang-rolls-royce.png" alt="Rolls-Royce" loading="lazy">
+                    <span class="ten-hang">Rolls-Royce</span>
+                </button>
+                <button class="nut-chon-hang" type="button" data-hang="sp-automotive" aria-pressed="false" aria-label="SP Automotive">
+                    <img src="../images/logo-hang-sp-automotive.svg" alt="SP Automotive" loading="lazy">
+                    <span class="ten-hang">SP Automotive</span>
+                </button>
+            </div>
+            <div class="ket-qua-goi-y-gia ket-qua-chon-hang" id="ket-qua-chon-hang" aria-live="polite">Tất cả hãng xe · 21 mẫu xe</div>
         </section>
 
         <section class="muc-so-sanh" aria-labelledby="tieu-de-so-sanh">
@@ -121,7 +145,7 @@
             </div>
 
             <div class="luoi-xe">
-                <article class="the-xe">
+                <article class="the-xe" data-car="777" data-hang="777-motors">
                     <a class="anh-xe anh-san-pham-noi-bat" href="sanpham.html?xe=777" data-car="777" aria-label="Xem thông số 777 Hypercar">
                         <img src="../images/777-view-01.png" alt="777 Hypercar nhìn từ phía trước">
                         <span class="nhan-goc-xe">TRACK-ONLY HYPERCAR</span>
@@ -135,7 +159,7 @@
                     </div>
                 </article>
 
-                <article class="the-xe">
+                <article class="the-xe" data-car="tourbillon" data-hang="bugatti">
                     <a class="anh-xe anh-san-pham-noi-bat" href="sanpham.html?xe=tourbillon" data-car="tourbillon" aria-label="Xem thông số Bugatti Tourbillon">
                         <img src="../images/tourbillon-preview.jpg" alt="Bugatti Tourbillon trên nền tối">
                         <span class="nhan-goc-xe">V16 HYBRID</span>
@@ -149,7 +173,7 @@
                     </div>
                 </article>
 
-                <article class="the-xe">
+                <article class="the-xe" data-car="bugatti-mistral" data-hang="bugatti">
                     <a class="anh-xe anh-san-pham-noi-bat" href="sanpham.html?xe=bugatti-mistral" data-car="bugatti-mistral" aria-label="Xem thông số Bugatti W16 Mistral">
                         <img src="../images/bugatti-mistral-front.jpg" alt="Bugatti W16 Mistral Sur Mesure nhìn từ phía trước">
                         <span class="nhan-goc-xe">W16 ROADSTER</span>
@@ -163,7 +187,7 @@
                     </div>
                 </article>
 
-                <article class="the-xe">
+                <article class="the-xe" data-car="pagani-imola" data-hang="pagani">
                     <a class="anh-xe anh-san-pham-noi-bat" href="sanpham.html?xe=pagani-imola" data-car="pagani-imola" aria-label="Xem thông số Pagani Huayra Imola">
                         <img src="../images/pagani-imola-4.jpg" alt="Pagani Huayra Imola màu đen cam nhìn chéo phía trước">
                         <span class="nhan-goc-xe">V12 TWIN-TURBO</span>
@@ -177,7 +201,7 @@
                     </div>
                 </article>
 
-                <article class="the-xe">
+                <article class="the-xe" data-car="aventador" data-hang="lamborghini">
                     <a class="anh-xe anh-san-pham-noi-bat" href="sanpham.html?xe=aventador" data-car="aventador" aria-label="Xem thông số Lamborghini Aventador SVJ">
                         <img src="../images/aventador-svj-1.jpg" alt="Lamborghini Aventador SVJ nhìn từ phía trước">
                         <span class="nhan-goc-xe">V12 · 770 CV</span>
@@ -191,7 +215,7 @@
                     </div>
                 </article>
 
-                <article class="the-xe">
+                <article class="the-xe" data-car="veneno" data-hang="lamborghini">
                     <a class="anh-xe anh-san-pham-noi-bat" href="sanpham.html?xe=veneno" data-car="veneno" aria-label="Xem thông số Lamborghini Veneno Roadster">
                         <img src="../images/veneno-roadster-1.jpg" alt="Lamborghini Veneno Roadster nhìn từ phía trước">
                         <span class="nhan-goc-xe">V12 ROADSTER</span>
@@ -205,21 +229,7 @@
                     </div>
                 </article>
 
-                <article class="the-xe">
-                    <a class="anh-xe anh-san-pham-noi-bat" href="sanpham.html?xe=mclaren-solus" data-car="mclaren-solus" aria-label="Xem thông số McLaren Solus GT">
-                        <img src="../images/mclaren-solus-1.jpg" alt="McLaren Solus GT nhìn từ phía trước">
-                        <span class="nhan-goc-xe">V10 · TRACK-ONLY</span>
-                    </a>
-                    <div class="thong-tin-xe">
-                        <p>MCLAREN · V10 TRACK-ONLY</p>
-                        <h3>Solus GT</h3>
-                        <div class="gia-xe">Giá ban đầu: trên £2,5 triệu</div>
-                        <p class="mo-ta-san-pham-noi-bat">Hypercar một chỗ ngồi chỉ dành cho đường đua, phát triển từ concept Vision GT.</p>
-                        <a class="nut-lien-ket-gioi-thieu" href="sanpham.html?xe=mclaren-solus" data-car="mclaren-solus">XEM THÔNG SỐ <span aria-hidden="true">↗</span></a>
-                    </div>
-                </article>
-
-                <article class="the-xe">
+                <article class="the-xe" data-car="mclaren-720s" data-hang="mclaren">
                     <a class="anh-xe anh-san-pham-noi-bat" href="sanpham.html?xe=mclaren-720s" data-car="mclaren-720s" aria-label="Xem thông số McLaren 720S">
                         <img src="../images/mclaren-720s-1.jpg" alt="McLaren 720S nhìn từ phía trước với cửa mở">
                         <span class="nhan-goc-xe">V8 TWIN-TURBO</span>
@@ -233,7 +243,7 @@
                     </div>
                 </article>
 
-                <article class="the-xe">
+                <article class="the-xe" data-car="apollo-evo" data-hang="apollo">
                     <a class="anh-xe anh-san-pham-noi-bat" href="sanpham.html?xe=apollo-evo" data-car="apollo-evo" aria-label="Xem thông số Apollo EVO">
                         <img src="../images/apollo-evo-1.jpg" alt="Apollo EVO nhìn chéo từ phía trước">
                         <span class="nhan-goc-xe">V12 · TRACK-ONLY</span>
@@ -247,7 +257,7 @@
                     </div>
                 </article>
 
-                <article class="the-xe">
+                <article class="the-xe" data-car="bmw-m4" data-hang="bmw">
                     <a class="anh-xe anh-san-pham-noi-bat" href="sanpham.html?xe=bmw-m4" data-car="bmw-m4" aria-label="Xem thông số BMW M4 Competition">
                         <img src="../images/bmw-m4-1.jpg" alt="BMW M4 Competition nhìn từ phía trước">
                         <span class="nhan-goc-xe">I6 TWIN-TURBO</span>
@@ -261,7 +271,7 @@
                     </div>
                 </article>
 
-                <article class="the-xe">
+                <article class="the-xe" data-car="apollo-ie" data-hang="apollo">
                     <a class="anh-xe anh-san-pham-noi-bat" href="sanpham.html?xe=apollo-ie" data-car="apollo-ie" aria-label="Xem thông số Apollo Intensa Emozione">
                         <img src="../images/apollo-ie-1.jpg" alt="Apollo Intensa Emozione màu đỏ nhìn chéo từ phía trước">
                         <span class="nhan-goc-xe">V12 · 780 PS</span>
@@ -275,7 +285,7 @@
                     </div>
                 </article>
 
-                <article class="the-xe">
+                <article class="the-xe" data-car="fxxk-evo" data-hang="ferrari">
                     <a class="anh-xe anh-san-pham-noi-bat" href="sanpham.html?xe=fxxk-evo" data-car="fxxk-evo" aria-label="Xem thông số Ferrari FXX-K Evo">
                         <img src="../images/fxxk-evo-1.jpg" alt="Ferrari FXX-K Evo màu trắng nhìn chéo từ phía trước trên đường đua">
                         <span class="nhan-goc-xe">V12 · 1.050 CV</span>
@@ -289,7 +299,7 @@
                     </div>
                 </article>
 
-                <article class="the-xe">
+                <article class="the-xe" data-car="bugatti-divo" data-hang="bugatti">
                     <a class="anh-xe anh-san-pham-noi-bat" href="sanpham.html?xe=bugatti-divo" data-car="bugatti-divo" aria-label="Xem thông số Bugatti Divo">
                         <img src="../images/bugatti-divo-1.jpg" alt="Bugatti Divo màu hồng nhìn từ phía trước">
                         <span class="nhan-goc-xe">W16 QUAD-TURBO</span>
@@ -302,12 +312,138 @@
                         <a class="nut-lien-ket-gioi-thieu" href="sanpham.html?xe=bugatti-divo" data-car="bugatti-divo">XEM THÔNG SỐ <span aria-hidden="true">↗</span></a>
                     </div>
                 </article>
+
+                <article class="the-xe" data-car="bugatti-centodieci" data-hang="bugatti">
+                    <a class="anh-xe anh-san-pham-noi-bat" href="sanpham.html?xe=bugatti-centodieci" data-car="bugatti-centodieci" aria-label="Xem thông số Bugatti Centodieci">
+                        <img src="../images/bugatti-centodieci-327.jpg" alt="Bugatti Centodieci màu xám chạy trên đường đua">
+                        <span class="nhan-goc-xe">W16 · 1.600 PS</span>
+                    </a>
+                    <div class="thong-tin-xe">
+                        <p>BUGATTI · W16 QUAD-TURBO</p>
+                        <h3>Centodieci</h3>
+                        <div class="gia-xe">Khoảng €8 triệu (giá công bố ban đầu)</div>
+                        <p class="mo-ta-san-pham-noi-bat">Phiên bản giới hạn 10 chiếc tri ân EB110, động cơ W16 1.600 mã lực và nhẹ hơn Chiron 20 kg.</p>
+                        <a class="nut-lien-ket-gioi-thieu" href="sanpham.html?xe=bugatti-centodieci" data-car="bugatti-centodieci">XEM THÔNG SỐ <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+
+                <article class="the-xe" data-car="bugatti-chiron-profilee" data-hang="bugatti">
+                    <a class="anh-xe anh-san-pham-noi-bat" href="sanpham.html?xe=bugatti-chiron-profilee" data-car="bugatti-chiron-profilee" aria-label="Xem thông số Bugatti Chiron Profilée">
+                        <img src="../images/bugatti-chiron-profilee-328.jpg" alt="Bugatti Chiron Profilée màu xanh nhạt trưng bày trên bục">
+                        <span class="nhan-goc-xe">W16 · 1.500 PS</span>
+                    </a>
+                    <div class="thong-tin-xe">
+                        <p>BUGATTI · W16 QUAD-TURBO</p>
+                        <h3>Chiron Profilée</h3>
+                        <div class="gia-xe">Khoảng €9,79 triệu (giá đấu giá)</div>
+                        <p class="mo-ta-san-pham-noi-bat">Phiên bản độc bản với đuôi vịt cố định, động cơ W16 1.500 mã lực, từng được bán đấu giá gần 9,79 triệu euro.</p>
+                        <a class="nut-lien-ket-gioi-thieu" href="sanpham.html?xe=bugatti-chiron-profilee" data-car="bugatti-chiron-profilee">XEM THÔNG SỐ <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+
+                <article class="the-xe" data-car="bugatti-la-voiture-noire" data-hang="bugatti">
+                    <a class="anh-xe anh-san-pham-noi-bat" href="sanpham.html?xe=bugatti-la-voiture-noire" data-car="bugatti-la-voiture-noire" aria-label="Xem thông số Bugatti La Voiture Noire">
+                        <img src="../images/bugatti-la-voiture-noire-330.jpg" alt="Bugatti La Voiture Noire màu đen đỗ trước tòa nhà">
+                        <span class="nhan-goc-xe">W16 · 1.500 PS</span>
+                    </a>
+                    <div class="thong-tin-xe">
+                        <p>BUGATTI · W16 QUAD-TURBO</p>
+                        <h3>La Voiture Noire</h3>
+                        <div class="gia-xe">Khoảng €11 triệu trước thuế</div>
+                        <p class="mo-ta-san-pham-noi-bat">Mẫu xe độc bản tri ân Type 57 SC Atlantic của Jean Bugatti, động cơ W16 1.500 mã lực và 6 ống xả.</p>
+                        <a class="nut-lien-ket-gioi-thieu" href="sanpham.html?xe=bugatti-la-voiture-noire" data-car="bugatti-la-voiture-noire">XEM THÔNG SỐ <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+
+                <article class="the-xe" data-car="maybach-exelero" data-hang="maybach">
+                    <a class="anh-xe anh-san-pham-noi-bat" href="sanpham.html?xe=maybach-exelero" data-car="maybach-exelero" aria-label="Xem thông số Maybach Exelero">
+                        <img src="../images/mercedes-maybach-exelero-326.jpg" alt="Maybach Exelero màu đen đỗ trước cổng tòa nhà">
+                        <span class="nhan-goc-xe">V12 · 700 PS</span>
+                    </a>
+                    <div class="thong-tin-xe">
+                        <p>MAYBACH · V12 TWIN-TURBO</p>
+                        <h3>Exelero</h3>
+                        <div class="gia-xe gia-can-lien-he">Liên hệ báo giá</div>
+                        <p class="mo-ta-san-pham-noi-bat">Coupé độc bản hợp tác cùng Fulda năm 2005, động cơ V12 700 mã lực từng đạt 351,45 km/h tại Nardò.</p>
+                        <a class="nut-lien-ket-gioi-thieu" href="sanpham.html?xe=maybach-exelero" data-car="maybach-exelero">XEM THÔNG SỐ <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+
+                <article class="the-xe" data-car="pagani-codalunga" data-hang="pagani">
+                    <a class="anh-xe anh-san-pham-noi-bat" href="sanpham.html?xe=pagani-codalunga" data-car="pagani-codalunga" aria-label="Xem thông số Pagani Huayra Codalunga">
+                        <img src="../images/pagani-codalunga-324.jpg" alt="Pagani Huayra Codalunga màu xanh bạc trong studio">
+                        <span class="nhan-goc-xe">V12 · 840 CV</span>
+                    </a>
+                    <div class="thong-tin-xe">
+                        <p>PAGANI · V12 TWIN-TURBO</p>
+                        <h3>Huayra Codalunga</h3>
+                        <div class="gia-xe">Từ khoảng €7 triệu (giá khởi điểm)</div>
+                        <p class="mo-ta-san-pham-noi-bat">Phiên bản đuôi dài giới hạn 5 chiếc của Grandi Complicazioni, động cơ V12 tăng áp kép 840 mã lực.</p>
+                        <a class="nut-lien-ket-gioi-thieu" href="sanpham.html?xe=pagani-codalunga" data-car="pagani-codalunga">XEM THÔNG SỐ <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+
+                <article class="the-xe" data-car="sp-automotive-chaos" data-hang="sp-automotive">
+                    <a class="anh-xe anh-san-pham-noi-bat" href="sanpham.html?xe=sp-automotive-chaos" data-car="sp-automotive-chaos" aria-label="Xem thông số SP Automotive Chaos">
+                        <img src="../images/sp-automotive-chaos-323.jpg" alt="SP Automotive Chaos màu xám trong nhà xưởng">
+                        <span class="nhan-goc-xe">V10 · 3.065 HP</span>
+                    </a>
+                    <div class="thong-tin-xe">
+                        <p>SP AUTOMOTIVE · V10 TWIN-TURBO</p>
+                        <h3>Chaos</h3>
+                        <div class="gia-xe">Từ khoảng €5,5 triệu (bản Earth)</div>
+                        <p class="mo-ta-san-pham-noi-bat">Siêu xe “ultracar” của Hy Lạp với động cơ V10 tăng áp kép, bản Zero Gravity công bố tới 3.065 mã lực.</p>
+                        <a class="nut-lien-ket-gioi-thieu" href="sanpham.html?xe=sp-automotive-chaos" data-car="sp-automotive-chaos">XEM THÔNG SỐ <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+
+                <article class="the-xe" data-car="rolls-royce-sweptail" data-hang="rolls-royce">
+                    <a class="anh-xe anh-san-pham-noi-bat" href="sanpham.html?xe=rolls-royce-sweptail" data-car="rolls-royce-sweptail" aria-label="Xem thông số Rolls-Royce Sweptail">
+                        <img src="../images/rolls-royce-sweptail-329.jpg" alt="Rolls-Royce Sweptail màu xanh đen trên đường đá">
+                        <span class="nhan-goc-xe">V12 · 453 HP</span>
+                    </a>
+                    <div class="thong-tin-xe">
+                        <p>ROLLS-ROYCE · V12</p>
+                        <h3>Sweptail</h3>
+                        <div class="gia-xe gia-can-lien-he">Liên hệ báo giá</div>
+                        <p class="mo-ta-san-pham-noi-bat">Coupé coachbuilt độc bản dựa trên Phantom Coupé, ra mắt tại Villa d'Este 2017 với mui kính toàn cảnh.</p>
+                        <a class="nut-lien-ket-gioi-thieu" href="sanpham.html?xe=rolls-royce-sweptail" data-car="rolls-royce-sweptail">XEM THÔNG SỐ <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+
+                <article class="the-xe" data-car="rolls-royce-boat-tail" data-hang="rolls-royce">
+                    <a class="anh-xe anh-san-pham-noi-bat" href="sanpham.html?xe=rolls-royce-boat-tail" data-car="rolls-royce-boat-tail" aria-label="Xem thông số Rolls-Royce Boat Tail">
+                        <img src="../images/rolls-royce-boat-tail-copy-331.jpg" alt="Rolls-Royce Boat Tail màu xanh dương trong studio">
+                        <span class="nhan-goc-xe">V12 · 563 HP</span>
+                    </a>
+                    <div class="thong-tin-xe">
+                        <p>ROLLS-ROYCE · V12 TWIN-TURBO</p>
+                        <h3>Boat Tail</h3>
+                        <div class="gia-xe gia-can-lien-he">Liên hệ báo giá</div>
+                        <p class="mo-ta-san-pham-noi-bat">Roadster coachbuilt 3 chiếc với phần đuôi mở kiểu cánh bướm thành khu vực tiệc ngoài trời.</p>
+                        <a class="nut-lien-ket-gioi-thieu" href="sanpham.html?xe=rolls-royce-boat-tail" data-car="rolls-royce-boat-tail">XEM THÔNG SỐ <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+
+                <article class="the-xe" data-car="rolls-royce-la-rose-noire" data-hang="rolls-royce">
+                    <a class="anh-xe anh-san-pham-noi-bat" href="sanpham.html?xe=rolls-royce-la-rose-noire" data-car="rolls-royce-la-rose-noire" aria-label="Xem thông số Rolls-Royce La Rose Noire Droptail">
+                        <img src="../images/rolls-royce-la-rose-noire-droptail-332.jpg" alt="Rolls-Royce La Rose Noire Droptail màu đỏ trong studio">
+                        <span class="nhan-goc-xe">V12 · 593 HP</span>
+                    </a>
+                    <div class="thong-tin-xe">
+                        <p>ROLLS-ROYCE · V12 TWIN-TURBO</p>
+                        <h3>La Rose Noire Droptail</h3>
+                        <div class="gia-xe gia-can-lien-he">Liên hệ báo giá</div>
+                        <p class="mo-ta-san-pham-noi-bat">Roadster coachbuilt đầu tiên trong 4 chiếc Droptail, lấy cảm hứng từ hoa hồng đen Black Baccara.</p>
+                        <a class="nut-lien-ket-gioi-thieu" href="sanpham.html?xe=rolls-royce-la-rose-noire" data-car="rolls-royce-la-rose-noire">XEM THÔNG SỐ <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
             </div>
         </section>
         <section class="nguon-anh-tham-khao" aria-labelledby="tieu-de-nguon-anh">
             <h2 id="tieu-de-nguon-anh">Nguồn thông tin và ảnh</h2>
-            <p>Thông tin xe tham khảo từ các trang chính thức của <a href="https://www.777hypercar.com/777-hypercar" target="_blank" rel="noopener noreferrer">777 Motors</a>, <a href="https://www.bugatti.com/en/models/tourbillon" target="_blank" rel="noopener noreferrer">Bugatti</a>, <a href="https://www.pagani.com/" target="_blank" rel="noopener noreferrer">Pagani</a>, <a href="https://www.lamborghini.com/en-en/history/aventador-svj" target="_blank" rel="noopener noreferrer">Lamborghini</a> và <a href="https://www.mclaren.com/cars/gl_en/ultimate-models/solus-gt" target="_blank" rel="noopener noreferrer">McLaren</a>, <a href="https://www.bmw-m.com/en/all-models/overview-m-and-m-performance/bmw-m4-coupe/2024/bmw-m4-coupe-and-m4-competition-coupe.html" target="_blank" rel="noopener noreferrer">BMW M</a> và <a href="https://www.apollo-automobil.com/" target="_blank" rel="noopener noreferrer">Apollo Automobil</a>, <a href="https://www.ferrari.com/en-EN/corse-clienti/fxx-k-evo" target="_blank" rel="noopener noreferrer">Ferrari Corse Clienti</a> và <a href="https://www.bugatti.com/en/models/divo" target="_blank" rel="noopener noreferrer">Bugatti Divo</a>.</p>
-            <p>Ảnh Lamborghini ở màn chào và bộ ảnh Pagani Huayra Imola do người dùng cung cấp. Các ảnh xe còn lại là tư liệu minh họa trong dự án; hãy xác minh quyền sử dụng và bổ sung đúng tác giả trước khi công khai website.</p>
+            <p>Thông tin xe tham khảo từ các trang chính thức của <a href="https://www.777hypercar.com/777-hypercar" target="_blank" rel="noopener noreferrer">777 Motors</a>, <a href="https://www.bugatti.com/en/models/tourbillon" target="_blank" rel="noopener noreferrer">Bugatti</a>, <a href="https://newsroom.bugatti.com/" target="_blank" rel="noopener noreferrer">Bugatti Newsroom</a>, <a href="https://www.pagani.com/" target="_blank" rel="noopener noreferrer">Pagani Automobili</a>, <a href="https://www.lamborghini.com/en-en/history/aventador-svj" target="_blank" rel="noopener noreferrer">Lamborghini</a>, <a href="https://www.mclaren.com/cars/gl_en/legacy/720s" target="_blank" rel="noopener noreferrer">McLaren</a>, <a href="https://www.bmw-m.com/en/all-models/overview-m-and-m-performance/bmw-m4-coupe/2024/bmw-m4-coupe-and-m4-competition-coupe.html" target="_blank" rel="noopener noreferrer">BMW M</a>, <a href="https://www.apollo-automobil.com/" target="_blank" rel="noopener noreferrer">Apollo Automobil</a>, <a href="https://www.ferrari.com/en-EN/corse-clienti/fxx-k-evo" target="_blank" rel="noopener noreferrer">Ferrari Corse Clienti</a>, <a href="https://www.bugatti.com/en/models/divo" target="_blank" rel="noopener noreferrer">Bugatti Divo</a>, <a href="https://www.bugatti.com/en/models/centodieci" target="_blank" rel="noopener noreferrer">Bugatti Centodieci</a>, <a href="https://mercedes-benz-publicarchive.com/marsClassic/en/instance/picture/Maybach-Exelero-high-performance-vehicle-concept-car.xhtml?oid=6608517" target="_blank" rel="noopener noreferrer">Mercedes-Benz Public Archive</a>, <a href="https://spyrospanopoulos.com/chaos/" target="_blank" rel="noopener noreferrer">SP Automotive</a> và <a href="https://newsroom.rolls-roycemotorcars.com/" target="_blank" rel="noopener noreferrer">Rolls-Royce Newsroom</a>.</p>
+            <p>Ảnh Lamborghini ở màn chào và ảnh các mẫu Pagani Huayra Imola, Bugatti Centodieci, Chiron Profilée, La Voiture Noire, Maybach Exelero, Pagani Codalunga, SP Automotive Chaos, Rolls-Royce Sweptail, Boat Tail và La Rose Noire Droptail do người dùng cung cấp. Các ảnh xe còn lại là tư liệu minh họa trong dự án; hãy xác minh quyền sử dụng và bổ sung đúng tác giả trước khi công khai website.</p>
             <p>Bộ ảnh Ferrari FXX-K Evo và Bugatti Divo do người dùng gửi là ảnh chụp màn hình từ trò chơi điện tử (Forza Horizon), mang tính minh họa.</p>
         </section>
     </main>

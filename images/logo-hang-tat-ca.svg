@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 80" role="img" aria-label="Tất cả hãng xe">
+  <rect x="39" y="12" width="24" height="24" rx="6" fill="#ff7040"/>
+  <rect x="68" y="12" width="24" height="24" rx="6" fill="#ff9a6c"/>
+  <rect x="97" y="12" width="24" height="24" rx="6" fill="#ff9a6c"/>
+  <rect x="39" y="44" width="24" height="24" rx="6" fill="#ff9a6c"/>
+  <rect x="68" y="44" width="24" height="24" rx="6" fill="#ff9a6c"/>
+  <rect x="97" y="44" width="24" height="24" rx="6" fill="#ff7040"/>
+</svg>
