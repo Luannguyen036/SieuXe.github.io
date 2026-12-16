@@ -186,7 +186,9 @@ body {
     max-height: none;
     margin: 0;
     padding: 0;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     border: 0;
     background:
         radial-gradient(ellipse at 80% 75%, rgba(255, 67, 34, 0.2), transparent 38%),
@@ -217,7 +219,7 @@ body {
 }
 
 .khung-canh-man-chao {
-    position: absolute;
+    position: fixed;
     inset: 0;
     z-index: 0;
     overflow: hidden;
@@ -472,6 +474,90 @@ body {
 .nut-vao-trang:hover .mui-ten-vao-trang {
     background: rgba(34, 9, 7, 0.32);
     transform: rotate(45deg);
+}
+
+.cac-nut-man-chao {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.nut-phu-man-chao {
+    position: relative;
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 0 18px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    background: linear-gradient(180deg, rgba(24, 27, 36, 0.78), rgba(10, 12, 17, 0.82));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 8px 22px rgba(0, 0, 0, 0.34);
+    color: #eef0f4;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.9px;
+    line-height: 1;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nut-phu-man-chao::before {
+    display: inline-block;
+    width: 17px;
+    height: 17px;
+    flex: 0 0 auto;
+    background-color: currentColor;
+    content: "";
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+}
+
+#nut-bo-qua-man-chao::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22black%22%3E%3Cpath%20d%3D%22M4%205.6v12.8L13.2%2012z%22%2F%3E%3Cpath%20d%3D%22M12.2%205.6v12.8L21.4%2012z%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%225.6%22%20width%3D%222.4%22%20height%3D%2212.8%22%20rx%3D%221%22%2F%3E%3C%2Fsvg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22black%22%3E%3Cpath%20d%3D%22M4%205.6v12.8L13.2%2012z%22%2F%3E%3Cpath%20d%3D%22M12.2%205.6v12.8L21.4%2012z%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%225.6%22%20width%3D%222.4%22%20height%3D%2212.8%22%20rx%3D%221%22%2F%3E%3C%2Fsvg%3E");
+}
+
+#nut-tat-bat-am-thanh::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%209.5h3.2L12%205.5v13l-4.8-4H4z%22%20fill%3D%22black%22%2F%3E%3Cpath%20d%3D%22M15.6%208.6a5%205%200%200%201%200%206.8%22%2F%3E%3Cpath%20d%3D%22M18.4%205.8a9%209%200%200%201%200%2012.4%22%2F%3E%3C%2Fsvg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%209.5h3.2L12%205.5v13l-4.8-4H4z%22%20fill%3D%22black%22%2F%3E%3Cpath%20d%3D%22M15.6%208.6a5%205%200%200%201%200%206.8%22%2F%3E%3Cpath%20d%3D%22M18.4%205.8a9%209%200%200%201%200%2012.4%22%2F%3E%3C%2Fsvg%3E");
+}
+
+#nut-tat-bat-am-thanh[aria-pressed="true"] {
+    border-color: rgba(255, 128, 87, 0.85);
+    background: linear-gradient(180deg, rgba(255, 96, 59, 0.24), rgba(120, 32, 18, 0.5));
+    color: #ffd9c8;
+}
+
+#nut-tat-bat-am-thanh[aria-pressed="true"]::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%209.5h3.2L12%205.5v13l-4.8-4H4z%22%20fill%3D%22black%22%2F%3E%3Cpath%20d%3D%22M15.8%209.4l5%205.2%22%2F%3E%3Cpath%20d%3D%22M20.8%209.4l-5%205.2%22%2F%3E%3C%2Fsvg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%209.5h3.2L12%205.5v13l-4.8-4H4z%22%20fill%3D%22black%22%2F%3E%3Cpath%20d%3D%22M15.8%209.4l5%205.2%22%2F%3E%3Cpath%20d%3D%22M20.8%209.4l-5%205.2%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.nut-phu-man-chao:hover {
+    border-color: #ff8057;
+    background: linear-gradient(180deg, rgba(255, 96, 59, 0.2), rgba(24, 12, 10, 0.72));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 26px rgba(239, 67, 34, 0.28);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.nut-phu-man-chao:active {
+    transform: translateY(0);
+}
+
+.nut-phu-man-chao:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
 }
 
 .nguon-am-thanh {
@@ -1007,6 +1093,19 @@ body.man-chao-dang-mo {
         font-size: 11px;
     }
 
+    .cac-nut-man-chao {
+        gap: 10px;
+        margin-top: 14px;
+    }
+
+    .nut-phu-man-chao {
+        min-height: 44px;
+        flex: 1 1 auto;
+        padding: 0 13px;
+        font-size: 11px;
+        letter-spacing: 0.6px;
+    }
+
     .duong-trong-man-chao {
         bottom: 12%;
     }
@@ -1114,6 +1213,14 @@ body.man-chao-dang-mo {
     .xe-trong-man-chao {
         bottom: 8vh;
         width: min(820px, 112vw);
+    }
+
+    .cac-nut-man-chao {
+        margin-top: 10px;
+    }
+
+    .nut-phu-man-chao {
+        min-height: 40px;
     }
 
     .nguon-am-thanh {
@@ -1286,34 +1393,6 @@ body.man-chao-dang-mo {
     .anh-trinh-chieu {
         transition: none;
     }
-
-    .cac-nut-man-chao {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin-top: 16px;
-    }
-
-    .nut-phu-man-chao {
-        min-height: 42px;
-        padding: 9px 13px;
-        border: 1px solid rgba(255, 255, 255, 0.28);
-        border-radius: 3px;
-        background: rgba(8, 10, 14, 0.55);
-        color: #e8e9ed;
-        font-size: 12px;
-        font-weight: bold;
-        letter-spacing: 0.7px;
-        cursor: pointer;
-    }
-
-    .nut-phu-man-chao:hover,
-    .nut-phu-man-chao:focus-visible {
-        border-color: #ff8057;
-        color: #ffffff;
-    }
-
-
 
     .nguon-anh-tham-khao a:hover,
     .nguon-anh-tham-khao a:focus-visible {
