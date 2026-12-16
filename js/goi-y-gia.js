@@ -1,5 +1,5 @@
-function dich(vanBan) {
-    return window.apexTranslate ? window.apexTranslate(vanBan) : vanBan;
+function dich(vanBan, giaTri) {
+    return window.apexTranslate ? window.apexTranslate(vanBan, giaTri) : vanBan;
 }
 
 var formGoiYGia = document.getElementById("bieu-mau-hang-xe");
