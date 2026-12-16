@@ -4,10 +4,17 @@ function dich(vanBan, giaTri) {
 
 var heroSlides = document.querySelectorAll(".anh-trinh-chieu");
 var heroCounter = document.getElementById("so-thu-tu-banner");
+var heroPrevButton = document.getElementById("nut-banner-truoc");
+var heroNextButton = document.getElementById("nut-banner-tiep");
+var heroBanner = document.querySelector(".banner-xe");
 var heroCurrent = 0;
 var heroTimer;
 
 function showHeroSlide(index) {
+    if (!heroSlides.length || !heroCounter) {
+        return;
+    }
+
     heroCurrent = (index + heroSlides.length) % heroSlides.length;
 
     for (var i = 0; i < heroSlides.length; i++) {
@@ -21,6 +28,10 @@ function showHeroSlide(index) {
 function startHeroCarousel() {
     clearInterval(heroTimer);
 
+    if (!heroSlides.length || !heroCounter) {
+        return;
+    }
+
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         heroTimer = setInterval(function () {
             showHeroSlide(heroCurrent + 1);
@@ -28,26 +39,30 @@ function startHeroCarousel() {
     }
 }
 
-document.getElementById("nut-banner-truoc").onclick = function () {
-    showHeroSlide(heroCurrent - 1);
-    startHeroCarousel();
-};
-
-document.getElementById("nut-banner-tiep").onclick = function () {
-    showHeroSlide(heroCurrent + 1);
-    startHeroCarousel();
-};
-
-var heroBanner = document.querySelector(".banner-xe");
-
-heroBanner.onfocusin = function () {
-    clearInterval(heroTimer);
-};
-heroBanner.onfocusout = function (event) {
-    if (!this.contains(event.relatedTarget)) {
+if (heroPrevButton) {
+    heroPrevButton.onclick = function () {
+        showHeroSlide(heroCurrent - 1);
         startHeroCarousel();
-    }
-};
+    };
+}
+
+if (heroNextButton) {
+    heroNextButton.onclick = function () {
+        showHeroSlide(heroCurrent + 1);
+        startHeroCarousel();
+    };
+}
+
+if (heroBanner) {
+    heroBanner.onfocusin = function () {
+        clearInterval(heroTimer);
+    };
+    heroBanner.onfocusout = function (event) {
+        if (!this.contains(event.relatedTarget)) {
+            startHeroCarousel();
+        }
+    };
+}
 
 startHeroCarousel();
 
@@ -61,9 +76,11 @@ var spinFrames = [
     "../images/777-view-03.png",
     "../images/777-view-07.png"
 ];
-for (var frameIndex = 0; frameIndex < spinFrames.length; frameIndex++) {
-    var preloadedFrame = new Image();
-    preloadedFrame.src = spinFrames[frameIndex];
+if (spinViewer) {
+    for (var frameIndex = 0; frameIndex < spinFrames.length; frameIndex++) {
+        var preloadedFrame = new Image();
+        preloadedFrame.src = spinFrames[frameIndex];
+    }
 }
 var tourbillonFrames = [];
 for (var tourbillonAngle = 1; tourbillonAngle <= 20; tourbillonAngle++) {
@@ -155,7 +172,7 @@ var carDetailsDialog = document.getElementById("hop-thoai-chi-tiet-xe");
 var detailsHero = document.getElementById("anh-dau-chi-tiet");
 var detailsImage = document.getElementById("anh-chi-tiet-xe");
 var turntableCanvas = document.getElementById("khung-hinh-xoay-xe");
-var turntableContext = turntableCanvas.getContext("2d");
+var turntableContext = turntableCanvas ? turntableCanvas.getContext("2d") : null;
 var turntableAngle = document.getElementById("goc-xe-dang-xem");
 var turntableAngleBadge = document.getElementById("nhan-goc-xe");
 var turntableHint = document.getElementById("goi-y-chon-goc-xe");
@@ -626,6 +643,10 @@ function formatVND(amount) {
 }
 
 function updatePinnedCount() {
+    if (!pinnedCountElement || !pinnedLink) {
+        return;
+    }
+
     var count = Object.keys(pinnedCars).length;
     pinnedCountElement.textContent = String(count);
     pinnedLink.setAttribute("aria-label", dich("Xe đã ghim, {count} xe", { count: count }));
@@ -650,17 +671,21 @@ function applyPinnedFilter() {
         carsTitle.textContent = dich(showPinnedOnly ? "Những xe bạn đã ghim" : "Những mẫu xe nổi bật");
     }
 
-    var pinnedLabel = pinnedLink.querySelector(".chu-lien-ket-xe-ghim");
-    pinnedLabel.textContent = dich(showPinnedOnly ? "Tất cả xe" : "Xe đã ghim");
-    pinnedLink.setAttribute(
-        "aria-label",
-        showPinnedOnly
-            ? dich("Hiển thị tất cả xe")
-            : dich("Xe đã ghim, {count} xe", { count: Object.keys(pinnedCars).length })
-    );
-    pinnedLink.href = showPinnedOnly
-        ? "index.html#bo-suu-tap"
-        : "index.html?favorites=1#bo-suu-tap";
+    if (pinnedLink) {
+        var pinnedLabel = pinnedLink.querySelector(".chu-lien-ket-xe-ghim");
+        if (pinnedLabel) {
+            pinnedLabel.textContent = dich(showPinnedOnly ? "Tất cả xe" : "Xe đã ghim");
+        }
+        pinnedLink.setAttribute(
+            "aria-label",
+            showPinnedOnly
+                ? dich("Hiển thị tất cả xe")
+                : dich("Xe đã ghim, {count} xe", { count: Object.keys(pinnedCars).length })
+        );
+        pinnedLink.href = showPinnedOnly
+            ? "index.html#bo-suu-tap"
+            : "index.html?favorites=1#bo-suu-tap";
+    }
 }
 
 function updatePinButton(pinButton, carId) {
@@ -736,9 +761,13 @@ applyPinnedFilter();
 
 var detailsOpener = null;
 var currentCarDetailsId = null;
-var turntableAngleButtons = turntableControls.querySelectorAll("button[data-angle]");
+var turntableAngleButtons = turntableControls ? turntableControls.querySelectorAll("button[data-angle]") : [];
 
 function resizeTurntableCanvas() {
+    if (!turntableCanvas || !turntableContext) {
+        return;
+    }
+
     var bounds = turntableCanvas.getBoundingClientRect();
     if (!bounds.width || !bounds.height) {
         return;
@@ -976,7 +1005,7 @@ function showCarDetails(carId) {
     var heroSlide = document.querySelector('.anh-trinh-chieu[data-car="' + carId + '"]');
     var galleryImage = document.querySelector('.the-xe a[href*="?xe=' + carId + '"] img');
     var frameSet = turntableFramesByCar[carId];
-    if (!carData || (!carCard && !heroSlide && !galleryImage && !(frameSet && frameSet.length))) {
+    if (!carData || !carDetailsDialog || (!carCard && !heroSlide && !galleryImage && !(frameSet && frameSet.length))) {
         return;
     }
 
@@ -1057,12 +1086,23 @@ function showCarDetails(carId) {
     ) {
         activateTurntable(carId);
     }
-    document.getElementById("nut-dong-chi-tiet-xe").focus();
+    var closeButton = document.getElementById("nut-dong-chi-tiet-xe");
+    if (closeButton) {
+        closeButton.focus();
+    }
 }
 
-document.querySelectorAll(".nut-xem-chi-tiet-xe, .anh-xe").forEach(function (trigger) {
-    trigger.onclick = function () {
-        showCarDetails(trigger.getAttribute("data-car"));
+document.querySelectorAll(".nut-xem-chi-tiet-xe, .anh-xe, .nut-lien-ket-gioi-thieu[data-car]").forEach(function (trigger) {
+    trigger.onclick = function (event) {
+        var carId = trigger.getAttribute("data-car");
+        if (!carId || !carDetailsDialog) {
+            return;
+        }
+        if (event && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) {
+            return;
+        }
+        event.preventDefault();
+        showCarDetails(carId);
     };
 });
 
@@ -1073,20 +1113,26 @@ document.querySelectorAll(".anh-trinh-chieu[data-car]").forEach(function (slide)
     };
 });
 
-spinViewer.onclick = function () {
-    showCarDetails("777");
-};
-
-spinViewer.onkeydown = function (event) {
-    if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
+if (spinViewer) {
+    spinViewer.onclick = function () {
         showCarDetails("777");
-    }
-};
+    };
 
-document.getElementById("nut-dong-chi-tiet-xe").onclick = function () {
-    carDetailsDialog.close();
-};
+    spinViewer.onkeydown = function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            showCarDetails("777");
+        }
+    };
+}
+
+var detailsCloseButton = document.getElementById("nut-dong-chi-tiet-xe");
+
+if (detailsCloseButton && carDetailsDialog) {
+    detailsCloseButton.onclick = function () {
+        carDetailsDialog.close();
+    };
+}
 
 var consultationWidget = document.getElementById("khung-tu-van");
 var consultationMenu = document.getElementById("thuc-don-tu-van");
@@ -1094,70 +1140,99 @@ var consultationToggle = document.getElementById("nut-mo-tu-van");
 var consultationClose = document.getElementById("nut-dong-tu-van");
 var consultationRegister = document.getElementById("nut-dang-ky-tu-van");
 
-function setConsultationMenuOpen(isOpen) {
-    consultationMenu.hidden = !isOpen;
-    consultationWidget.classList.toggle("dang-mo", isOpen);
-    consultationToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
-}
-
-consultationToggle.addEventListener("click", function () {
-    setConsultationMenuOpen(true);
-});
-
-consultationClose.addEventListener("click", function () {
-    setConsultationMenuOpen(false);
-    consultationToggle.focus();
-});
-
-consultationRegister.addEventListener("click", function () {
-    setConsultationMenuOpen(false);
-});
-
-document.addEventListener("click", function (event) {
-    if (!consultationMenu.hidden && !consultationWidget.contains(event.target)) {
-        setConsultationMenuOpen(false);
+if (consultationWidget && consultationMenu && consultationToggle && consultationClose && consultationRegister) {
+    function setConsultationMenuOpen(isOpen) {
+        consultationMenu.hidden = !isOpen;
+        consultationWidget.classList.toggle("dang-mo", isOpen);
+        consultationToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
     }
-});
 
-document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && !consultationMenu.hidden) {
+    consultationToggle.addEventListener("click", function () {
+        setConsultationMenuOpen(true);
+    });
+
+    consultationClose.addEventListener("click", function () {
         setConsultationMenuOpen(false);
         consultationToggle.focus();
-    }
-});
+    });
 
-turntableControls.addEventListener("click", function (event) {
-    var angleButton = event.target.closest("button[data-angle]");
-    if (!angleButton || !activeTurntableFrames.length) {
-        return;
-    }
+    consultationRegister.addEventListener("click", function () {
+        setConsultationMenuOpen(false);
+    });
 
-    var targetFrame = Math.round(Number(angleButton.dataset.angle) / 360 * activeTurntableFrames.length);
-    showTurntableFrame(targetFrame);
-});
+    document.addEventListener("click", function (event) {
+        if (!consultationMenu.hidden && !consultationWidget.contains(event.target)) {
+            setConsultationMenuOpen(false);
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && !consultationMenu.hidden) {
+            setConsultationMenuOpen(false);
+            consultationToggle.focus();
+        }
+    });
+}
+
+if (turntableControls) {
+    turntableControls.addEventListener("click", function (event) {
+        var angleButton = event.target.closest("button[data-angle]");
+        if (!angleButton || !activeTurntableFrames.length) {
+            return;
+        }
+
+        var targetFrame = Math.round(Number(angleButton.dataset.angle) / 360 * activeTurntableFrames.length);
+        showTurntableFrame(targetFrame);
+    });
+}
 
 window.addEventListener("resize", resizeTurntableCanvas);
 
-carDetailsDialog.onclick = function (event) {
-    if (event.target === carDetailsDialog) {
-        carDetailsDialog.close();
+function clearRequestedCarFromUrl() {
+    if (!window.history || typeof window.history.replaceState !== "function") {
+        return;
     }
-};
 
-carDetailsDialog.onclose = function () {
-    activeTurntableCar = null;
-    activeTurntableFrames = [];
-    activeTurntableImages = [];
-    turntableCanvas.hidden = true;
-    turntableAngleBadge.hidden = true;
-    turntableHint.hidden = true;
-    turntableControls.hidden = true;
-    turntableStatus.hidden = true;
-    detailsHero.classList.remove("dang-xoay");
-    if (detailsOpener && detailsOpener.isConnected) {
-        detailsOpener.focus();
+    var currentUrl = new URL(window.location.href);
+    if (!currentUrl.searchParams.has("xe")) {
+        return;
     }
-};
+
+    currentUrl.searchParams.delete("xe");
+    window.history.replaceState(
+        null,
+        "",
+        currentUrl.pathname.slice(currentUrl.pathname.lastIndexOf("/") + 1) + currentUrl.search + currentUrl.hash
+    );
+}
+
+if (carDetailsDialog) {
+    carDetailsDialog.onclick = function (event) {
+        if (event.target === carDetailsDialog) {
+            carDetailsDialog.close();
+        }
+    };
+
+    carDetailsDialog.onclose = function () {
+        if (carDetailsDialog.open) {
+            return;
+        }
+
+        activeTurntableCar = null;
+        activeTurntableFrames = [];
+        activeTurntableImages = [];
+        turntableCanvas.hidden = true;
+        turntableAngleBadge.hidden = true;
+        turntableHint.hidden = true;
+        turntableControls.hidden = true;
+        turntableStatus.hidden = true;
+        detailsHero.classList.remove("dang-xoay");
+        clearRequestedCarFromUrl();
+        if (detailsOpener && detailsOpener.isConnected) {
+            detailsOpener.focus();
+        }
+    };
+}
 
 var welcomeGate = document.getElementById("man-chao");
 var welcomeEnter = document.getElementById("nut-vao-trang");
@@ -1167,6 +1242,9 @@ var welcomeEnterLabel = document.getElementById("nhan-nut-vao-trang");
 var welcomeEngineSound = document.getElementById("am-thanh-dong-co");
 var welcomeSessionKey = "apexMotorsWelcomeVisited";
 var requestedCarId = new URLSearchParams(window.location.search).get("xe");
+var welcomeReady = Boolean(
+    welcomeGate && welcomeEnter && welcomeSkip && welcomeMute && welcomeEnterLabel && welcomeEngineSound
+);
 
 function playWelcomeEngineSound() {
     if (!welcomeEngineSound) {
@@ -1188,49 +1266,57 @@ function playWelcomeEngineSound() {
     }
 }
 
-welcomeMute.addEventListener("click", function () {
-    welcomeEngineSound.muted = !welcomeEngineSound.muted;
-    welcomeMute.setAttribute("aria-pressed", String(welcomeEngineSound.muted));
-    welcomeMute.textContent = dich(welcomeEngineSound.muted ? "BẬT ÂM THANH" : "TẮT ÂM THANH");
-});
-
-welcomeSkip.addEventListener("click", function () {
-    welcomeEngineSound.pause();
-    welcomeGate.close();
-    document.body.classList.remove("man-chao-dang-mo");
-    sessionStorage.setItem(welcomeSessionKey, "true");
-});
-
-if (requestedCarId) {
-    sessionStorage.setItem(welcomeSessionKey, "true");
-}
-
-if (!sessionStorage.getItem(welcomeSessionKey)) {
-    welcomeGate.showModal();
-    document.body.classList.add("man-chao-dang-mo");
-    welcomeEnter.focus();
-
-    welcomeGate.addEventListener("cancel", function (event) {
-        event.preventDefault();
+if (welcomeReady) {
+    welcomeMute.addEventListener("click", function () {
+        welcomeEngineSound.muted = !welcomeEngineSound.muted;
+        welcomeMute.setAttribute("aria-pressed", String(welcomeEngineSound.muted));
+        welcomeMute.textContent = dich(welcomeEngineSound.muted ? "BẬT ÂM THANH" : "TẮT ÂM THANH");
     });
 
-    welcomeEnter.addEventListener("click", function () {
-        welcomeEnter.disabled = true;
-        welcomeEnterLabel.textContent = "XE ĐANG LƯỚT QUA";
-        playWelcomeEngineSound();
-        welcomeGate.classList.add("dang-luot-qua");
-
-        var exitDelay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 2200;
-        window.setTimeout(function () {
-            welcomeGate.close();
-            document.body.classList.remove("man-chao-dang-mo");
-            sessionStorage.setItem(welcomeSessionKey, "true");
-        }, exitDelay);
+    welcomeSkip.addEventListener("click", function () {
+        welcomeEngineSound.pause();
+        welcomeGate.close();
+        document.body.classList.remove("man-chao-dang-mo");
+        sessionStorage.setItem(welcomeSessionKey, "true");
     });
+
+    if (requestedCarId) {
+        sessionStorage.setItem(welcomeSessionKey, "true");
+    }
+
+    if (!sessionStorage.getItem(welcomeSessionKey)) {
+        welcomeGate.showModal();
+        document.body.classList.add("man-chao-dang-mo");
+        welcomeEnter.focus();
+
+        welcomeGate.addEventListener("cancel", function (event) {
+            event.preventDefault();
+        });
+
+        welcomeEnter.addEventListener("click", function () {
+            welcomeEnter.disabled = true;
+            welcomeEnterLabel.textContent = "XE ĐANG LƯỚT QUA";
+            playWelcomeEngineSound();
+            welcomeGate.classList.add("dang-luot-qua");
+
+            var exitDelay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 2200;
+            window.setTimeout(function () {
+                welcomeGate.close();
+                document.body.classList.remove("man-chao-dang-mo");
+                sessionStorage.setItem(welcomeSessionKey, "true");
+            }, exitDelay);
+        });
+    }
 }
 
 if (requestedCarId && carDetailsData[requestedCarId]) {
-    showCarDetails(requestedCarId);
+    if (welcomeGate) {
+        // Old links such as index.html?xe=... open the model on the models page,
+        // so closing the details dialog leaves the visitor there instead of the homepage.
+        window.location.replace("sanpham.html" + window.location.search + window.location.hash);
+    } else if (carDetailsDialog) {
+        showCarDetails(requestedCarId);
+    }
 }
 
 document.addEventListener("apexLanguageChanged", function () {
@@ -1239,14 +1325,16 @@ document.addEventListener("apexLanguageChanged", function () {
     updatePinnedCount();
     applyPinnedFilter();
 
-    welcomeMute.textContent = dich(welcomeEngineSound.muted ? "BẬT ÂM THANH" : "TẮT ÂM THANH");
-    if (welcomeEnter.disabled) {
-        welcomeEnterLabel.textContent = dich("XE ĐANG LƯỚT QUA");
-    } else {
-        welcomeEnterLabel.textContent = dich("VÀO APEX MOTORS");
+    if (welcomeReady) {
+        welcomeMute.textContent = dich(welcomeEngineSound.muted ? "BẬT ÂM THANH" : "TẮT ÂM THANH");
+        if (welcomeEnter.disabled) {
+            welcomeEnterLabel.textContent = dich("XE ĐANG LƯỚT QUA");
+        } else {
+            welcomeEnterLabel.textContent = dich("VÀO APEX MOTORS");
+        }
     }
 
-    if (carDetailsDialog.open && currentCarDetailsId) {
+    if (carDetailsDialog && carDetailsDialog.open && currentCarDetailsId) {
         var openCarId = currentCarDetailsId;
         carDetailsDialog.close();
         showCarDetails(openCarId);
