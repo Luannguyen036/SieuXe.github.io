@@ -1191,7 +1191,7 @@ function playWelcomeEngineSound() {
 welcomeMute.addEventListener("click", function () {
     welcomeEngineSound.muted = !welcomeEngineSound.muted;
     welcomeMute.setAttribute("aria-pressed", String(welcomeEngineSound.muted));
-    welcomeMute.textContent = welcomeEngineSound.muted ? "BẬT ÂM THANH" : "TẮT ÂM THANH";
+    welcomeMute.textContent = dich(welcomeEngineSound.muted ? "BẬT ÂM THANH" : "TẮT ÂM THANH");
 });
 
 welcomeSkip.addEventListener("click", function () {
