@@ -90,7 +90,11 @@ var aventadorFrames = [
     "../images/aventador-svj-1.jpg",
     "../images/aventador-svj-2.jpg",
     "../images/aventador-svj-3.jpg",
-    "../images/aventador-svj-4.jpg"
+    "../images/aventador-svj-4.jpg",
+    "../images/aventador-svj-user-1.jpg",
+    "../images/aventador-svj-user-2.jpg",
+    "../images/aventador-svj-user-3.jpg",
+    "../images/aventador-svj-user-4.jpg"
 ];
 var venenoFrames = [
     "../images/veneno-roadster-1.jpg",
@@ -114,7 +118,11 @@ var mclaren720sFrames = [
     "../images/mclaren-720s-1.jpg",
     "../images/mclaren-720s-2.jpg",
     "../images/mclaren-720s-3.jpg",
-    "../images/mclaren-720s-4.jpg"
+    "../images/mclaren-720s-4.jpg",
+    "../images/mclaren-720s-user-1.jpg",
+    "../images/mclaren-720s-user-2.jpg",
+    "../images/mclaren-720s-user-3.jpg",
+    "../images/mclaren-720s-user-4.jpg"
 ];
 var apolloEvoFrames = [
     "../images/apollo-evo-1.jpg",
@@ -146,6 +154,24 @@ var bugattiDivoFrames = [
     "../images/bugatti-divo-3.jpg",
     "../images/bugatti-divo-4.jpg"
 ];
+var corvetteC8Zr1Frames = [
+    "../images/corvette-c8-zr1-1.jpg",
+    "../images/corvette-c8-zr1-2.jpg",
+    "../images/corvette-c8-zr1-3.jpg",
+    "../images/corvette-c8-zr1-4.jpg"
+];
+var mercedesAmgGtBlackSeriesFrames = [
+    "../images/mercedes-amg-gt-black-series-1.jpg",
+    "../images/mercedes-amg-gt-black-series-2.jpg",
+    "../images/mercedes-amg-gt-black-series-3.jpg",
+    "../images/mercedes-amg-gt-black-series-4.jpg"
+];
+var lamborghiniHuracanStoFrames = [
+    "../images/lamborghini-huracan-sto-1.jpg",
+    "../images/lamborghini-huracan-sto-2.jpg",
+    "../images/lamborghini-huracan-sto-3.jpg",
+    "../images/lamborghini-huracan-sto-4.jpg"
+];
 var turntableFramesByCar = {
     "777": spinFrames,
     "tourbillon": tourbillonFrames,
@@ -158,7 +184,10 @@ var turntableFramesByCar = {
     "bmw-m4": bmwM4Frames,
     "apollo-ie": apolloIeFrames,
     "fxxk-evo": fxxkEvoFrames,
-    "bugatti-divo": bugattiDivoFrames
+    "bugatti-divo": bugattiDivoFrames,
+    "corvette-c8-zr1": corvetteC8Zr1Frames,
+    "mercedes-amg-gt-black-series": mercedesAmgGtBlackSeriesFrames,
+    "lamborghini-huracan-sto": lamborghiniHuracanStoFrames
 };
 var turntableFrameIndexes = Object.create(null);
 var carDetailsDialog = document.getElementById("hop-thoai-chi-tiet-xe");
@@ -522,9 +551,75 @@ var carDetailsData = {
             ["Lốp", "285/30 R20 trước · 355/25 R21 sau"],
             ["Số lượng", "Giới hạn 40 chiếc"]
         ]
+    },
+    "corvette-c8-zr1": {
+        brand: "CHEVROLET · CORVETTE",
+        name: "Corvette C8 ZR1",
+        tagline: "Corvette động cơ đặt giữa với kiểu dáng đường đua; tên phiên bản nhận diện sơ bộ từ ảnh người dùng gửi.",
+        story: "Bộ ảnh được người dùng cung cấp và nhận diện sơ bộ là Chevrolet Corvette C8 ZR1. Các thông số dưới đây là thông số tham khảo của phiên bản ZR1; vui lòng xác nhận đúng phiên bản trước khi dùng như dữ liệu chính thức. Hình ảnh mang phong cách trò chơi đua xe.",
+        sourceUrl: "https://www.chevrolet.com/performance/corvette",
+        sourceLabel: "Chevrolet Corvette · cần xác nhận phiên bản",
+        cardPrice: "Thông số và giá cần xác nhận phiên bản",
+        priceEUR: null,
+        topSpeed: "375",
+        speedNote: "KM/H · THAM KHẢO BẢN ZR1",
+        speedValue: 375,
+        power: "1.064 hp",
+        acceleration: "Khoảng 2,3 giây",
+        specifications: [
+            ["Động cơ", "V8 5.5L tăng áp kép (bản ZR1, tham khảo)"],
+            ["Công suất", "1.064 hp (bản ZR1, tham khảo)"],
+            ["Tăng tốc 0–100 km/h", "Khoảng 2,3 giây (tham khảo)"],
+            ["Tốc độ tối đa", "Khoảng 375 km/h (tham khảo)"],
+            ["Ghi chú", "Tên phiên bản nhận diện sơ bộ từ ảnh; cần xác nhận"]
+        ]
+    },
+    "mercedes-amg-gt-black-series": {
+        brand: "MERCEDES-AMG · GT BLACK SERIES",
+        name: "AMG GT Black Series",
+        tagline: "Phiên bản AMG GT thiên về đường đua với cánh gió lớn; mẫu xe được nhận diện sơ bộ từ ảnh.",
+        story: "Bộ ảnh được người dùng cung cấp và nhận diện sơ bộ là Mercedes-AMG GT Black Series. Các thông số là dữ liệu tham khảo cho phiên bản Black Series; cấu hình trong ảnh có thể là xe tùy biến hoặc hình ảnh trong trò chơi đua xe, vì vậy cần xác nhận trước khi coi là cấu hình thực tế.",
+        sourceUrl: "https://www.mercedes-amg.com/en/vehicles/gt/black-series.html",
+        sourceLabel: "Mercedes-AMG GT Black Series · thông số tham khảo",
+        cardPrice: "Thông số và giá tham khảo",
+        priceEUR: null,
+        topSpeed: "325",
+        speedNote: "KM/H · THÔNG SỐ THAM KHẢO",
+        speedValue: 325,
+        power: "730 PS",
+        acceleration: "3,2 giây",
+        specifications: [
+            ["Động cơ", "V8 4.0L biturbo"],
+            ["Công suất", "730 PS (bản Black Series, tham khảo)"],
+            ["Mô-men xoắn", "800 Nm (tham khảo)"],
+            ["Tăng tốc 0–100 km/h", "3,2 giây (tham khảo)"],
+            ["Tốc độ tối đa", "325 km/h (tham khảo)"],
+            ["Ghi chú", "Tên phiên bản nhận diện sơ bộ từ ảnh; cần xác nhận"]
+        ]
+    },
+    "lamborghini-huracan-sto": {
+        brand: "LAMBORGHINI · V10 · TRACK-FOCUSED",
+        name: "Huracán STO",
+        tagline: "Bản Huracán tập trung cho đường đua, với cánh gió lớn và thân xe khí động học; tên xe nhận diện sơ bộ từ ảnh.",
+        story: "Bộ ảnh được người dùng cung cấp và nhận diện sơ bộ là Lamborghini Huracán STO. Thông số dưới đây là thông số tham khảo của Huracán STO tiêu chuẩn; màu sơn, cánh gió và đồ họa trong ảnh có thể là tùy biến hoặc hình ảnh trong trò chơi đua xe.",
+        sourceUrl: "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+        sourceLabel: "Lamborghini Huracán STO · thông số tham khảo",
+        cardPrice: "Thông số và giá tham khảo",
+        priceEUR: null,
+        topSpeed: "310",
+        speedNote: "KM/H · THÔNG SỐ THAM KHẢO",
+        speedValue: 310,
+        power: "640 CV",
+        acceleration: "3,0 giây",
+        specifications: [
+            ["Động cơ", "V10 5.2L hút khí tự nhiên"],
+            ["Công suất", "640 CV"],
+            ["Mô-men xoắn", "565 Nm"],
+            ["Tăng tốc 0–100 km/h", "3,0 giây (tham khảo)"],
+            ["Tốc độ tối đa", "310 km/h (tham khảo)"],
+            ["Ghi chú", "Tên phiên bản nhận diện sơ bộ từ ảnh; cần xác nhận"]
+        ]
     }
-
-    ,
 };
 
 var EUR_TO_USD_RATE = 1.08;
