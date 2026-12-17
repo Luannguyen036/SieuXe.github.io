@@ -2076,7 +2076,10 @@ body::after {
 }
 
 .nhan-dong-ho {
+    display: block;
+    width: 100%;
     max-width: 100%;
+    box-sizing: border-box;
     color: #a7aab2;
     font-size: 11px;
     letter-spacing: 1.5px;
