@@ -1048,7 +1048,7 @@ function activateTurntable(carId) {
             ? mistralViewLabels[index]
             : carId === "pagani-imola"
                 ? imolaViewLabels[index]
-                : carId === "mclaren-720s"
+                : carId === "mclaren-720s" || carId === "mclaren-720s-white"
                     ? mclarenViewLabels[index]
                     : carId === "apollo-evo"
                         ? apolloViewLabels[index]
@@ -1152,20 +1152,7 @@ function showCarDetails(carId) {
     detailsOpener = document.activeElement;
     carDetailsDialog.showModal();
     carDetailsDialog.scrollTop = 0;
-    if (
-        carId === "777"
-        || carId === "tourbillon"
-        || carId === "aventador"
-        || carId === "veneno"
-        || carId === "bugatti-mistral"
-        || carId === "pagani-imola"
-        || carId === "mclaren-720s"
-        || carId === "apollo-evo"
-        || carId === "bmw-m4"
-        || carId === "apollo-ie"
-        || carId === "fxxk-evo"
-        || carId === "bugatti-divo"
-    ) {
+    if (frameSet && frameSet.length) {
         activateTurntable(carId);
     }
     var closeButton = document.getElementById("nut-dong-chi-tiet-xe");
