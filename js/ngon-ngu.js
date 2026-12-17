@@ -97,7 +97,7 @@ var banDich = {
     "XEM THÔNG SỐ": ["VIEW SPECIFICATIONS", "スペックを見る", "查看参数", "제원 보기", "VOIR LES FICHES", "VER ESPECIFICACIONES"],
     "APEX MOTORS · SIÊU XE": ["APEX MOTORS · SUPERCARS", "APEX MOTORS · スーパーカー", "APEX MOTORS · 超级跑车", "APEX MOTORS · 슈퍼카", "APEX MOTORS · SUPERCARS", "APEX MOTORS · SUPERAUTOS"],
     "Ba cỗ máy tiêu biểu": ["Three standout machines", "注目の3台", "三款代表车型", "대표 차량 세 대", "Trois machines remarquables", "Tres máquinas destacadas"],
-    "Đây là trang giới thiệu thông tin và hình ảnh siêu xe, không phải cửa hàng bán xe. Chọn một mẫu để xem thông số; mở trang sản phẩm để khám phá toàn bộ 21 mẫu xe.": ["This site showcases supercars; it is not a car dealership. Select a model to view its specifications, or visit the models page to explore all 21 models.", "このサイトはスーパーカーの紹介サイトであり、販売店ではありません。車を選ぶと仕様を確認でき、モデル一覧では全21台をご覧いただけます。", "本网站用于介绍超级跑车，并非汽车经销商。选择车型可查看参数，也可前往车型页面浏览全部 21 款车。", "이 사이트는 슈퍼카 소개 페이지이며 판매점이 아닙니다. 차량을 선택해 제원을 확인하거나 모델 페이지에서 전체 21대를 둘러보세요.", "Ce site présente des supercars et ne vend pas de véhicules. Sélectionnez un modèle pour voir ses caractéristiques ou consultez la page des modèles pour découvrir les 21 modèles.", "Este sitio presenta superdeportivos; no es un concesionario. Selecciona un modelo para ver sus datos o visita la página de modelos para explorar los 21 modelos."],
+    "Đây là trang giới thiệu thông tin và hình ảnh siêu xe, không phải cửa hàng bán xe. Chọn một mẫu để xem thông số; mở trang sản phẩm để khám phá toàn bộ 12 mẫu xe.": ["This site showcases supercars; it is not a car dealership. Select a model to view its specifications, or visit the models page to explore all 12 models.", "このサイトはスーパーカーの紹介サイトであり、販売店ではありません。車を選ぶと仕様を確認でき、モデル一覧では全12台をご覧いただけます。", "本网站用于介绍超级跑车，并非汽车经销商。选择车型可查看参数，也可前往车型页面浏览全部 12 款车。", "이 사이트는 슈퍼카 소개 페이지이며 판매점이 아닙니다. 차량을 선택해 제원을 확인하거나 모델 페이지에서 전체 12대를 둘러보세요.", "Ce site présente des supercars et ne vend pas de véhicules. Sélectionnez un modèle pour voir ses caractéristiques ou consultez la page des modèles pour découvrir les 12 modèles.", "Este sitio presenta superdeportivos; no es un concesionario. Selecciona un modelo para ver sus datos o visita la página de modelos para explorar los 12 modelos."],
     "Chưa có xe được ghim. Hãy chọn “Ghim xe” ở mẫu bạn yêu thích.": [
         "You have no pinned cars yet. Select “Pin car” on a model you like.",
         "お気に入りの車はまだありません。気になるモデルの「お気に入り」を選択してください。",
@@ -134,7 +134,7 @@ var banDich = {
         "Une supercar V12 équipée de l'aérodynamique active ALA 2.0 et d'une transmission intégrale.",
         "Un superdeportivo V12 con aerodinámica activa ALA 2.0 y tracción total."
     ],
-    "XEM TOÀN BỘ 21 MẪU XE": ["EXPLORE ALL 21 MODELS", "全21モデルを見る", "查看全部 21 款车型", "전체 21개 모델 보기", "DÉCOUVRIR LES 21 MODÈLES", "VER LOS 21 MODELOS"],
+    "XEM TOÀN BỘ 12 MẪU XE": ["EXPLORE ALL 12 MODELS", "全12モデルを見る", "查看全部 12 款车型", "전체 12개 모델 보기", "DÉCOUVRIR LES 12 MODÈLES", "VER LOS 12 MODELOS"],
     "APEX MOTORS · LIÊN HỆ": ["APEX MOTORS · CONTACT", "APEX MOTORS · お問い合わせ", "APEX MOTORS · 联系", "APEX MOTORS · 연락처", "APEX MOTORS · CONTACT", "APEX MOTORS · CONTACTO"],
     "Kết nối với chúng tôi": ["Get in touch", "お問い合わせ", "联系我们", "문의하기", "Nous contacter", "Contáctanos"],
     "Liên hệ nếu bạn muốn trao đổi về nội dung giới thiệu siêu xe trên website.": [
