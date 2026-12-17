@@ -90,11 +90,7 @@ var aventadorFrames = [
     "../images/aventador-svj-1.jpg",
     "../images/aventador-svj-2.jpg",
     "../images/aventador-svj-3.jpg",
-    "../images/aventador-svj-4.jpg",
-    "../images/aventador-svj-user-1.jpg",
-    "../images/aventador-svj-user-2.jpg",
-    "../images/aventador-svj-user-3.jpg",
-    "../images/aventador-svj-user-4.jpg"
+    "../images/aventador-svj-4.jpg"
 ];
 var venenoFrames = [
     "../images/veneno-roadster-1.jpg",
@@ -118,11 +114,7 @@ var mclaren720sFrames = [
     "../images/mclaren-720s-1.jpg",
     "../images/mclaren-720s-2.jpg",
     "../images/mclaren-720s-3.jpg",
-    "../images/mclaren-720s-4.jpg",
-    "../images/mclaren-720s-user-1.jpg",
-    "../images/mclaren-720s-user-2.jpg",
-    "../images/mclaren-720s-user-3.jpg",
-    "../images/mclaren-720s-user-4.jpg"
+    "../images/mclaren-720s-4.jpg"
 ];
 var apolloEvoFrames = [
     "../images/apollo-evo-1.jpg",
@@ -172,6 +164,18 @@ var lamborghiniHuracanStoFrames = [
     "../images/lamborghini-huracan-sto-3.jpg",
     "../images/lamborghini-huracan-sto-4.jpg"
 ];
+var mclaren720sWhiteFrames = [
+    "../images/mclaren-720s-user-1.jpg",
+    "../images/mclaren-720s-user-2.jpg",
+    "../images/mclaren-720s-user-3.jpg",
+    "../images/mclaren-720s-user-4.jpg"
+];
+var aventadorSvjBlackBlueFrames = [
+    "../images/aventador-svj-user-1.jpg",
+    "../images/aventador-svj-user-2.jpg",
+    "../images/aventador-svj-user-3.jpg",
+    "../images/aventador-svj-user-4.jpg"
+];
 var turntableFramesByCar = {
     "777": spinFrames,
     "tourbillon": tourbillonFrames,
@@ -187,7 +191,9 @@ var turntableFramesByCar = {
     "bugatti-divo": bugattiDivoFrames,
     "corvette-c8-zr1": corvetteC8Zr1Frames,
     "mercedes-amg-gt-black-series": mercedesAmgGtBlackSeriesFrames,
-    "lamborghini-huracan-sto": lamborghiniHuracanStoFrames
+    "lamborghini-huracan-sto": lamborghiniHuracanStoFrames,
+    "mclaren-720s-white": mclaren720sWhiteFrames,
+    "aventador-svj-black-blue": aventadorSvjBlackBlueFrames
 };
 var turntableFrameIndexes = Object.create(null);
 var carDetailsDialog = document.getElementById("hop-thoai-chi-tiet-xe");
@@ -554,7 +560,7 @@ var carDetailsData = {
     },
     "corvette-c8-zr1": {
         brand: "CHEVROLET · CORVETTE",
-        name: "Corvette C8 ZR1",
+        name: "Corvette C8 ZR1 · Đen",
         tagline: "Corvette động cơ đặt giữa với kiểu dáng đường đua; tên phiên bản nhận diện sơ bộ từ ảnh người dùng gửi.",
         story: "Bộ ảnh được người dùng cung cấp và nhận diện sơ bộ là Chevrolet Corvette C8 ZR1. Các thông số dưới đây là thông số tham khảo của phiên bản ZR1; vui lòng xác nhận đúng phiên bản trước khi dùng như dữ liệu chính thức. Hình ảnh mang phong cách trò chơi đua xe.",
         sourceUrl: "https://www.chevrolet.com/performance/corvette",
@@ -576,7 +582,7 @@ var carDetailsData = {
     },
     "mercedes-amg-gt-black-series": {
         brand: "MERCEDES-AMG · GT BLACK SERIES",
-        name: "AMG GT Black Series",
+        name: "AMG GT Black Series · Đen trắng",
         tagline: "Phiên bản AMG GT thiên về đường đua với cánh gió lớn; mẫu xe được nhận diện sơ bộ từ ảnh.",
         story: "Bộ ảnh được người dùng cung cấp và nhận diện sơ bộ là Mercedes-AMG GT Black Series. Các thông số là dữ liệu tham khảo cho phiên bản Black Series; cấu hình trong ảnh có thể là xe tùy biến hoặc hình ảnh trong trò chơi đua xe, vì vậy cần xác nhận trước khi coi là cấu hình thực tế.",
         sourceUrl: "https://www.mercedes-amg.com/en/vehicles/gt/black-series.html",
@@ -599,7 +605,7 @@ var carDetailsData = {
     },
     "lamborghini-huracan-sto": {
         brand: "LAMBORGHINI · V10 · TRACK-FOCUSED",
-        name: "Huracán STO",
+        name: "Huracán STO · Đen",
         tagline: "Bản Huracán tập trung cho đường đua, với cánh gió lớn và thân xe khí động học; tên xe nhận diện sơ bộ từ ảnh.",
         story: "Bộ ảnh được người dùng cung cấp và nhận diện sơ bộ là Lamborghini Huracán STO. Thông số dưới đây là thông số tham khảo của Huracán STO tiêu chuẩn; màu sơn, cánh gió và đồ họa trong ảnh có thể là tùy biến hoặc hình ảnh trong trò chơi đua xe.",
         sourceUrl: "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
@@ -621,6 +627,17 @@ var carDetailsData = {
         ]
     }
 };
+
+carDetailsData["mclaren-720s-white"] = Object.assign({}, carDetailsData["mclaren-720s"], {
+    name: "720S · Trắng",
+    tagline: "McLaren 720S màu trắng trong bộ ảnh người dùng cung cấp.",
+    story: "Mẫu xe này được thêm riêng theo yêu cầu, dù McLaren 720S đã có một mục khác trong danh sách. Bộ ảnh màu trắng do người dùng cung cấp; thông số kỹ thuật dùng chung với McLaren 720S tiêu chuẩn."
+});
+carDetailsData["aventador-svj-black-blue"] = Object.assign({}, carDetailsData["aventador"], {
+    name: "Aventador SVJ · Đen xanh",
+    tagline: "Lamborghini Aventador SVJ màu đen xanh trong bộ ảnh người dùng cung cấp.",
+    story: "Mẫu xe này được thêm riêng theo yêu cầu, dù Lamborghini Aventador SVJ đã có một mục khác trong danh sách. Bộ ảnh đen xanh do người dùng cung cấp; thông số kỹ thuật dùng chung với Aventador SVJ tiêu chuẩn."
+});
 
 var EUR_TO_USD_RATE = 1.08;
 var USD_TO_VND_RATE = 26000;
