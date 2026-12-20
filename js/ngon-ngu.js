@@ -273,6 +273,38 @@ var banDich = {
         "Coordonnées d'APEX Motors.",
         "Información de contacto de APEX Motors."
     ],
+    "Bộ ảnh McLaren 720S màu trắng, được thêm riêng theo yêu cầu; thông số dùng chung với bản 720S tiêu chuẩn.": [
+        "A set of images of a white McLaren 720S, added separately at the user's request; it shares the standard 720S specifications.",
+        "ユーザーの依頼により個別に追加された白いMcLaren 720Sの画像セットです。仕様は標準の720Sと共通です。",
+        "应用户要求单独添加的白色 McLaren 720S 图片集；其参数与标准版 720S 相同。",
+        "사용자 요청으로 별도로 추가한 흰색 McLaren 720S 이미지 모음이며, 제원은 기본 720S와 동일합니다.",
+        "Un ensemble d'images d'une McLaren 720S blanche, ajouté séparément à la demande de l'utilisateur ; ses caractéristiques sont celles de la 720S standard.",
+        "Un conjunto de imágenes de un McLaren 720S blanco, añadido por separado a petición del usuario; comparte las especificaciones del 720S estándar."
+    ],
+    "Bộ ảnh Aventador SVJ màu đen xanh, được thêm riêng theo yêu cầu bên cạnh mục xe hiện có.": [
+        "A set of images of a black-and-blue Aventador SVJ, added separately at the user's request alongside the existing car entry.",
+        "既存の車両項目に加え、ユーザーの依頼により個別に追加された黒と青のAventador SVJの画像セットです。",
+        "应用户要求，在现有车型条目旁单独添加的黑蓝配色 Aventador SVJ 图片集。",
+        "기존 차량 항목과 함께 사용자 요청으로 별도 추가한 검정·파랑 Aventador SVJ 이미지 모음입니다.",
+        "Un ensemble d'images d'une Aventador SVJ noire et bleue, ajouté séparément à la demande de l'utilisateur à côté de la fiche existante.",
+        "Un conjunto de imágenes de un Aventador SVJ negro y azul, añadido por separado a petición del usuario junto a la ficha existente."
+    ],
+    "Ảnh màn chào, bộ ảnh Chevrolet Corvette, McLaren 720S trắng, Lamborghini Aventador SVJ đen xanh, Mercedes-AMG GT Black Series đen trắng và Lamborghini Huracán STO đen, cùng ảnh các mẫu Pagani Huayra Imola, Bugatti Centodieci, Chiron Profilée, La Voiture Noire, Maybach Exelero, Pagani Codalunga, SP Automotive Chaos, Rolls-Royce Sweptail, Boat Tail và La Rose Noire Droptail do người dùng cung cấp. Các ảnh xe còn lại là tư liệu minh họa trong dự án; hãy xác minh quyền sử dụng và bổ sung đúng tác giả trước khi công khai website.": [
+        "The welcome-screen image and image sets of a Chevrolet Corvette, white McLaren 720S, black-and-blue Lamborghini Aventador SVJ, black-and-white Mercedes-AMG GT Black Series, and black Lamborghini Huracán STO, along with images of the Pagani Huayra Imola, Bugatti Centodieci, Chiron Profilée, La Voiture Noire, Maybach Exelero, Pagani Codalunga, SP Automotive Chaos, Rolls-Royce Sweptail, Boat Tail, and La Rose Noire Droptail, were provided by the user. The remaining car images are illustrative materials for this project; verify usage rights and add the correct creator credits before making the website public.",
+        "ウェルカム画面の画像、およびChevrolet Corvette、白いMcLaren 720S、黒と青のLamborghini Aventador SVJ、黒と白のMercedes-AMG GT Black Series、黒いLamborghini Huracán STOの画像セットに加え、Pagani Huayra Imola、Bugatti Centodieci、Chiron Profilée、La Voiture Noire、Maybach Exelero、Pagani Codalunga、SP Automotive Chaos、Rolls-Royce Sweptail、Boat Tail、La Rose Noire Droptailの画像はユーザー提供です。その他の車両画像は本プロジェクトの参考資料です。ウェブサイトを公開する前に、使用権を確認し、正確な作者名を記載してください。",
+        "欢迎页图片，以及 Chevrolet Corvette、白色 McLaren 720S、黑蓝色 Lamborghini Aventador SVJ、黑白色 Mercedes-AMG GT Black Series、黑色 Lamborghini Huracán STO 的图片集，还有 Pagani Huayra Imola、Bugatti Centodieci、Chiron Profilée、La Voiture Noire、Maybach Exelero、Pagani Codalunga、SP Automotive Chaos、Rolls-Royce Sweptail、Boat Tail 和 La Rose Noire Droptail 的图片均由用户提供。其余车辆图片是本项目的示意资料；网站公开前请核实使用权并补充正确的作者信息。",
+        "환영 화면 이미지와 Chevrolet Corvette, 흰색 McLaren 720S, 검정·파랑 Lamborghini Aventador SVJ, 검정·흰색 Mercedes-AMG GT Black Series, 검정 Lamborghini Huracán STO 이미지 세트, 그리고 Pagani Huayra Imola, Bugatti Centodieci, Chiron Profilée, La Voiture Noire, Maybach Exelero, Pagani Codalunga, SP Automotive Chaos, Rolls-Royce Sweptail, Boat Tail, La Rose Noire Droptail 이미지는 사용자가 제공했습니다. 나머지 차량 이미지는 프로젝트의 참고 자료입니다. 웹사이트를 공개하기 전에 사용 권한을 확인하고 정확한 제작자 표기를 추가하세요.",
+        "L'image de l'écran d'accueil, les ensembles d'images d'une Chevrolet Corvette, d'une McLaren 720S blanche, d'une Lamborghini Aventador SVJ noire et bleue, d'une Mercedes-AMG GT Black Series noire et blanche et d'une Lamborghini Huracán STO noire, ainsi que les images des Pagani Huayra Imola, Bugatti Centodieci, Chiron Profilée, La Voiture Noire, Maybach Exelero, Pagani Codalunga, SP Automotive Chaos, Rolls-Royce Sweptail, Boat Tail et La Rose Noire Droptail, ont été fournis par l'utilisateur. Les autres images de voitures sont des illustrations pour ce projet ; vérifiez les droits d'utilisation et ajoutez les crédits exacts avant toute publication du site.",
+        "El usuario proporcionó la imagen de bienvenida, los conjuntos de imágenes de un Chevrolet Corvette, un McLaren 720S blanco, un Lamborghini Aventador SVJ negro y azul, un Mercedes-AMG GT Black Series blanco y negro y un Lamborghini Huracán STO negro, además de imágenes de los Pagani Huayra Imola, Bugatti Centodieci, Chiron Profilée, La Voiture Noire, Maybach Exelero, Pagani Codalunga, SP Automotive Chaos, Rolls-Royce Sweptail, Boat Tail y La Rose Noire Droptail. Las demás imágenes de coches son material ilustrativo del proyecto; antes de publicar el sitio, verifica los derechos de uso y añade los créditos correctos."
+    ],
+    "Một số ảnh siêu xe là ảnh chụp màn hình hoặc ảnh dựng theo phong cách trò chơi đua xe; chỉ dùng để minh họa và cần xác minh cấu hình thực tế.": [
+        "Some supercar images are screenshots or renders styled like racing games; they are for illustration only, and the actual vehicle specifications should be verified.",
+        "一部のスーパーカー画像は、レースゲーム風のスクリーンショットまたはレンダーです。参考用としてのみ使用し、実車の仕様は確認してください。",
+        "部分超级跑车图片是赛车游戏风格的截图或渲染图，仅供示意；实际车型配置仍需核实。",
+        "일부 슈퍼카 이미지는 레이싱 게임 스타일의 스크린샷 또는 렌더링 이미지입니다. 참고용으로만 사용하고 실제 차량 사양은 확인해야 합니다.",
+        "Certaines images de supercars sont des captures d'écran ou des rendus de style jeu de course ; elles sont uniquement illustratives et les caractéristiques réelles du véhicule doivent être vérifiées.",
+        "Algunas imágenes de superdeportivos son capturas de pantalla o recreaciones con estilo de videojuego de carreras; son solo ilustrativas y deben verificarse las especificaciones reales del vehículo."
+    ],
     "APEX MOTORS · TUYỂN CHỌN": ["APEX MOTORS · THE SELECTION", "APEX MOTORS · セレクション", "APEX MOTORS · 精选", "APEX MOTORS · 셀렉션", "APEX MOTORS · SÉLECTION", "APEX MOTORS · SELECCIÓN"],
     "Những sản phẩm nổi bật.": ["Featured cars.", "注目のモデル。", "精选车型。", "주요 차량.", "Modèles en vedette.", "Modelos destacados."],
     "Đây là trang giới thiệu và tham khảo, không phải cửa hàng bán xe. Chọn một mẫu để mở thông số chi tiết; các mức giá chỉ là giá công bố ban đầu nếu có.": [
@@ -409,6 +441,58 @@ var banDich = {
         "APEX Motors는 학습용 소개 웹사이트이며 전시장이나 차량 판매 업체가 아닙니다. 제원과 가격은 참고용이며 모델, 시기, 시장에 따라 달라질 수 있습니다.",
         "APEX Motors est un site éducatif de présentation, pas un showroom ni un vendeur. Les caractéristiques et prix sont indicatifs et peuvent varier selon la version, la date et le marché.",
         "APEX Motors es un sitio educativo de presentación, no un concesionario ni vendedor. Los datos y precios son orientativos y pueden variar según la versión, la fecha y el mercado."
+    ],
+    "APEX Motors là nền tảng nội dung độc lập, không phải đại lý và không đại diện cho bất kỳ hãng xe nào. Nội dung tập trung khám phá thiết kế, kỹ thuật và câu chuyện phía sau mỗi mẫu xe.": [
+        "APEX Motors is an independent editorial platform about supercars—not a dealership or a representative of any marque. We explore the design, engineering, and stories behind each car.",
+        "APEX Motorsはスーパーカーを扱う独立した編集プラットフォームです。販売店でも、いずれかの自動車ブランドの代理でもありません。各モデルのデザイン、技術、背景にあるストーリーを探ります。",
+        "APEX Motors 是一个独立的超级跑车内容平台，并非经销商，也不代表任何汽车品牌。我们关注每款车型背后的设计、工程技术与故事。",
+        "APEX Motors는 슈퍼카를 다루는 독립 콘텐츠 플랫폼이며, 딜러나 어떤 브랜드의 대리인도 아닙니다. 각 모델의 디자인, 엔지니어링, 그 뒤에 담긴 이야기를 살펴봅니다.",
+        "APEX Motors est une plateforme éditoriale indépendante consacrée aux supercars : ni concessionnaire ni représentante d'une marque. Elle explore le design, l'ingénierie et les récits derrière chaque modèle.",
+        "APEX Motors es una plataforma editorial independiente sobre superdeportivos; no es un concesionario ni representa a ninguna marca. Explora el diseño, la ingeniería y las historias detrás de cada modelo."
+    ],
+    "NGUYÊN TẮC BIÊN TẬP": ["EDITORIAL PRINCIPLES", "編集方針", "编辑原则", "편집 원칙", "PRINCIPES ÉDITORIAUX", "PRINCIPIOS EDITORIALES"],
+    "Thông tin có nguồn, giới hạn rõ ràng.": [
+        "Sources in view. Clear limits.",
+        "出典を明示し、情報の範囲を明確に。",
+        "注明来源，清晰界定信息范围。",
+        "출처를 밝히고 정보의 범위를 명확히 합니다.",
+        "Des sources explicites, des limites claires.",
+        "Fuentes claras, límites bien definidos."
+    ],
+    "APEX ưu tiên cách trình bày có căn cứ, phân biệt thông tin tham khảo với điều đã được xác nhận.": [
+        "APEX favors evidence-led storytelling, distinguishing reference material from information that has been confirmed.",
+        "APEXは根拠に基づく表現を重視し、参考情報と確認済みの情報を区別します。",
+        "APEX 注重以依据为基础的呈现，并区分参考信息与已确认的信息。",
+        "APEX는 근거에 기반한 표현을 지향하며 참고 정보와 확인된 사실을 구분합니다.",
+        "APEX privilégie une présentation étayée, en distinguant les éléments indicatifs des informations confirmées.",
+        "APEX prioriza una presentación fundamentada y distingue la información de referencia de la que ha sido confirmada."
+    ],
+    "Ưu tiên nguồn đáng tin cậy": ["Reliable sources first", "信頼できる情報源を優先", "优先采用可靠来源", "신뢰할 수 있는 출처 우선", "Privilégier les sources fiables", "Prioridad a las fuentes fiables"],
+    "APEX ưu tiên đối chiếu thông tin kỹ thuật với nguồn có thể kiểm tra và ghi rõ khi thông tin chỉ mang tính tham khảo.": [
+        "APEX prioritizes checking technical information against verifiable sources and clearly identifying details that are for reference only.",
+        "APEXは技術情報を確認可能な情報源と照合することを重視し、参考情報にとどまる内容はその旨を明記します。",
+        "APEX 优先将技术信息与可核查来源进行比对，并明确标注仅供参考的内容。",
+        "APEX는 기술 정보를 확인 가능한 출처와 대조하고, 참고용 정보는 그 점을 명확히 밝히는 것을 우선합니다.",
+        "APEX privilégie le recoupement des informations techniques avec des sources vérifiables et signale clairement les éléments donnés à titre indicatif.",
+        "APEX prioriza contrastar la información técnica con fuentes verificables e indicar claramente qué datos son solo orientativos."
+    ],
+    "Ghi rõ ngữ cảnh": ["Context matters", "背景・条件を明記", "注明适用背景", "적용 맥락을 명확히", "Préciser le contexte", "Aclarar el contexto"],
+    "Thông số và giá có thể khác theo phiên bản, thời điểm và thị trường; nội dung cần nêu rõ tính chất tham khảo.": [
+        "Specifications and prices may vary by version, date, and market; content should make clear when figures are indicative.",
+        "仕様や価格はモデル、時期、市場によって異なる場合があります。数値が参考情報である場合は、その旨を明確にします。",
+        "参数和价格可能因版本、时间和市场而异；对于参考数据，应明确说明其性质。",
+        "제원과 가격은 모델, 시점, 시장에 따라 달라질 수 있으므로 참고용 수치임을 분명히 표시합니다.",
+        "Les caractéristiques et les prix peuvent varier selon la version, la période et le marché ; leur caractère indicatif doit être précisé.",
+        "Las especificaciones y los precios pueden variar según la versión, la fecha y el mercado; debe indicarse claramente cuándo son orientativos."
+    ],
+    "Không suy diễn": ["No unsupported claims", "根拠のない断定をしない", "不作无依据的推断", "근거 없는 단정을 하지 않습니다", "Éviter toute affirmation sans fondement", "No hacer afirmaciones sin fundamento"],
+    "Khi dữ liệu chưa đủ căn cứ, APEX không trình bày giả định như sự thật và không tự nhận quan hệ với hãng xe.": [
+        "When evidence is insufficient, APEX does not present assumptions as facts or imply an affiliation with any marque.",
+        "十分な根拠がない場合、APEXは推測を事実として示さず、自動車ブランドとの関係を装うこともありません。",
+        "当依据不足时，APEX 不会将推测表述为事实，也不会暗示与任何汽车品牌存在关联。",
+        "근거가 충분하지 않으면 추정을 사실처럼 제시하지 않으며, 어떤 자동차 브랜드와의 관계도 암시하지 않습니다.",
+        "Lorsque les éléments sont insuffisants, APEX ne présente pas une supposition comme un fait et ne laisse entendre aucune affiliation avec une marque.",
+        "Cuando las pruebas son insuficientes, APEX no presenta suposiciones como hechos ni insinúa vínculos con ninguna marca."
     ],
     "SO SÁNH VÀ KHÁM PHÁ CÁC MẪU XE": ["COMPARE AND EXPLORE THE MODELS", "モデルを比較して見る", "比较并探索车型", "모델 비교 및 살펴보기", "COMPARER ET DÉCOUVRIR LES MODÈLES", "COMPARAR Y EXPLORAR MODELOS"],
     "Các điểm khác biệt": ["Key characteristics", "特徴", "车型特点", "주요 특징", "Caractéristiques clés", "Características principales"],
