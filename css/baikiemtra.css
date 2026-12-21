@@ -2202,7 +2202,10 @@ body::after {
 .dong-ho-toc-do {
     display: grid;
     width: min(205px, 100%);
+    min-width: 0;
+    max-width: 100%;
     aspect-ratio: 1;
+    overflow: hidden;
     place-items: center;
     margin: 22px auto 20px;
     border: 1px solid rgba(255, 112, 64, 0.34);
@@ -2216,19 +2219,21 @@ body::after {
 
 .mat-dong-ho {
     display: flex;
-    width: 100%;
+    width: 70%;
     min-width: 0;
-    max-width: 100%;
+    max-width: 70%;
     box-sizing: border-box;
     flex-direction: column;
     align-items: center;
-    padding: 0 16px;
+    padding: 0;
 }
 
 .nhan-dong-ho {
     display: block;
     width: 100%;
+    min-width: 0;
     max-width: 100%;
+    white-space: normal;
     box-sizing: border-box;
     color: #a7aab2;
     font-size: 11px;
@@ -2259,7 +2264,9 @@ body::after {
 
 .ghi-chu-dong-ho {
     width: 100%;
+    min-width: 0;
     max-width: 100%;
+    white-space: normal;
     box-sizing: border-box;
     margin-top: 7px;
     color: #9296a0;
