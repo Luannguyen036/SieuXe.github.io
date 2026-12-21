@@ -3514,6 +3514,36 @@ html {
 }
 
 @media (max-width: 600px) {
+    .mat-dong-ho {
+        gap: 2px;
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .nhan-dong-ho,
+    .ghi-chu-dong-ho {
+        min-width: 0;
+        font-size: clamp(8px, 2.4vw, 10px);
+        letter-spacing: 0.6px;
+        line-height: 1.15;
+    }
+
+    .mat-dong-ho strong {
+        margin-top: 2px;
+        font-size: clamp(40px, 11vw, 50px);
+        line-height: 0.95;
+    }
+
+    .don-vi-toc-do {
+        margin-top: 2px;
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .ghi-chu-dong-ho {
+        margin-top: 2px;
+    }
+
     .trang-san-pham-noi-bat .luoi-xe {
         grid-template-columns: minmax(0, 1fr);
         gap: 16px;
