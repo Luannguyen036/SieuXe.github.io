@@ -2829,7 +2829,7 @@ html {
     font-family: var(--apex-font-display);
     font-size: clamp(38px, 5vw, 60px);
     font-weight: 400;
-    letter-spacing: -0.035em;
+    letter-spacing: normal;
     line-height: 1.04;
 }
 
@@ -2880,7 +2880,7 @@ html {
     font-family: var(--apex-font-display);
     font-size: clamp(32px, 4.2vw, 50px);
     font-weight: 400;
-    letter-spacing: -0.025em;
+    letter-spacing: normal;
     line-height: 1.08;
     text-transform: none;
 }
@@ -2919,6 +2919,7 @@ html {
     font-family: var(--apex-font-display);
     font-size: 21px;
     font-weight: 400;
+    letter-spacing: normal;
 }
 
 .trang-gioi-thieu-apex .the-thong-tin-trang p {
