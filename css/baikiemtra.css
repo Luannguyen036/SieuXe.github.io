@@ -2219,9 +2219,9 @@ body::after {
 
 .mat-dong-ho {
     display: flex;
-    width: 56%;
+    width: 100%;
     min-width: 0;
-    max-width: 56%;
+    max-width: 100%;
     box-sizing: border-box;
     flex-direction: column;
     align-items: center;
@@ -2230,9 +2230,9 @@ body::after {
 
 .nhan-dong-ho {
     display: block;
-    width: 100%;
+    width: 68%;
     min-width: 0;
-    max-width: 100%;
+    max-width: 68%;
     white-space: normal;
     box-sizing: border-box;
     color: #a7aab2;
@@ -2244,8 +2244,11 @@ body::after {
 }
 
 .mat-dong-ho strong {
+    width: auto;
     max-width: 100%;
     margin: 6px 0 0;
+    white-space: nowrap;
+    overflow-wrap: normal;
     color: #ffffff;
     font-size: 53px;
     line-height: 1;
@@ -2263,9 +2266,9 @@ body::after {
 }
 
 .ghi-chu-dong-ho {
-    width: 100%;
+    width: 68%;
     min-width: 0;
-    max-width: 100%;
+    max-width: 68%;
     white-space: normal;
     box-sizing: border-box;
     margin-top: 7px;
