@@ -3456,8 +3456,8 @@ html {
         height: min(62vh, 430px);
     }
 
-    /* On phones, move the rotating-car details above the photo instead of covering it. */
-    .chi-tiet-san-pham .anh-dau-chi-tiet.dang-xoay {
+    /* On phones, move rotating-car details above the photo in both car dialogs. */
+    .chi-tiet-xe .anh-dau-chi-tiet.dang-xoay {
         display: grid;
         height: auto;
         min-height: 0;
@@ -3467,7 +3467,7 @@ html {
         overflow: hidden;
     }
 
-    .chi-tiet-san-pham .anh-dau-chi-tiet.dang-xoay .tieu-de-chi-tiet {
+    .chi-tiet-xe .anh-dau-chi-tiet.dang-xoay .tieu-de-chi-tiet {
         position: relative;
         z-index: 2;
         top: auto;
@@ -3485,8 +3485,8 @@ html {
         animation: none;
     }
 
-    .chi-tiet-san-pham .anh-dau-chi-tiet.dang-xoay img,
-    .chi-tiet-san-pham .anh-dau-chi-tiet.dang-xoay .khung-xoay-chi-tiet:not([hidden]) {
+    .chi-tiet-xe .anh-dau-chi-tiet.dang-xoay img,
+    .chi-tiet-xe .anh-dau-chi-tiet.dang-xoay .khung-xoay-chi-tiet:not([hidden]) {
         position: relative;
         z-index: 0;
         inset: auto;
