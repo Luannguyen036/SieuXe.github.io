@@ -176,6 +176,24 @@ var aventadorSvjBlackBlueFrames = [
     "../images/aventador-svj-user-3.jpg",
     "../images/aventador-svj-user-4.jpg"
 ];
+var hycadeMustangFrames = [
+    "../images/hycade-mustang-1.jpg",
+    "../images/hycade-mustang-2.jpg",
+    "../images/hycade-mustang-3.jpg",
+    "../images/hycade-mustang-4.jpg"
+];
+var audiRs7RenderFrames = [
+    "../images/audi-rs7-render-1.jpg",
+    "../images/audi-rs7-render-2.jpg",
+    "../images/audi-rs7-render-3.jpg",
+    "../images/audi-rs7-render-4.jpg"
+];
+var lamborghiniV12VisionGtFrames = [
+    "../images/lamborghini-v12-vision-gt-1.jpg",
+    "../images/lamborghini-v12-vision-gt-2.jpg",
+    "../images/lamborghini-v12-vision-gt-3.jpg",
+    "../images/lamborghini-v12-vision-gt-4.jpg"
+];
 var turntableFramesByCar = {
     "777": spinFrames,
     "tourbillon": tourbillonFrames,
@@ -193,7 +211,10 @@ var turntableFramesByCar = {
     "mercedes-amg-gt-black-series": mercedesAmgGtBlackSeriesFrames,
     "lamborghini-huracan-sto": lamborghiniHuracanStoFrames,
     "mclaren-720s-white": mclaren720sWhiteFrames,
-    "aventador-svj-black-blue": aventadorSvjBlackBlueFrames
+    "aventador-svj-black-blue": aventadorSvjBlackBlueFrames,
+    "hycade-mustang": hycadeMustangFrames,
+    "audi-rs7-render": audiRs7RenderFrames,
+    "lamborghini-v12-vision-gt": lamborghiniV12VisionGtFrames
 };
 var turntableFrameIndexes = Object.create(null);
 var carDetailsDialog = document.getElementById("hop-thoai-chi-tiet-xe");
@@ -638,6 +659,55 @@ carDetailsData["aventador-svj-black-blue"] = Object.assign({}, carDetailsData["a
     tagline: "Lamborghini Aventador SVJ màu đen xanh trong bộ ảnh người dùng cung cấp.",
     story: "Mẫu xe này được thêm riêng theo yêu cầu, dù Lamborghini Aventador SVJ đã có một mục khác trong danh sách. Bộ ảnh đen xanh do người dùng cung cấp; thông số kỹ thuật dùng chung với Aventador SVJ tiêu chuẩn."
 });
+
+function createUnverifiedPhotoCar(brand, name, description, sourceUrl, framesNote) {
+    return {
+        brand: brand,
+        name: name,
+        tagline: description,
+        story: description + " Ảnh do người dùng cung cấp; nhận diện mẫu xe chỉ mang tính sơ bộ. Thông số kỹ thuật và giá chưa được xác minh, vì vậy không suy diễn thông tin.",
+        sourceUrl: sourceUrl,
+        sourceLabel: "Nguồn hãng để tham khảo; ảnh và nhận diện phiên bản chưa xác minh",
+        cardPrice: "Chưa xác minh thông số/giá",
+        price: "Chưa xác minh",
+        priceSecondary: "Ảnh do người dùng cung cấp",
+        priceEUR: null,
+        topSpeed: "—",
+        speedNote: "CHƯA XÁC MINH",
+        speedValue: 0,
+        power: "Chưa xác minh",
+        acceleration: "Chưa xác minh",
+        specifications: [
+            ["Nhận diện", name],
+            ["Động cơ", "Chưa xác minh"],
+            ["Công suất", "Chưa xác minh"],
+            ["Tăng tốc 0–100 km/h", "Chưa xác minh"],
+            ["Tốc độ tối đa", "Chưa xác minh"],
+            ["Ghi chú", framesNote]
+        ]
+    };
+}
+carDetailsData["hycade-mustang"] = createUnverifiedPhotoCar(
+    "FORD · HYCade CONCEPT (NHẬN DIỆN SƠ BỘ)",
+    "Mustang · HYCade render",
+    "Bộ ảnh xe độ thân rộng có chữ HYCade và hình dáng gợi Mustang; tên phiên bản chưa được xác nhận.",
+    "https://www.ford.com/",
+    "Render/xe tùy biến do người dùng cung cấp; cần xác nhận chính xác mẫu xe."
+);
+carDetailsData["audi-rs7-render"] = createUnverifiedPhotoCar(
+    "AUDI · SPORTBACK (NHẬN DIỆN SƠ BỘ)",
+    "Audi Sportback · bản render",
+    "Bộ ảnh xe Audi thân rộng màu tối; nhận diện dòng RS7 chỉ là sơ bộ từ ảnh.",
+    "https://www.audi.com/",
+    "Ảnh render/độ do người dùng cung cấp; chưa xác minh phiên bản hoặc thông số."
+);
+carDetailsData["lamborghini-v12-vision-gt"] = createUnverifiedPhotoCar(
+    "LAMBORGHINI · VISION GT (NHẬN DIỆN SƠ BỘ)",
+    "Lamborghini V12 Vision GT · render",
+    "Bộ ảnh hypercar đua một chỗ màu đen, nhận diện sơ bộ là concept Vision Gran Turismo.",
+    "https://www.lamborghini.com/",
+    "Ảnh concept/render do người dùng cung cấp; thông số và cấu hình chưa xác minh."
+);
 
 var EUR_TO_USD_RATE = 1.08;
 var USD_TO_VND_RATE = 26000;
