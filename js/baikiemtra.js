@@ -660,54 +660,78 @@ carDetailsData["aventador-svj-black-blue"] = Object.assign({}, carDetailsData["a
     story: "Mẫu xe này được thêm riêng theo yêu cầu, dù Lamborghini Aventador SVJ đã có một mục khác trong danh sách. Bộ ảnh đen xanh do người dùng cung cấp; thông số kỹ thuật dùng chung với Aventador SVJ tiêu chuẩn."
 });
 
-function createUnverifiedPhotoCar(brand, name, description, sourceUrl, framesNote) {
-    return {
-        brand: brand,
-        name: name,
-        tagline: description,
-        story: description + " Ảnh do người dùng cung cấp; nhận diện mẫu xe chỉ mang tính sơ bộ. Thông số kỹ thuật và giá chưa được xác minh, vì vậy không suy diễn thông tin.",
-        sourceUrl: sourceUrl,
-        sourceLabel: "Nguồn hãng để tham khảo; ảnh và nhận diện phiên bản chưa xác minh",
-        cardPrice: "Chưa xác minh thông số/giá",
-        price: "Chưa xác minh",
-        priceSecondary: "Ảnh do người dùng cung cấp",
-        priceEUR: null,
-        topSpeed: "—",
-        speedNote: "CHƯA XÁC MINH",
-        speedValue: 0,
-        power: "Chưa xác minh",
-        acceleration: "Chưa xác minh",
-        specifications: [
-            ["Nhận diện", name],
-            ["Động cơ", "Chưa xác minh"],
-            ["Công suất", "Chưa xác minh"],
-            ["Tăng tốc 0–100 km/h", "Chưa xác minh"],
-            ["Tốc độ tối đa", "Chưa xác minh"],
-            ["Ghi chú", framesNote]
-        ]
-    };
-}
-carDetailsData["hycade-mustang"] = createUnverifiedPhotoCar(
-    "FORD · HYCade CONCEPT (NHẬN DIỆN SƠ BỘ)",
-    "Mustang · HYCade render",
-    "Bộ ảnh xe độ thân rộng có chữ HYCade và hình dáng gợi Mustang; tên phiên bản chưa được xác nhận.",
-    "https://www.ford.com/",
-    "Render/xe tùy biến do người dùng cung cấp; cần xác nhận chính xác mẫu xe."
-);
-carDetailsData["audi-rs7-render"] = createUnverifiedPhotoCar(
-    "AUDI · SPORTBACK (NHẬN DIỆN SƠ BỘ)",
-    "Audi Sportback · bản render",
-    "Bộ ảnh xe Audi thân rộng màu tối; nhận diện dòng RS7 chỉ là sơ bộ từ ảnh.",
-    "https://www.audi.com/",
-    "Ảnh render/độ do người dùng cung cấp; chưa xác minh phiên bản hoặc thông số."
-);
-carDetailsData["lamborghini-v12-vision-gt"] = createUnverifiedPhotoCar(
-    "LAMBORGHINI · VISION GT (NHẬN DIỆN SƠ BỘ)",
-    "Lamborghini V12 Vision GT · render",
-    "Bộ ảnh hypercar đua một chỗ màu đen, nhận diện sơ bộ là concept Vision Gran Turismo.",
-    "https://www.lamborghini.com/",
-    "Ảnh concept/render do người dùng cung cấp; thông số và cấu hình chưa xác minh."
-);
+carDetailsData["hycade-mustang"] = {
+    brand: "FORD · MUSTANG HYCade CONCEPT",
+    name: "Mustang Shelby GT500 · HYCade render",
+    tagline: "Bản dựng số hóa của HYCade lấy cảm hứng từ Mustang Shelby GT500; đây không phải xe thương mại.",
+    story: "Đây là thiết kế render độc lập của HYCade, không phải mẫu xe Ford sản xuất hay thông số do Ford công bố. Vì vậy không gán thông số của Mustang GTD hoặc Shelby GT500 đời cũ cho bản render này.",
+    sourceUrl: "https://www.carvibz.com/renderings/2024-ford-mustang-shelby-gt500-concept-by-hycade-is-a-fictional-widebody-monster/",
+    sourceLabel: "Bài viết nhận diện render HYCade là concept hư cấu",
+    cardPrice: "Render concept · không bán",
+    price: "Không áp dụng · bản render",
+    priceSecondary: "Không phải xe thương mại",
+    priceEUR: null,
+    topSpeed: "N/A",
+    speedNote: "BẢN RENDER · KHÔNG CÓ SỐ LIỆU",
+    speedValue: 0,
+    power: "Không công bố",
+    acceleration: "Không công bố",
+    specifications: [
+        ["Phân loại", "Render concept độc lập của HYCade"],
+        ["Mẫu xe gợi cảm hứng", "Ford Mustang Shelby GT500 (nhận diện từ bài viết)"],
+        ["Động cơ / công suất", "Không có thông số cho bản render"],
+        ["Tăng tốc / tốc độ tối đa", "Không công bố"],
+        ["Giá bán", "Không áp dụng · không phải xe thương mại"]
+    ]
+};
+carDetailsData["audi-rs7-render"] = {
+    brand: "AUDI · RS 7 SPORTBACK (THAM KHẢO)",
+    name: "Audi RS 7 Sportback · bản render",
+    tagline: "Ảnh xe độ/render nhận diện là Audi RS 7 Sportback; thông số dưới đây là bản RS 7 tiêu chuẩn, không đại diện cho cấu hình độ trong ảnh.",
+    story: "Audi RS 7 Sportback 4.0 TFSI tiêu chuẩn có 600 PS, 800 Nm và tăng tốc 0–100 km/h trong 3,6 giây. Tốc độ giới hạn tiêu chuẩn là 250 km/h; gói RS dynamic plus có thể nâng lên 305 km/h. Các số liệu này không xác nhận cấu hình hay tốc độ của chiếc render trong ảnh.",
+    sourceUrl: "https://www.audi-mediacenter.com/en/rs-7-sportback-38/technical-data?show=tfsi-441-kw",
+    sourceLabel: "Audi MediaCenter · thông số kỹ thuật RS 7 Sportback",
+    cardPrice: "Thông số bản RS 7 tiêu chuẩn",
+    price: "Liên hệ đại lý · tùy thị trường/phiên bản",
+    priceSecondary: "Giá xe trong ảnh không xác định",
+    priceEUR: null,
+    topSpeed: "250",
+    speedNote: "KM/H · RS 7 TIÊU CHUẨN",
+    speedValue: 250,
+    power: "600 PS",
+    acceleration: "3,6 giây",
+    specifications: [
+        ["Động cơ", "V8 4.0 TFSI biturbo, 3.996 cc"],
+        ["Công suất / mô-men xoắn", "600 PS / 800 Nm"],
+        ["Tăng tốc 0–100 km/h", "3,6 giây"],
+        ["Tốc độ tối đa", "250 km/h; tối đa 305 km/h với RS dynamic plus"],
+        ["Lưu ý", "Thông số RS 7 tiêu chuẩn; không xác nhận cấu hình render/độ trong ảnh"]
+    ]
+};
+carDetailsData["lamborghini-v12-vision-gt"] = {
+    brand: "LAMBORGHINI · V12 VISION GRAN TURISMO",
+    name: "Lamborghini V12 Vision Gran Turismo · concept",
+    tagline: "Concept một chỗ ngồi được thiết kế cho trò chơi Gran Turismo; không phải xe thương mại.",
+    story: "Lamborghini mô tả Vision Gran Turismo là concept ảo, dùng hệ truyền động lấy từ Sián FKP 37 trong trò chơi. Công suất 819 CV thuộc về hệ truyền động Sián được tham chiếu; hãng không công bố tốc độ tối đa hay thời gian tăng tốc thực tế cho Vision GT. Không nên xem các số liệu Sián là hiệu năng đã kiểm chứng của xe concept.",
+    sourceUrl: "https://www.lamborghini.com/en-en/news/lambo-v12-vision-gran-turismo-you-can-drive-it-too",
+    sourceLabel: "Lamborghini · thông tin chính thức về concept V12 Vision Gran Turismo",
+    cardPrice: "Concept ảo · không bán",
+    price: "Không áp dụng · concept ảo",
+    priceSecondary: "Không phải xe thương mại",
+    priceEUR: null,
+    topSpeed: "N/A",
+    speedNote: "CONCEPT ẢO · KHÔNG CÔNG BỐ",
+    speedValue: 0,
+    power: "Hệ truyền động tham chiếu Sián: 819 CV",
+    acceleration: "Không công bố cho Vision GT",
+    specifications: [
+        ["Phân loại", "Concept ảo một chỗ ngồi cho Gran Turismo"],
+        ["Hệ truyền động", "Lấy cảm hứng từ Sián FKP 37 (theo Lamborghini)"],
+        ["Công suất tham chiếu", "819 CV là thông số của Sián, không phải số đo riêng Vision GT"],
+        ["Tăng tốc / tốc độ tối đa", "Không công bố cho Vision GT"],
+        ["Giá bán", "Không áp dụng · concept ảo"]
+    ]
+};
 
 var EUR_TO_USD_RATE = 1.08;
 var USD_TO_VND_RATE = 26000;
