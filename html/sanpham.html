@@ -6,9 +6,9 @@
     <meta name="description" content="Khám phá những mẫu siêu xe nổi bật tại APEX Motors.">
     <title>APEX Motors | Sản phẩm nổi bật</title>
     <link rel="icon" type="image/png" href="../images/logo.png">
-    <link rel="stylesheet" href="../css/baikiemtra.css?v=20261215-ui-4">
+    <link rel="stylesheet" href="../css/baikiemtra.css?v=20261215-feature-4">
     <script src="../js/scroll-effects.js" defer></script>
-    <script src="../js/goi-y-gia.js?v=20261215-ui-4" defer></script>
+    <script src="../js/goi-y-gia.js?v=20261215-ui-5" defer></script>
 </head>
 <body>
     <header class="dau-trang">
@@ -112,6 +112,18 @@
                 </button>
             </div>
             <div class="ket-qua-goi-y-gia ket-qua-chon-hang" id="ket-qua-chon-hang" aria-live="polite">Tất cả hãng xe · 19 mẫu xe</div>
+        </section>
+
+        <section class="dieu-khien-danh-sach" aria-label="Tìm và sắp xếp xe">
+            <label for="tim-xe">Tìm xe theo tên hoặc hãng</label>
+            <input id="tim-xe" type="search" placeholder="Nhập tên xe hoặc hãng...">
+            <label for="sap-xep-xe">Sắp xếp theo</label>
+            <select id="sap-xep-xe">
+                <option value="default">Thứ tự mặc định</option>
+                <option value="price">Giá: thấp đến cao (xe chưa có giá xếp cuối)</option>
+                <option value="power">Công suất: cao đến thấp</option>
+            </select>
+            <p id="ket-qua-tim-xe" aria-live="polite"></p>
         </section>
 
         <section class="bo-suu-tap cac-muc-trang" aria-labelledby="tieu-de-danh-sach-xe">
@@ -390,6 +402,11 @@
                 <p class="nhan-de-muc">SO SÁNH NHANH</p>
                 <h2 id="tieu-de-so-sanh">Ba mẫu xe, ba cá tính</h2>
                 <p>Số liệu được tổng hợp từ thông tin hãng công bố; dấu “—” nghĩa là chưa tìm thấy thông số chính thức tương ứng.</p>
+            </div>
+            <div class="chon-xe-so-sanh">
+                <label>Xe 1 <select class="chon-xe-so-sanh-mau" aria-label="Chọn xe thứ nhất"></select></label>
+                <label>Xe 2 <select class="chon-xe-so-sanh-mau" aria-label="Chọn xe thứ hai"></select></label>
+                <label>Xe 3 <select class="chon-xe-so-sanh-mau" aria-label="Chọn xe thứ ba"></select></label>
             </div>
             <div class="khung-bang-so-sanh" role="region" aria-label="Bảng so sánh thông số ba mẫu xe" tabindex="0">
                 <table class="bang-so-sanh">

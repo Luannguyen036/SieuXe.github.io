@@ -4669,3 +4669,11 @@ body::after {
 
 /* Nút liên hệ nằm cao hơn cụm điều hướng banner ở trang chủ. */
 #goi-y ~ .khung-tu-van { bottom: 88px; }
+
+
+/* Bộ tìm kiếm, sắp xếp và chọn xe so sánh. */
+.dieu-khien-danh-sach, .chon-xe-so-sanh { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:18px 0; }
+.dieu-khien-danh-sach input, .dieu-khien-danh-sach select, .chon-xe-so-sanh select { min-height:44px; padding:9px 12px; border:1px solid var(--apex-line); border-radius:8px; background:#15171a; color:var(--apex-ivory); }
+.dieu-khien-danh-sach input { flex:1 1 240px; }
+.chon-xe-so-sanh label, .dieu-khien-danh-sach label { display:flex; align-items:center; gap:8px; color:var(--apex-ivory); }
+.the-xe[hidden] { display:none !important; }
