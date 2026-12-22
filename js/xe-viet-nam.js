@@ -1,0 +1,199 @@
+(function () {
+  var cards = Array.from(document.querySelectorAll('.xe-vn-card'));
+  var search = document.getElementById('tim-xe');
+  var brand = document.getElementById('loc-hang');
+  var type = document.getElementById('loc-dong-xe');
+  var count = document.getElementById('dem-ket-qua');
+  var empty = document.getElementById('khong-co-ket-qua');
+  var compare = Array.from(document.querySelectorAll('.chon-so-sanh'));
+  var tbody = document.querySelector('#bang-so-sanh tbody');
+  var compareStatus = document.getElementById('trang-thai-so-sanh');
+
+  // Link trực tiếp tới trang hãng/nhà phân phối để người đọc kiểm tra phiên bản mới nhất.
+  var officialByBrand = {
+    'VinFast': { origin: 'Việt Nam', url: 'https://vinfastauto.com/vn_vi/oto-dien', label: 'VinFast · danh mục ô tô điện' },
+    'Toyota': { origin: 'Nhật Bản', url: 'https://www.toyota.com.vn/', label: 'Toyota Việt Nam' },
+    'Honda': { origin: 'Nhật Bản', url: 'https://www.honda.com.vn/o-to/san-pham', label: 'Honda Việt Nam · ô tô' },
+    'Hyundai': { origin: 'Hàn Quốc', url: 'https://hyundai.thanhcong.vn/', label: 'Hyundai Thành Công Việt Nam' },
+    'Kia': { origin: 'Hàn Quốc', url: 'https://thacoauto.vn/', label: 'THACO AUTO · Kia' },
+    'Mitsubishi': { origin: 'Nhật Bản', url: 'https://www.mitsubishi-motors.com.vn/', label: 'Mitsubishi Motors Việt Nam' },
+    'Ford': { origin: 'Hoa Kỳ', url: 'https://www.ford.com.vn/', label: 'Ford Việt Nam' },
+    'Mazda': { origin: 'Nhật Bản', url: 'https://thacoauto.vn/', label: 'THACO AUTO · Mazda' },
+    'Suzuki': { origin: 'Nhật Bản', url: 'https://suzuki.com.vn/', label: 'Việt Nam Suzuki' },
+    'Isuzu': { origin: 'Nhật Bản', url: 'https://isuzu-vietnam.com/', label: 'Isuzu Việt Nam' },
+    'BYD': { origin: 'Trung Quốc', url: 'https://www.byd.com/vn', label: 'BYD Việt Nam' },
+    'Peugeot': { origin: 'Pháp', url: 'https://thacoauto.vn/', label: 'THACO AUTO · Peugeot' },
+    'MG': { origin: 'Thương hiệu Anh; thuộc SAIC Motor', url: 'https://mgmotor.com.vn/', label: 'MG Việt Nam' },
+    'Lexus': { origin: 'Nhật Bản', url: 'https://www.lexus.com.vn/', label: 'Lexus Việt Nam' },
+    'BMW': { origin: 'Đức', url: 'https://www.bmw.vn/', label: 'BMW Việt Nam' },
+    'Mercedes-Benz': { origin: 'Đức', url: 'https://www.mercedes-benz.com.vn/', label: 'Mercedes-Benz Việt Nam' }
+  };
+  var officialByModel = {
+    vf3: ['https://vinfastauto.com/vn_vi/vinfast-ra-mat-toan-cau-mau-xe-do-thi-vf-3-giai-phap-di-chuyen-xanh-cho-tat-ca-moi-nguoi', 'VinFast · giới thiệu VF 3'],
+    vf5: ['https://vinfastauto.com/vn_vi/node/11462', 'VinFast · thông tin VF 5'],
+    vf6: ['https://vinfastauto.com/vn_vi/thong-so-vf-6-moi-nhat', 'VinFast · thông số VF 6'],
+    vf7: ['https://vinfastauto.com/vn_vi/kich-thuoc-vf-7', 'VinFast · thông số VF 7'],
+    vf8: ['https://vinfastauto.com/vn_vi/dat-coc-xe-vf8-the-all-new-2026', 'VinFast · VF 8 thế hệ mới'],
+    vios: ['https://www.toyota.com.vn/vios', 'Toyota · Vios'],
+    'corolla-cross': ['https://www.toyota.com.vn/corolla-cross', 'Toyota · Corolla Cross'],
+    city: ['https://www.honda.com.vn/o-to/san-pham/honda-city/index.html', 'Honda Việt Nam · Honda City'],
+    crv: ['https://www.honda.com.vn/o-to/san-pham/honda-crv/index.html', 'Honda · CR-V'],
+    accent: ['https://hyundai.thanhcong.vn/htv/tin-cong-ty/hyundai-accent-hoan-toan-moi-ra-mat-thi-truong-viet-nam', 'Hyundai Thành Công · Accent'],
+    xpander: ['https://www.mitsubishi-motors.com.vn/tin-tuc-mitsubishi-xpander-co-may-cho-danh-gia-khong-gian-thuc-te-cho-gia-dinh-4-7-nguoi-n154584-html', 'Mitsubishi Motors Việt Nam · Xpander'],
+    xforce: ['https://www.mitsubishi-motors.com.vn/en/news/introduce-mitsubishi-xforce-2026-leading-the-segment-with-the-elevating-standards-journey-n154106.html', 'Mitsubishi Motors Việt Nam · Xforce 2026'],
+    seltos: ['https://thacoauto.vn/booking-online/kia-new-seltos-15l-at', 'THACO AUTO · Kia Seltos'],
+    cx5: ['https://thacoauto.vn/en/thaco-auto-launches-new-mazda-cx-5-on-to-new-heights-1', 'THACO AUTO · Mazda CX-5'],
+    ranger: ['https://www.ford.com.vn/showroom/trucks/ford-ranger/', 'Ford Việt Nam · Ranger'],
+    xl7: ['https://suzuki.com.vn/pages/xl7-hybrid-chinh-thuc-ra-mat-tai-viet-nam', 'Việt Nam Suzuki · XL7 Hybrid'],
+    dmax: ['https://isuzu-vietnam.com/oto/xe-ban-tai-isuzu-d-max-utr-800-1-9l-4x2-mt/', 'Isuzu Việt Nam · D-Max'],
+    atto3: ['https://www.byd.com/vn/car/atto3', 'BYD · Atto 3'],
+    '2008': ['https://thacoauto.vn/en/kham-pha-quy-trinh-san-xuat-xe-peugeot-tai-thaco-chu-lai', 'THACO AUTO · Peugeot 2008 và sản xuất'],
+    mg4: ['https://mgmotor.com.vn/', 'MG Việt Nam · danh mục sản phẩm'],
+    es: ['https://www.lexus.com.vn/en/models/es/es-300h.html', 'Lexus · ES'],
+    '3series': ['https://www.bmw.vn/en/all-models/3-series.html', 'BMW · 3 Series'],
+    cclass: ['https://www.mercedes-benz.com.vn/vi/passengercars/models/saloon/c-class/overview.html', 'Mercedes-Benz · C-Class']
+  };
+  var assemblyByModel = {
+    vf3: 'Việt Nam — VinFast đặt tổ hợp sản xuất tại Hải Phòng; kiểm tra VIN/phiên bản cụ thể.',
+    vf5: 'Việt Nam — VinFast đặt tổ hợp sản xuất tại Hải Phòng; kiểm tra VIN/phiên bản cụ thể.',
+    vf6: 'Việt Nam — VinFast đặt tổ hợp sản xuất tại Hải Phòng; kiểm tra VIN/phiên bản cụ thể.',
+    vf7: 'Việt Nam — VinFast đặt tổ hợp sản xuất tại Hải Phòng; kiểm tra VIN/phiên bản cụ thể.',
+    vf8: 'Việt Nam — VinFast đặt tổ hợp sản xuất tại Hải Phòng; kiểm tra VIN/phiên bản cụ thể.',
+    vios: 'Toyota Việt Nam cho biết Vios nằm trong nhóm xe sản xuất/lắp ráp trong nước; đối chiếu VIN của xe cụ thể.',
+    'corolla-cross': 'Toyota Việt Nam ghi xuất xứ Thái Lan cho phiên bản Corolla Cross niêm yết; có thể đổi theo phiên bản/năm.',
+    city: 'Honda Việt Nam xác nhận City thuộc nhóm mẫu xe lắp ráp trong nước; đối chiếu VIN và phiên bản cụ thể.',
+    crv: 'Honda CR-V e:HEV thế hệ 6 lắp ráp tại nhà máy Phú Thọ từ 2026; bản/đời khác cần kiểm tra VIN.',
+    accent: 'Hyundai Accent mới lắp ráp tại nhà máy Hyundai Thành Công Ninh Bình 2; kiểm tra đời xe.',
+    seltos: 'THACO KIA có nhà máy sản xuất tại Chu Lai; xác nhận xuất xứ phiên bản qua hồ sơ xe.',
+    ranger: 'Ford xác nhận Ranger Việt Nam xuất xưởng từ nhà máy Hải Dương; kiểm tra phiên bản/VIN.',
+    cx5: 'Mazda CX-5 được THACO sản xuất/lắp ráp tại Chu Lai; đối chiếu đời xe và VIN.',
+    '2008': 'Peugeot 2008 thuộc nhóm xe THACO sản xuất tại Chu Lai theo thông tin THACO; đối chiếu VIN.',
+    '3series': 'BMW 3 Series có phiên bản lắp ráp tại Việt Nam bởi THACO AUTO; nguồn gốc tùy cấu hình/VIN.',
+    dmax: 'Isuzu Việt Nam công bố D-Max sản xuất tại Thái Lan; xác minh theo phiên bản và giấy tờ xe.',
+    xl7: 'Thông số theo bản XL7 Hybrid; xác minh nước sản xuất qua VIN/COO của xe cụ thể.',
+    xpander: 'Nguồn gốc lắp ráp có thể khác theo phiên bản/lô xe; cần xác minh theo VIN/COO.',
+    xforce: 'Nguồn gốc lắp ráp có thể khác theo phiên bản/lô xe; cần xác minh theo VIN/COO.',
+    atto3: 'Thị trường nhập khẩu và nguồn gốc cần xác minh trên hồ sơ/VIN của từng xe.',
+    mg4: 'Nguồn gốc lắp ráp cần xác minh theo phiên bản/VIN.',
+    es: 'Nguồn gốc sản xuất thay đổi theo phiên bản và năm xe; xác minh theo VIN/COO.',
+    cclass: 'Mercedes-Benz phân phối xe nhập khẩu và lắp ráp tại Việt Nam; xác minh cấu hình C-Class cụ thể theo VIN.'
+  };
+  var seatsByModel = { vf3: '4 chỗ', vf5: '5 chỗ', vf6: '5 chỗ', vf7: '5 chỗ', vf8: '5 chỗ', vios: '5 chỗ', 'corolla-cross': '5 chỗ', city: '5 chỗ', crv: '5 hoặc 7 chỗ tùy phiên bản', accent: '5 chỗ', xpander: '7 chỗ', xforce: '5 chỗ', seltos: '5 chỗ', cx5: '5 chỗ', ranger: '5 chỗ', xl7: '7 chỗ', dmax: '5 chỗ', atto3: '5 chỗ', '2008': '5 chỗ', mg4: '5 chỗ', es: '5 chỗ', '3series': '5 chỗ', cclass: '5 chỗ' };
+  var engineByModel = {
+    vf3: 'Mô-tơ điện; thông số công suất/quãng đường phụ thuộc phiên bản và chuẩn thử.',
+    vf5: 'Mô-tơ điện; công suất và quãng đường theo phiên bản/cập nhật sản phẩm.',
+    vf6: 'Mô-tơ điện; có phiên bản với công suất khác nhau.',
+    vf7: 'Mô-tơ điện; hệ dẫn động/công suất theo phiên bản.',
+    vf8: 'VF 8 thế hệ mới: mô-tơ 170 kW, 330 Nm, pin 60,13 kWh; tầm hoạt động theo chuẩn/phiên bản công bố.',
+    vios: 'Xăng 1.5L; công suất khác nhau theo đời/phiên bản.',
+    'corolla-cross': 'Xăng 1.8L hoặc Hybrid 1.8L tùy phiên bản hiện hành.',
+    city: 'Xăng 1.5L i-VTEC; thông số theo bản G/L/RS.',
+    crv: 'Xăng tăng áp 1.5L hoặc hybrid 2.0L tùy phiên bản.',
+    accent: 'Xăng Smartstream G 1.5L trên thế hệ mới tại Việt Nam.',
+    xpander: 'Xăng 1.5L MIVEC; trang bị hộp số tùy phiên bản.',
+    xforce: 'Xăng 1.5L MIVEC, hộp số CVT theo thông tin mẫu tại Việt Nam.',
+    seltos: 'Xăng 1.5L hút khí tự nhiên hoặc 1.5L tăng áp tùy phiên bản.',
+    cx5: 'Xăng Skyactiv-G 2.0L hoặc 2.5L tùy phiên bản.',
+    ranger: 'Động cơ diesel 2.0L/3.0L; Raptor có cấu hình riêng, tùy phiên bản.',
+    xl7: 'Xăng 1.5L kết hợp hệ thống hybrid nhẹ SHVS.',
+    dmax: 'Diesel 1.9L; cấu hình 4x2/4x4 và hộp số tùy phiên bản.',
+    atto3: 'Thuần điện; pin và tầm hoạt động thay đổi theo phiên bản/chuẩn thử.',
+    '2008': 'Xăng tăng áp; thông số cần đối chiếu bản đang phân phối.',
+    mg4: 'Thuần điện; pin, công suất và phạm vi hoạt động tùy phiên bản.',
+    es: 'Xăng hoặc hybrid tùy phiên bản/năm xe.',
+    '3series': 'Xăng tăng áp; cấu hình động cơ theo phiên bản.',
+    cclass: 'Xăng tăng áp, có cấu hình hybrid nhẹ tùy phiên bản.'
+  };
+
+  cards.forEach(function (card) {
+    var id = card.dataset.model;
+    var brandSource = officialByBrand[card.dataset.brandName] || {};
+    var source = officialByModel[id] || [brandSource.url, brandSource.label || 'Trang hãng'];
+    var details = document.createElement('dl');
+    details.className = 'xe-vn-data';
+    [
+      ['Xuất xứ thương hiệu', brandSource.origin || 'Đối chiếu trang hãng'],
+      ['Sản xuất / lắp ráp', assemblyByModel[id] || 'Kiểm tra VIN/COO và giấy tờ của xe cụ thể.'],
+      ['Số chỗ tham khảo', seatsByModel[id] || 'Tùy phiên bản'],
+      ['Động cơ / cấu hình', engineByModel[id] || 'Đối chiếu nguồn hãng theo phiên bản'],
+      ['Nhiên liệu / truyền động', card.dataset.drive]
+    ].forEach(function (entry) {
+      var wrapper = document.createElement('div');
+      var term = document.createElement('dt'); term.textContent = entry[0];
+      var description = document.createElement('dd'); description.textContent = entry[1];
+      wrapper.append(term, description); details.appendChild(wrapper);
+    });
+    var sourceRow = document.createElement('div');
+    sourceRow.className = 'xe-vn-official-source';
+    var link = document.createElement('a'); link.href = source[0]; link.target = '_blank'; link.rel = 'noopener noreferrer';
+    link.textContent = 'Nguồn thông tin hãng: ' + source[1] + ' ↗';
+    sourceRow.appendChild(link); details.appendChild(sourceRow);
+    var info = card.querySelector('.thong-tin-xe');
+    var button = info.querySelector('.nut-so-sanh');
+    info.insertBefore(details, button);
+  });
+
+  function applyFilters() {
+    var q = (search.value || '').trim().toLocaleLowerCase('vi');
+    var visible = 0;
+    cards.forEach(function (card) {
+      var match = (!q || card.textContent.toLocaleLowerCase('vi').includes(q)) &&
+        (!brand.value || card.dataset.brand === brand.value) &&
+        (!type.value || card.dataset.type === type.value);
+      card.hidden = !match;
+      if (match) visible++;
+    });
+    count.textContent = visible + ' mẫu xe phù hợp';
+    empty.hidden = visible > 0;
+  }
+  compare.forEach(function (select) {
+    cards.forEach(function (card) {
+      var option = document.createElement('option');
+      option.value = card.dataset.model;
+      option.textContent = card.querySelector('h3').textContent + ' · ' + card.dataset.brandName;
+      select.appendChild(option);
+    });
+  });
+  document.querySelectorAll('.nut-so-sanh').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var target = compare.find(function (select) { return !select.value; });
+      if (!target) { compareStatus.textContent = 'Đã đủ ba mẫu. Đổi một lựa chọn để so sánh xe khác nhé.'; return; }
+      target.value = button.dataset.model;
+      updateCompare();
+      document.getElementById('bang-so-sanh').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+  function updateCompare() {
+    var selected = compare.map(function (select) {
+      return cards.find(function (card) { return card.dataset.model === select.value; });
+    });
+    var unique = selected.filter(Boolean);
+    if (unique.length !== new Set(unique.map(function (card) { return card.dataset.model; })).size) {
+      compareStatus.textContent = 'Mỗi cột cần chọn một mẫu xe khác nhau.';
+      return;
+    }
+    compareStatus.textContent = unique.length + '/3 mẫu đang được so sánh';
+    var rows = [
+      ['Hãng', function (c) { return c.dataset.brandName; }],
+      ['Phân khúc / kiểu xe', function (c) { return c.dataset.segment; }],
+      ['Nhiên liệu / truyền động', function (c) { return c.dataset.drive; }],
+      ['Nơi sản xuất / lắp ráp', function (c) { return assemblyByModel[c.dataset.model] || 'Kiểm tra VIN/COO'; }],
+      ['Số chỗ tham khảo', function (c) { return seatsByModel[c.dataset.model] || 'Tùy phiên bản'; }],
+      ['Động cơ / cấu hình', function (c) { return engineByModel[c.dataset.model] || 'Đối chiếu nguồn hãng'; }],
+      ['Nguồn hãng', function (c) { var source = officialByModel[c.dataset.model]; return source ? source[1] : 'Trang hãng'; }]
+    ];
+    tbody.replaceChildren();
+    rows.forEach(function (rowData) {
+      var tr = document.createElement('tr');
+      var th = document.createElement('th'); th.scope = 'row'; th.textContent = rowData[0]; tr.appendChild(th);
+      selected.forEach(function (card) { var td = document.createElement('td'); td.textContent = card ? rowData[1](card) : 'Chưa chọn'; tr.appendChild(td); });
+      tbody.appendChild(tr);
+    });
+  }
+  var params = new URLSearchParams(window.location.search);
+  if (params.has('hang')) brand.value = params.get('hang');
+  if (params.get('nhom')) type.value = params.get('nhom');
+  [search, brand, type].forEach(function (el) { el.addEventListener(el === search ? 'input' : 'change', applyFilters); });
+  compare.forEach(function (select) { select.addEventListener('change', updateCompare); });
+  applyFilters(); updateCompare();
+})();
