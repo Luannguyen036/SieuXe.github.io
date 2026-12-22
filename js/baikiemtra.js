@@ -423,7 +423,7 @@ var carDetailsData = {
         brand: "APOLLO · V12 TRACK-ONLY",
         name: "EVO",
         tagline: "Siêu xe đường đua dùng động cơ V12 hút khí tự nhiên 6.3 lít, 800 mã lực và khí động học chủ động.",
-        story: "Apollo EVO là mẫu hypercar chỉ dành cho đường đua của Apollo Automobil, tiếp nối dòng Intensa Emozione. Xe dùng động cơ V12 hút khí tự nhiên 6.3 lít phát triển cùng HWA AG và Autotecnica Motori, sản sinh khoảng 800 mã lực, đi kèm hộp số tuần tự 6 cấp. Cánh gió sau chủ động vận hành bằng thủy lực, có thể tạo lực ép khí động học lên tới khoảng 1.350 kg; chỉ 10 chiếc được sản xuất theo yêu cầu riêng của từng khách hàng.",
+        story: "Apollo EVO là hypercar đường đua với V12 6.3L hút khí tự nhiên, công suất khoảng 800 mã lực, hộp số tuần tự 6 cấp và cánh gió chủ động tạo lực ép đến khoảng 1.350 kg. Sản xuất giới hạn 10 chiếc.",
         sourceUrl: "https://www.apollo-automobil.com/",
         sourceLabel: "Nguồn chính thức: Apollo Automobil",
         price: "Từ khoảng €3 triệu (chưa gồm thuế)",
@@ -454,7 +454,7 @@ var carDetailsData = {
         brand: "BMW · M8 COMPETITION · BẢN DỰNG ĐỘ",
         name: "BMW M8 Competition · bản dựng độ",
         tagline: "Bản dựng độ mang diện mạo BMW M8 Competition; thông số kỹ thuật theo mẫu M8 Competition Coupé.",
-        story: "Bản dựng độ BMW M8 Competition sử dụng thông số công bố của M8 Competition Coupé: động cơ V8 4.4L tăng áp kép, 625 PS, 750 Nm, tăng tốc 0–100 km/h trong 3,2 giây. Tốc độ tối đa tiêu chuẩn 250 km/h. Ảnh là bản dựng độ, không xác nhận cấu hình xe thực tế.",
+        story: "BMW M8 Competition Coupé dùng động cơ V8 4.4L tăng áp kép, công suất 625 PS, mô-men xoắn 750 Nm, tăng tốc 0–100 km/h trong 3,2 giây và tốc độ tối đa 250 km/h.",
         sourceUrl: "https://www.bmw-m.com/en/topics/magazine-article-pool/bmw-m8-coupe-f92.html",
         sourceLabel: "BMW M · thông số M8 Competition Coupé",
         price: "Chưa cập nhật giá",
@@ -582,11 +582,11 @@ var carDetailsData = {
     "corvette-c8-zr1": {
         brand: "CHEVROLET · CORVETTE",
         name: "Corvette C8 ZR1 · Đen",
-        tagline: "Corvette động cơ đặt giữa với kiểu dáng đường đua; tên phiên bản nhận diện sơ bộ từ ảnh người dùng gửi.",
-        story: "Bộ ảnh được người dùng cung cấp và nhận diện sơ bộ là Chevrolet Corvette C8 ZR1. Các thông số dưới đây là thông số tham khảo của phiên bản ZR1; vui lòng xác nhận đúng phiên bản trước khi dùng như dữ liệu chính thức. Hình ảnh mang phong cách trò chơi đua xe.",
+        tagline: "Chevrolet Corvette C8 ZR1 với động cơ V8 đặt giữa và thiết kế hướng đến đường đua.",
+        story: "Chevrolet Corvette C8 ZR1 sử dụng động cơ V8 5.5L tăng áp kép, công suất 1.064 hp, tăng tốc 0–100 km/h khoảng 2,3 giây và tốc độ tối đa khoảng 375 km/h.",
         sourceUrl: "https://www.chevrolet.com/performance/corvette",
-        sourceLabel: "Chevrolet Corvette · cần xác nhận phiên bản",
-        cardPrice: "Thông số và giá cần xác nhận phiên bản",
+        sourceLabel: "Chevrolet Corvette C8 ZR1 · thông số tham khảo",
+        cardPrice: "Thông số tham khảo",
         priceEUR: null,
         topSpeed: "375",
         speedNote: "THAM KHẢO · ZR1",
@@ -598,15 +598,15 @@ var carDetailsData = {
             ["Công suất", "1.064 hp (bản ZR1, tham khảo)"],
             ["Tăng tốc 0–100 km/h", "Khoảng 2,3 giây (tham khảo)"],
             ["Tốc độ tối đa", "Khoảng 375 km/h (tham khảo)"],
-            ["Ghi chú", "Tên phiên bản nhận diện sơ bộ từ ảnh; cần xác nhận"]
+            ["Ghi chú", "Thông số tham khảo của Corvette C8 ZR1"]
         ]
     },
-    // Giữ nguyên mã data-car cũ, chỉ thay nội dung xe theo yêu cầu.
+    // Giữ nguyên mã data-car để các liên kết hiện có tiếp tục hoạt động.
     "mercedes-amg-gt-black-series": {
         brand: "MERCEDES-AMG · GT BLACK SERIES",
         name: "AMG GT Black Series · Đen trắng",
-        tagline: "Mercedes-AMG GT Black Series, ảnh bộ xe được sắp theo các góc đuôi, đầu, chéo trước và hông.",
-        story: "Thông số Mercedes-AMG công bố: động cơ V8 4.0L biturbo, công suất 730 PS, mô-men xoắn 800 Nm, tăng tốc 0–100 km/h trong 3,2 giây và tốc độ tối đa 325 km/h. Ảnh do người dùng cung cấp.",
+        tagline: "Mercedes-AMG GT Black Series với thiết kế khí động học và động cơ V8 biturbo.",
+        story: "Mercedes-AMG GT Black Series dùng động cơ V8 4.0L biturbo, công suất 730 PS, mô-men xoắn 800 Nm, tăng tốc 0–100 km/h trong 3,2 giây và đạt tốc độ tối đa 325 km/h.",
         sourceUrl: "https://media.mercedes-benz.com/en/article/f7f94488-52e6-46d6-93dd-d24e02a0ae60",
         sourceLabel: "Mercedes-Benz Media · thông số AMG GT Black Series",
         cardPrice: "Chưa cập nhật giá",
@@ -624,13 +624,13 @@ var carDetailsData = {
             ["Mô-men xoắn", "800 Nm"],
             ["Tăng tốc 0–100 km/h", "3,2 giây"],
             ["Tốc độ tối đa", "325 km/h"],
-            ["Ghi chú", "Ảnh do người dùng cung cấp"]
+            ["Ghi chú", "Mercedes-AMG GT Black Series"]
         ]
     },
     "lamborghini-huracan-sto": {
         brand: "LAMBORGHINI · REVUELTO · V12 HYBRID",
         name: "Lamborghini Revuelto",
-        tagline: "Siêu xe V12 plug-in hybrid với ba mô-tơ điện; ảnh được người dùng cung cấp.",
+        tagline: "Siêu xe V12 plug-in hybrid với ba mô-tơ điện.",
         story: "Lamborghini Revuelto kết hợp động cơ V12 6.5L với ba mô-tơ điện, tổng công suất 1.015 PS (CV), mô-men xoắn động cơ đốt trong 725 Nm, tăng tốc 0–100 km/h trong 2,5 giây và tốc độ tối đa trên 350 km/h.",
         sourceUrl: "https://www.lamborghini.com/en-en/models/revuelto-models/revuelto",
         sourceLabel: "Lamborghini · thông số chính thức Revuelto",
@@ -657,8 +657,8 @@ var carDetailsData = {
 carDetailsData["mclaren-720s-white"] = {
     brand: "MCLAREN · 765LT · V8 TWIN-TURBO",
     name: "McLaren 765LT",
-    tagline: "McLaren 765LT với động cơ V8 4.0L tăng áp kép, bộ ảnh xe do người dùng cung cấp.",
-    story: "McLaren 765LT dùng động cơ V8 4.0L tăng áp kép, công suất 765 PS, mô-men xoắn 800 Nm, tăng tốc 0–100 km/h trong 2,8 giây và tốc độ tối đa 330 km/h. Không sử dụng giá hoặc thông số của 720S.",
+    tagline: "McLaren 765LT với động cơ V8 4.0L tăng áp kép.",
+    story: "McLaren 765LT dùng động cơ V8 4.0L tăng áp kép, công suất 765 PS, mô-men xoắn 800 Nm, tăng tốc 0–100 km/h trong 2,8 giây và tốc độ tối đa 330 km/h.",
     sourceUrl: "https://cars.mclaren.com/us-en/super-series/765lt/specification",
     sourceLabel: "McLaren · thông số chính thức 765LT",
     cardPrice: "Chưa cập nhật giá",
@@ -681,17 +681,17 @@ carDetailsData["mclaren-720s-white"] = {
 };
 carDetailsData["aventador-svj-black-blue"] = Object.assign({}, carDetailsData["aventador"], {
     name: "Aventador SVJ · Đen xanh",
-    tagline: "Lamborghini Aventador SVJ màu đen xanh trong bộ ảnh người dùng cung cấp.",
-    story: "Mẫu xe này được thêm riêng theo yêu cầu, dù Lamborghini Aventador SVJ đã có một mục khác trong danh sách. Bộ ảnh đen xanh do người dùng cung cấp; thông số kỹ thuật dùng chung với Aventador SVJ tiêu chuẩn."
+    tagline: "Lamborghini Aventador SVJ màu đen xanh với động cơ V12.",
+    story: "Lamborghini Aventador SVJ màu đen xanh sử dụng động cơ V12 hút khí tự nhiên 6.5L, công suất 770 CV và mô-men xoắn 720 Nm."
 });
 
 carDetailsData["hycade-mustang"] = {
     brand: "FORD · MUSTANG HYCade CONCEPT",
     name: "Mustang Shelby GT500 · HYCade render",
-    tagline: "Bản dựng số hóa của HYCade lấy cảm hứng từ Mustang Shelby GT500; đây không phải xe thương mại.",
-    story: "Đây là thiết kế render độc lập của HYCade, không phải mẫu xe Ford sản xuất hay thông số do Ford công bố. Vì vậy không gán thông số của Mustang GTD hoặc Shelby GT500 đời cũ cho bản render này.",
+    tagline: "Mustang HYCade render với thân rộng và bộ khí động học nổi bật.",
+    story: "Bản render Mustang HYCade lấy cảm hứng từ Shelby GT500, với thân rộng và bộ khí động học nổi bật.",
     sourceUrl: "https://www.carvibz.com/renderings/2024-ford-mustang-shelby-gt500-concept-by-hycade-is-a-fictional-widebody-monster/",
-    sourceLabel: "Bài viết nhận diện render HYCade là concept hư cấu",
+    sourceLabel: "Thông tin concept Mustang HYCade",
     cardPrice: "Render concept · không bán",
     price: "Không áp dụng · bản render",
     priceSecondary: "Không phải xe thương mại",
@@ -703,7 +703,7 @@ carDetailsData["hycade-mustang"] = {
     acceleration: "Không công bố",
     specifications: [
         ["Phân loại", "Render concept độc lập của HYCade"],
-        ["Mẫu xe gợi cảm hứng", "Ford Mustang Shelby GT500 (nhận diện từ bài viết)"],
+        ["Mẫu xe gợi cảm hứng", "Ford Mustang Shelby GT500"],
         ["Động cơ / công suất", "Không có thông số cho bản render"],
         ["Tăng tốc / tốc độ tối đa", "Không công bố"],
         ["Giá bán", "Không áp dụng · không phải xe thương mại"]
@@ -712,8 +712,8 @@ carDetailsData["hycade-mustang"] = {
 carDetailsData["audi-rs7-render"] = {
     brand: "AUDI · RS 7 SPORTBACK (THAM KHẢO)",
     name: "Audi RS 7 Sportback · bản render",
-    tagline: "Ảnh xe độ/render nhận diện là Audi RS 7 Sportback; thông số dưới đây là bản RS 7 tiêu chuẩn, không đại diện cho cấu hình độ trong ảnh.",
-    story: "Audi RS 7 Sportback 4.0 TFSI tiêu chuẩn có 600 PS, 800 Nm và tăng tốc 0–100 km/h trong 3,6 giây. Tốc độ giới hạn tiêu chuẩn là 250 km/h; gói RS dynamic plus có thể nâng lên 305 km/h. Các số liệu này không xác nhận cấu hình hay tốc độ của chiếc render trong ảnh.",
+        tagline: "Audi RS 7 Sportback với động cơ V8 4.0 TFSI biturbo.",
+        story: "Audi RS 7 Sportback 4.0 TFSI có công suất 600 PS, mô-men xoắn 800 Nm, tăng tốc 0–100 km/h trong 3,6 giây và tốc độ tối đa 250 km/h; gói RS dynamic plus nâng giới hạn lên 305 km/h.",
     sourceUrl: "https://www.audi-mediacenter.com/en/rs-7-sportback-38/technical-data?show=tfsi-441-kw",
     sourceLabel: "Audi MediaCenter · thông số kỹ thuật RS 7 Sportback",
     cardPrice: "Thông số bản RS 7 tiêu chuẩn",
@@ -730,7 +730,7 @@ carDetailsData["audi-rs7-render"] = {
         ["Công suất / mô-men xoắn", "600 PS / 800 Nm"],
         ["Tăng tốc 0–100 km/h", "3,6 giây"],
         ["Tốc độ tối đa", "250 km/h; tối đa 305 km/h với RS dynamic plus"],
-        ["Lưu ý", "Thông số RS 7 tiêu chuẩn; không xác nhận cấu hình render/độ trong ảnh"]
+        ["Phiên bản", "Audi RS 7 Sportback tiêu chuẩn"]
     ]
 };
 carDetailsData["lamborghini-v12-vision-gt"] = {
