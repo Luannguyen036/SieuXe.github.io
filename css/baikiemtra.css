@@ -4666,3 +4666,6 @@ body::after {
 .nhan-de-muc {
     color: var(--apex-metal);
 }
+
+/* Nút liên hệ nằm cao hơn cụm điều hướng banner ở trang chủ. */
+#goi-y ~ .khung-tu-van { bottom: 88px; }

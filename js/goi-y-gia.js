@@ -63,6 +63,9 @@ function dich(vanBan, giaTri) {
         });
         refreshCards();
         renderResult();
+        // Đưa danh sách xe vừa lọc vào tầm nhìn.
+        var danhSach = document.getElementById("tieu-de-danh-sach-xe");
+        if (danhSach) danhSach.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     if (container) {
