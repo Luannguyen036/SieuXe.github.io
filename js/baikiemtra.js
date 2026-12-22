@@ -159,10 +159,10 @@ var mercedesAmgGtBlackSeriesFrames = [
     "../images/mercedes-amg-gt-black-series-4.jpg"
 ];
 var lamborghiniHuracanStoFrames = [
-    "../images/lamborghini-huracan-sto-1.jpg",
-    "../images/lamborghini-huracan-sto-2.jpg",
-    "../images/lamborghini-huracan-sto-3.jpg",
-    "../images/lamborghini-huracan-sto-4.jpg"
+    "../images/lamborghini-revuelto-1.jpg",
+    "../images/lamborghini-revuelto-2.jpg",
+    "../images/lamborghini-revuelto-3.jpg",
+    "../images/lamborghini-revuelto-4.jpg"
 ];
 var mclaren720sWhiteFrames = [
     "../images/mclaren-720s-user-1.jpg",
@@ -451,21 +451,21 @@ var carDetailsData = {
         ]
     },
     "bmw-m4": {
-        brand: "BMW · I6 TWIN-TURBO",
-        name: "M4 Competition",
-        tagline: "Coupé hiệu năng cao với động cơ 6 xy-lanh thẳng hàng tăng áp kép 3.0 lít, 510 mã lực.",
-        story: "BMW M4 Competition (G82) dùng động cơ S58 3.0 lít 6 xy-lanh thẳng hàng tăng áp kép, công suất 510 PS tại 6.250 vòng/phút và mô-men xoắn 650 Nm từ 2.750 đến 5.500 vòng/phút. Xe kết hợp hộp số tự động 8 cấp M Steptronic với Drivelogic, dẫn động cầu sau và vi sai chủ động M, tăng tốc 0–100 km/h trong 3,9 giây; tốc độ tối đa được giới hạn ở 250 km/h, hoặc 290 km/h khi trang bị gói M Driver's Package. Mui xe bằng sợi carbon là trang bị chuẩn, trọng lượng DIN khoảng 1.725 kg.",
-        sourceUrl: "https://www.bmw-m.com/en/all-models/overview-m-and-m-performance/bmw-m4-coupe/2024/bmw-m4-coupe-and-m4-competition-coupe.html",
-        sourceLabel: "Nguồn chính thức: BMW M",
-        price: "Từ khoảng €104.700 tại Đức (đã gồm VAT 19%)",
-        priceSecondary: "Giá niêm yết tại Đức, đã gồm VAT 19%, chưa gồm phí trước bạ và lăn bánh",
-        cardPrice: "Từ khoảng €104.700 tại Đức",
-        priceEUR: 104700,
+        brand: "BMW · M8 COMPETITION · BẢN DỰNG ĐỘ",
+        name: "BMW M8 Competition · bản dựng độ",
+        tagline: "Bản dựng độ mang diện mạo BMW M8 Competition; thông số kỹ thuật theo mẫu M8 Competition Coupé.",
+        story: "Bản dựng độ BMW M8 Competition sử dụng thông số công bố của M8 Competition Coupé: động cơ V8 4.4L tăng áp kép, 625 PS, 750 Nm, tăng tốc 0–100 km/h trong 3,2 giây. Tốc độ tối đa tiêu chuẩn 250 km/h. Ảnh là bản dựng độ, không xác nhận cấu hình xe thực tế.",
+        sourceUrl: "https://www.bmw-m.com/en/topics/magazine-article-pool/bmw-m8-coupe-f92.html",
+        sourceLabel: "BMW M · thông số M8 Competition Coupé",
+        price: "Chưa cập nhật giá",
+        priceSecondary: "Bản dựng độ · giá chưa cập nhật",
+        cardPrice: "Chưa cập nhật giá",
+        priceEUR: null,
         topSpeed: "250",
-        speedNote: "THÔNG SỐ CÔNG BỐ",
+        speedNote: "KM/H · BẢN TIÊU CHUẨN",
         speedValue: 250,
-        power: "510 PS",
-        acceleration: "3,9 giây",
+        power: "625 PS",
+        acceleration: "3,2 giây",
         specifications: [
             ["Động cơ", "I6 3.0L tăng áp kép (S58)"],
             ["Dung tích", "2.993 cc"],
@@ -601,59 +601,84 @@ var carDetailsData = {
             ["Ghi chú", "Tên phiên bản nhận diện sơ bộ từ ảnh; cần xác nhận"]
         ]
     },
+    // Giữ nguyên mã data-car cũ, chỉ thay nội dung xe theo yêu cầu.
     "mercedes-amg-gt-black-series": {
         brand: "MERCEDES-AMG · GT BLACK SERIES",
         name: "AMG GT Black Series · Đen trắng",
-        tagline: "Phiên bản AMG GT thiên về đường đua với cánh gió lớn; mẫu xe được nhận diện sơ bộ từ ảnh.",
-        story: "Bộ ảnh được người dùng cung cấp và nhận diện sơ bộ là Mercedes-AMG GT Black Series. Các thông số là dữ liệu tham khảo cho phiên bản Black Series; cấu hình trong ảnh có thể là xe tùy biến hoặc hình ảnh trong trò chơi đua xe, vì vậy cần xác nhận trước khi coi là cấu hình thực tế.",
-        sourceUrl: "https://www.mercedes-amg.com/en/vehicles/gt/black-series.html",
-        sourceLabel: "Mercedes-AMG GT Black Series · thông số tham khảo",
-        cardPrice: "Thông số và giá tham khảo",
+        tagline: "Mercedes-AMG GT Black Series, ảnh bộ xe được sắp theo các góc đuôi, đầu, chéo trước và hông.",
+        story: "Thông số Mercedes-AMG công bố: động cơ V8 4.0L biturbo, công suất 730 PS, mô-men xoắn 800 Nm, tăng tốc 0–100 km/h trong 3,2 giây và tốc độ tối đa 325 km/h. Ảnh do người dùng cung cấp.",
+        sourceUrl: "https://media.mercedes-benz.com/en/article/f7f94488-52e6-46d6-93dd-d24e02a0ae60",
+        sourceLabel: "Mercedes-Benz Media · thông số AMG GT Black Series",
+        cardPrice: "Chưa cập nhật giá",
+        price: "Chưa cập nhật giá",
+        priceSecondary: "Giá chưa cập nhật",
         priceEUR: null,
         topSpeed: "325",
-        speedNote: "THAM KHẢO",
+        speedNote: "KM/H · THÔNG SỐ HÃNG",
         speedValue: 325,
         power: "730 PS",
         acceleration: "3,2 giây",
         specifications: [
             ["Động cơ", "V8 4.0L biturbo"],
-            ["Công suất", "730 PS (bản Black Series, tham khảo)"],
-            ["Mô-men xoắn", "800 Nm (tham khảo)"],
-            ["Tăng tốc 0–100 km/h", "3,2 giây (tham khảo)"],
-            ["Tốc độ tối đa", "325 km/h (tham khảo)"],
-            ["Ghi chú", "Tên phiên bản nhận diện sơ bộ từ ảnh; cần xác nhận"]
+            ["Công suất", "730 PS"],
+            ["Mô-men xoắn", "800 Nm"],
+            ["Tăng tốc 0–100 km/h", "3,2 giây"],
+            ["Tốc độ tối đa", "325 km/h"],
+            ["Ghi chú", "Ảnh do người dùng cung cấp"]
         ]
     },
     "lamborghini-huracan-sto": {
-        brand: "LAMBORGHINI · V10 · TRACK-FOCUSED",
-        name: "Huracán STO · Đen",
-        tagline: "Bản Huracán tập trung cho đường đua, với cánh gió lớn và thân xe khí động học; tên xe nhận diện sơ bộ từ ảnh.",
-        story: "Bộ ảnh được người dùng cung cấp và nhận diện sơ bộ là Lamborghini Huracán STO. Thông số dưới đây là thông số tham khảo của Huracán STO tiêu chuẩn; màu sơn, cánh gió và đồ họa trong ảnh có thể là tùy biến hoặc hình ảnh trong trò chơi đua xe.",
-        sourceUrl: "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
-        sourceLabel: "Lamborghini Huracán STO · thông số tham khảo",
-        cardPrice: "Thông số và giá tham khảo",
+        brand: "LAMBORGHINI · REVUELTO · V12 HYBRID",
+        name: "Lamborghini Revuelto",
+        tagline: "Siêu xe V12 plug-in hybrid với ba mô-tơ điện; ảnh được người dùng cung cấp.",
+        story: "Lamborghini Revuelto kết hợp động cơ V12 6.5L với ba mô-tơ điện, tổng công suất 1.015 PS (CV), mô-men xoắn động cơ đốt trong 725 Nm, tăng tốc 0–100 km/h trong 2,5 giây và tốc độ tối đa trên 350 km/h.",
+        sourceUrl: "https://www.lamborghini.com/en-en/models/revuelto-models/revuelto",
+        sourceLabel: "Lamborghini · thông số chính thức Revuelto",
+        cardPrice: "Chưa cập nhật giá",
+        price: "Chưa cập nhật giá",
+        priceSecondary: "Giá chưa cập nhật",
         priceEUR: null,
-        topSpeed: "310",
-        speedNote: "THAM KHẢO · STO",
-        speedValue: 310,
-        power: "640 CV",
-        acceleration: "3,0 giây",
+        topSpeed: "350+",
+        speedNote: "KM/H · TỐC ĐỘ TỐI ĐA",
+        speedValue: 351,
+        power: "1.015 PS",
+        acceleration: "2,5 giây",
         specifications: [
-            ["Động cơ", "V10 5.2L hút khí tự nhiên"],
-            ["Công suất", "640 CV"],
-            ["Mô-men xoắn", "565 Nm"],
-            ["Tăng tốc 0–100 km/h", "3,0 giây (tham khảo)"],
-            ["Tốc độ tối đa", "310 km/h (tham khảo)"],
-            ["Ghi chú", "Tên phiên bản nhận diện sơ bộ từ ảnh; cần xác nhận"]
+            ["Động cơ", "V12 6.5L + 3 mô-tơ điện"],
+            ["Công suất kết hợp", "1.015 PS (CV)"],
+            ["Mô-men xoắn động cơ V12", "725 Nm"],
+            ["Tăng tốc 0–100 km/h", "2,5 giây"],
+            ["Tốc độ tối đa", "Trên 350 km/h"],
+            ["Ghi chú", "Thông số theo Lamborghini"]
         ]
     }
 };
 
-carDetailsData["mclaren-720s-white"] = Object.assign({}, carDetailsData["mclaren-720s"], {
-    name: "720S · Trắng",
-    tagline: "McLaren 720S màu trắng trong bộ ảnh người dùng cung cấp.",
-    story: "Mẫu xe này được thêm riêng theo yêu cầu, dù McLaren 720S đã có một mục khác trong danh sách. Bộ ảnh màu trắng do người dùng cung cấp; thông số kỹ thuật dùng chung với McLaren 720S tiêu chuẩn."
-});
+carDetailsData["mclaren-720s-white"] = {
+    brand: "MCLAREN · 765LT · V8 TWIN-TURBO",
+    name: "McLaren 765LT",
+    tagline: "McLaren 765LT với động cơ V8 4.0L tăng áp kép, bộ ảnh xe do người dùng cung cấp.",
+    story: "McLaren 765LT dùng động cơ V8 4.0L tăng áp kép, công suất 765 PS, mô-men xoắn 800 Nm, tăng tốc 0–100 km/h trong 2,8 giây và tốc độ tối đa 330 km/h. Không sử dụng giá hoặc thông số của 720S.",
+    sourceUrl: "https://cars.mclaren.com/us-en/super-series/765lt/specification",
+    sourceLabel: "McLaren · thông số chính thức 765LT",
+    cardPrice: "Chưa cập nhật giá",
+    price: "Chưa cập nhật giá",
+    priceSecondary: "Giá chưa cập nhật",
+    priceEUR: null,
+    topSpeed: "330",
+    speedNote: "KM/H · THÔNG SỐ HÃNG",
+    speedValue: 330,
+    power: "765 PS",
+    acceleration: "2,8 giây",
+    specifications: [
+        ["Động cơ", "V8 4.0L tăng áp kép"],
+        ["Công suất", "765 PS"],
+        ["Mô-men xoắn", "800 Nm"],
+        ["Tăng tốc 0–100 km/h", "2,8 giây"],
+        ["Tốc độ tối đa", "330 km/h"],
+        ["Giá", "Chưa cập nhật giá"]
+    ]
+};
 carDetailsData["aventador-svj-black-blue"] = Object.assign({}, carDetailsData["aventador"], {
     name: "Aventador SVJ · Đen xanh",
     tagline: "Lamborghini Aventador SVJ màu đen xanh trong bộ ảnh người dùng cung cấp.",
@@ -1131,6 +1156,8 @@ function activateTurntable(carId) {
         dich("ĐUÔI XE"),
         dich("GÓC SAU")
     ];
+    var amgBlackSeriesViewLabels = [dich("ĐUÔI XE"), dich("ĐẦU XE"), dich("CHÉO TRƯỚC"), dich("HÔNG XE")];
+    var revueltoViewLabels = [dich("CHÉO SAU"), dich("CHÉO TRƯỚC"), dich("ĐUÔI XE"), dich("ĐẦU XE")];
     var divoViewLabels = [
         dich("ĐẦU XE"),
         dich("HÔNG XE"),
