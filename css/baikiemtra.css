@@ -4724,3 +4724,13 @@ body::after {
 .charging-map-frame{position:relative;min-height:560px;background:#202327;border:1px solid var(--apex-line)}.charging-map-frame iframe{display:block;width:100%;height:560px;border:0;background:#202327}.charging-map-fallback{padding:14px 18px;border-top:1px solid var(--apex-line);color:var(--apex-muted);font-size:13px}.charging-map-fallback a{display:inline-block;margin-top:7px;color:var(--apex-champagne)}
 .charging-map-note{margin:14px 0 0;color:var(--apex-muted);font-size:12px;line-height:1.7}.charging-howto{margin-top:30px;padding:clamp(22px,4vw,34px);border:1px solid var(--apex-line);background:var(--apex-graphite)}.charging-howto ol{display:grid;gap:12px;margin:18px 0 0;padding-left:22px;color:#c4c6c4;line-height:1.65}.charging-howto li::marker{color:var(--apex-champagne)}
 @media(max-width:650px){.apx-charging-page{padding:24px 12px 54px}.charging-map-heading{align-items:start;flex-direction:column}.charging-map-frame,.charging-map-frame iframe{min-height:460px;height:460px}.charging-map-section{padding:14px}.charging-actions{align-items:flex-start;flex-direction:column;gap:12px}}
+
+.charging-area-search{display:grid;grid-template-columns:minmax(170px,.8fr) minmax(230px,1.2fr) auto auto;align-items:end;gap:12px;margin:0 0 16px;padding:16px;border:1px solid var(--apex-line);background:var(--apex-graphite)}
+.charging-area-search label{display:grid;gap:7px;color:var(--apex-ivory);font-size:12px;font-weight:700}
+.charging-area-search select,.charging-area-search input{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--apex-line);border-radius:3px;background:var(--apex-ink);color:var(--apex-ivory);font:inherit;font-size:13px}
+.charging-area-search select:focus,.charging-area-search input:focus{outline:2px solid var(--apex-champagne);outline-offset:1px}
+.charging-area-search .charging-button{min-height:46px;border:0;cursor:pointer;font:inherit;font-size:11px;font-weight:800}
+.charging-reset{min-height:46px;padding:0 12px;border:1px solid var(--apex-line);background:transparent;color:var(--apex-champagne);font:inherit;font-size:12px;cursor:pointer}
+.charging-reset:hover{border-color:var(--apex-champagne)}
+@media(max-width:900px){.charging-area-search{grid-template-columns:1fr 1fr}.charging-area-search button{width:100%}}
+@media(max-width:560px){.charging-area-search{grid-template-columns:1fr}.charging-area-search button{min-height:48px}}
