@@ -1,1 +1,53 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Liên hệ APEX Motors về nội dung cẩm nang hãng xe tại Việt Nam."><title>Liên hệ | APEX Motors</title><link rel="icon" href="../images/logo.png"><link rel="stylesheet" href="../css/baikiemtra.css?v=vietnam-motors-1"></head><body><header class="dau-trang"><nav class="thanh-dieu-huong" aria-label="Điều hướng chính"><a class="logo" href="index.html"><img src="../images/logo.png" alt=""><span class="chu-logo"><strong>APEX</strong><small>MOTORS</small></span></a><ul class="danh-sach-dieu-huong"><li><a href="index.html">Trang chủ</a></li><li><a href="gioithieu.html">Giới thiệu</a></li><li><a href="sanpham.html">Hãng xe & mẫu xe</a></li><li><a class="dang-chon" href="lienhe.html">Liên hệ</a></li></ul></nav></header><main class="noi-dung-trang"><section class="gioi-thieu-trang muc-gioi-thieu"><div class="gioi-thieu-noi-dung"><p class="nhan-de-muc">APEX MOTORS · KẾT NỐI</p><h1>Trao đổi về nội dung cẩm nang xe Việt.</h1><p>APEX Motors là trang tham khảo độc lập, không bán xe và không tiếp nhận yêu cầu báo giá hoặc đặt mua.</p><address class="thong-tin-lien-he"><a href="mailto:ln7504023@gmail.com">✉ <span>ln7504023@gmail.com</span></a><a href="https://zalo.me/0365353455" target="_blank" rel="noopener noreferrer">Nhắn tin qua Zalo ↗</a></address></div><div class="gioi-thieu-diem-noi-bat"><div><strong>GÓP Ý</strong><span>Báo lỗi nội dung hoặc liên kết</span></div><div><strong>ĐỀ XUẤT</strong><span>Gợi ý hãng xe, mẫu xe cần bổ sung</span></div><div><strong>LƯU Ý</strong><span>Không phải kênh chăm sóc khách hàng của hãng xe</span></div></div></section></main><footer class="chan-trang-lien-he chan-trang-chinh"><div class="chan-trang-cuoi">APEX MOTORS · Thông tin tham khảo độc lập · <a href="gioithieu.html">Nguyên tắc biên tập</a></div></footer></body></html>
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gửi góp ý, báo lỗi hoặc phản ánh về nội dung và hình ảnh trên APEX Motors.">
+  <title>Liên hệ | APEX Motors</title>
+  <link rel="icon" href="../images/logo.png">
+  <link rel="stylesheet" href="../css/baikiemtra.css?v=contact-form-apex-2">
+</head>
+<body class="trang-lien-he-form">
+  <header class="lien-he-brandbar"><a href="index.html" aria-label="APEX Motors - Trang chủ"><strong>APEX</strong><span>MOTORS</span></a></header>
+  <main class="lien-he-wrap">
+    <section class="lien-he-card" aria-labelledby="contact-title">
+      <p class="lien-he-eyebrow">KẾT NỐI VỚI APEX MOTORS</p>
+      <h1 id="contact-title">Liên hệ với APEX Motors</h1>
+      <p class="lien-he-intro">Có góp ý, báo lỗi hoặc muốn phản ánh về hình ảnh? Gửi tin nhắn cho APEX Motors tại đây.</p>
+      <form class="apex-contact-form" id="apex-contact-form">
+        <div class="lien-he-fields">
+          <label>Họ và tên <span aria-hidden="true">*</span><input name="name" autocomplete="name" placeholder="Tên của bạn" required></label>
+          <label>Email <span aria-hidden="true">*</span><input name="email" type="email" autocomplete="email" placeholder="ban@example.com" required></label>
+        </div>
+        <label>Bạn muốn liên hệ về việc gì? <span aria-hidden="true">*</span>
+          <select name="topic" required>
+            <option value="" selected disabled>Chọn một nội dung</option>
+            <option>Góp ý nội dung</option>
+            <option>Báo lỗi thông tin hoặc liên kết</option>
+            <option>Phản ánh về hình ảnh</option>
+            <option>Đề xuất hãng xe / mẫu xe</option>
+            <option>Nội dung khác</option>
+          </select>
+        </label>
+        <label>Nội dung <span aria-hidden="true">*</span><textarea name="message" rows="6" placeholder="Viết nội dung bạn muốn gửi. Nếu báo lỗi hoặc phản ánh hình ảnh, hãy ghi tên trang, vị trí liên quan và lý do (nếu có)." required></textarea></label>
+        <button class="apex-contact-submit" type="submit">Gửi phản hồi <span aria-hidden="true">→</span></button>
+        <p class="lien-he-privacy">Thông tin bạn cung cấp chỉ được sử dụng để tiếp nhận và xử lý phản hồi. Vui lòng không gửi mật khẩu hoặc thông tin cá nhân nhạy cảm.</p>
+        <p class="lien-he-email-fallback">Bạn cũng có thể gửi trực tiếp tới <a href="mailto:ln7504023@gmail.com">ln7504023@gmail.com</a>.</p>
+        <p class="lien-he-form-status" id="lien-he-form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+  <script>
+    document.getElementById('apex-contact-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!this.reportValidity()) return;
+      var data = new FormData(this);
+      var subject = '[APEX Motors] ' + data.get('topic');
+      var body = 'Họ và tên: ' + data.get('name') + '\nEmail: ' + data.get('email') + '\nChủ đề: ' + data.get('topic') + '\n\nNội dung:\n' + data.get('message');
+      document.getElementById('lien-he-form-status').textContent = 'Đang mở ứng dụng email để bạn gửi phản hồi.';
+      window.location.href = 'mailto:ln7504023@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    });
+  </script>
+</body>
+</html>

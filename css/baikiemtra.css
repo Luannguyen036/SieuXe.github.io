@@ -4694,3 +4694,26 @@ body::after {
 .trang-san-pham-noi-bat .hanh-dong-gioi-thieu{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px}
 .trang-san-pham-noi-bat .nut-lien-he-xe{display:inline-flex;align-items:center;gap:10px;padding:13px 18px;border:1px solid var(--apex-champagne);color:var(--apex-champagne);text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.08em;transition:background .2s,color .2s}
 .trang-san-pham-noi-bat .nut-lien-he-xe:hover,.trang-san-pham-noi-bat .nut-lien-he-xe:focus-visible{background:var(--apex-champagne);color:#141414}
+
+/* Contact form styled to match the supplied reference while retaining APEX branding. */
+.trang-lien-he-form{min-height:100vh;background:#0b1024;color:#f3f4fb;font-family:inherit}
+.lien-he-brandbar{height:58px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #262c43;background:#090e20}
+.lien-he-brandbar a{display:flex;align-items:baseline;gap:5px;color:#f4c657;text-decoration:none;letter-spacing:.08em}
+.lien-he-brandbar strong{font-family:Georgia,serif;font-size:16px}.lien-he-brandbar span{font-size:9px;letter-spacing:.22em}
+.lien-he-wrap{max-width:790px;margin:0 auto;padding:0 14px 42px}
+.lien-he-card{padding:38px 42px 28px;border:1px solid #29314d;background:#121a35;box-shadow:0 18px 50px #05091830}
+.lien-he-eyebrow{margin:0 0 14px;color:#f2c553;font-size:13px;font-weight:700;letter-spacing:.06em}
+.lien-he-card h1{margin:0 0 12px;color:#f5f2eb;font-family:Georgia,'Times New Roman',serif;font-size:clamp(34px,5vw,46px);line-height:1.15}
+.lien-he-intro{max-width:620px;margin:0 0 30px;color:#d5d9e8;font-size:16px;line-height:1.7}
+.apex-contact-form{display:grid;gap:20px}.lien-he-fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.apex-contact-form label{display:block;color:#f0f1f8;font-size:14px;font-weight:650}.apex-contact-form label input,.apex-contact-form label select,.apex-contact-form label textarea{display:block;margin-top:9px}
+.apex-contact-form label>span{display:inline;color:#f37f9b}
+.apex-contact-form input,.apex-contact-form select,.apex-contact-form textarea{width:100%;min-height:49px;padding:12px 14px;border:1px solid #39415c;border-radius:11px;background:#0c1229;color:#f4f5fb;font:inherit;font-size:14px;outline:none;box-sizing:border-box}
+.apex-contact-form input::placeholder,.apex-contact-form textarea::placeholder{color:#9da6c1;opacity:1}
+.apex-contact-form select:invalid{color:#dfe2ed}.apex-contact-form select option{color:#f4f5fb;background:#0c1229}
+.apex-contact-form textarea{min-height:164px;resize:vertical;line-height:1.6}
+.apex-contact-form input:focus,.apex-contact-form select:focus,.apex-contact-form textarea:focus{border-color:#f2c553;box-shadow:0 0 0 3px #f2c55322}
+.apex-contact-submit{justify-self:start;display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:0 24px;border:0;border-radius:999px;background:#f5c84e;color:#11172a;font:inherit;font-size:14px;font-weight:750;cursor:pointer;transition:filter .2s,transform .2s}
+.apex-contact-submit:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.lien-he-privacy,.lien-he-email-fallback{margin:0;color:#b8c0d4;font-size:12px;line-height:1.65}.lien-he-email-fallback a{color:#f2c553;text-underline-offset:3px}.lien-he-form-status{margin:0;color:#f2c553;font-size:13px}
+@media(max-width:600px){.lien-he-wrap{padding:0 10px 24px}.lien-he-card{padding:28px 20px 24px}.lien-he-fields{grid-template-columns:1fr;gap:20px}.lien-he-card h1{font-size:35px}.lien-he-intro{font-size:15px;margin-bottom:24px}}
