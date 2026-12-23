@@ -6,7 +6,7 @@
   <meta name="description" content="Tra cứu bản đồ trạm sạc VinFast V-Green tại Việt Nam, xem vị trí và mở chỉ đường.">
   <title>Bản đồ trạm sạc VinFast | APEX Motors</title>
   <link rel="icon" href="../images/logo.png">
-  <link rel="stylesheet" href="../css/baikiemtra.css?v=apex-charging-map-2">
+  <link rel="stylesheet" href="../css/baikiemtra.css?v=apex-charging-map-4">
 </head>
 <body class="trang-tram-sac">
   <header class="dau-trang"><nav class="thanh-dieu-huong" aria-label="Điều hướng chính"><a class="logo" href="index.html"><img src="../images/logo.png" alt=""><span class="chu-logo"><strong>APEX</strong><small>MOTORS</small></span></a><ul class="danh-sach-dieu-huong"><li><a href="index.html">Trang chủ</a></li><li><a href="gioithieu.html">Giới thiệu</a></li><li><a href="sanpham.html">Hãng xe &amp; mẫu xe</a></li><li><a class="dang-chon" href="tramsac.html" aria-current="page">Trạm sạc</a></li><li><a href="lienhe.html">Liên hệ</a></li></ul></nav></header>
@@ -20,12 +20,13 @@
     <section class="charging-map-section" aria-labelledby="charging-map-title">
       <div class="charging-map-heading"><div><p class="nhan-de-muc">TRA CỨU VỊ TRÍ</p><h2 id="charging-map-title">Bản đồ điểm sạc toàn quốc</h2></div><a class="charging-directions" href="https://www.google.com/maps/search/?api=1&amp;query=tr%E1%BA%A1m+s%E1%BA%A1c+VinFast+V-Green+Vi%E1%BB%87t+Nam" target="_blank" rel="noopener noreferrer">Tìm trên Google Maps ↗</a></div>
       <form class="charging-area-search" id="charging-area-search"><label for="charging-province">Tỉnh / thành<select id="charging-province" name="province" required><option value="" selected disabled>Chọn tỉnh / thành</option><option>An Giang</option><option>Bắc Ninh</option><option>Cà Mau</option><option>Cao Bằng</option><option>Cần Thơ</option><option>Đà Nẵng</option><option>Đắk Lắk</option><option>Điện Biên</option><option>Đồng Nai</option><option>Đồng Tháp</option><option>Gia Lai</option><option>Hà Nội</option><option>Hà Tĩnh</option><option>Hải Phòng</option><option>Huế</option><option>Hưng Yên</option><option>Khánh Hòa</option><option>Lai Châu</option><option>Lâm Đồng</option><option>Lạng Sơn</option><option>Lào Cai</option><option>Nghệ An</option><option>Ninh Bình</option><option>Phú Thọ</option><option>Quảng Ngãi</option><option>Quảng Ninh</option><option>Quảng Trị</option><option>Sơn La</option><option>Tây Ninh</option><option>Thái Nguyên</option><option>Thanh Hóa</option><option>Tuyên Quang</option><option>Vĩnh Long</option><option>TP. Hồ Chí Minh</option></select></label><label for="charging-locality">Phường / xã, quận / huyện hoặc đường<input id="charging-locality" name="locality" type="search" placeholder="Ví dụ: phường Trấn Biên, Biên Hòa" autocomplete="address-level3"></label><button type="submit" class="charging-button">TÌM TRẠM TRONG KHU VỰC ↗</button><button type="button" class="charging-reset" id="charging-reset">Xem lại bản đồ toàn quốc</button></form>
+      <div class="nearby-charger-tools"><div class="nearby-charger-copy"><strong>Tìm trạm gần vị trí của bạn</strong><span>Chỉ lấy vị trí khi bạn nhấn nút và cho phép trình duyệt; tọa độ được gửi tới Google Maps để tìm trạm, không lưu trên APEX.</span></div><button type="button" class="charging-button" id="charging-locate">DÙNG VỊ TRÍ CỦA TÔI ⌖</button><p class="charging-location-status" id="charging-location-status" role="status" aria-live="polite">Chưa lấy vị trí.</p><a class="charging-nearby-link" id="charging-nearby-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Mở trạm gần tôi trên Google Maps ↗</a><form class="charging-route-form" id="charging-route-form"><label for="charging-destination">Tên hoặc địa chỉ trạm muốn đến<input id="charging-destination" type="text" placeholder="Ví dụ: V-Green, đường Đồng Khởi, Biên Hòa" required></label><button type="submit" class="charging-reset" id="charging-route-button" disabled>Chỉ đường đến trạm đã chọn ↗</button></form></div>
       <div class="charging-map-frame"><iframe title="Bản đồ cộng đồng các trạm sạc xe điện tại Việt Nam" src="https://www.google.com/maps/d/embed?mid=1h-GUae7-bU6YfRmNcxkNnKHJBwZnXWE&amp;ehbc=2E312F&amp;noprof=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><div class="charging-map-fallback"><p>Nếu bản đồ không tải trong khung này, mở bản đồ cộng đồng hoặc tra cứu trực tiếp từ V-Green.</p><a href="https://www.google.com/maps/d/viewer?mid=1h-GUae7-bU6YfRmNcxkNnKHJBwZnXWE" target="_blank" rel="noopener noreferrer">Mở bản đồ tương tác ↗</a><br><a href="https://vgreen.net/vi/ban-do-tram-sac" target="_blank" rel="noopener noreferrer">Mở công cụ tra cứu chính thức V-Green ↗</a></div></div>
       <p class="charging-map-note">Bản đồ nhúng là <a href="https://vinfast.vn/dien-dan/thao-luan/share-link-ban-do-tram-sac-toan-quoc-tren-google-maps-cap-nhat-24-7/" target="_blank" rel="noopener noreferrer">bản đồ cộng đồng được chia sẻ trên diễn đàn VinFast</a>, có điều khiển phóng to/thu nhỏ và lớp nền vệ tinh của Google Maps. Đây không phải nguồn vận hành chính thức; vị trí, độ đầy đủ và trạng thái trạm có thể thay đổi. Hãy xác nhận địa chỉ, tình trạng cổng sạc và khả năng sử dụng trên bản đồ/ứng dụng VinFast hoặc V-Green trước khi khởi hành.</p>
     </section>
     <section class="charging-howto"><h2>Cách tìm đúng trạm cần đến</h2><ol><li>Mở bản đồ V-Green phía trên hoặc toàn màn hình.</li><li>Phóng to khu vực, nhập tỉnh/thành hoặc quận/phường nếu bản đồ có ô tìm kiếm.</li><li>Chọn điểm trạm để xem địa chỉ cụ thể, rồi dùng nút chỉ đường của bản đồ.</li><li>Kiểm tra trạng thái và khả năng sử dụng trạm trên ứng dụng VinFast trước khi đi.</li></ol></section>
   </main>
-  <footer class="chan-trang-lien-he chan-trang-chinh"><div class="chan-trang-cuoi">APEX MOTORS · Bản đồ và tình trạng trạm do V-Green cung cấp · <a href="lienhe.html">Liên hệ</a></div></footer>
+  <footer class="chan-trang-lien-he chan-trang-chinh"><div class="chan-trang-cuoi">APEX MOTORS · Bản đồ cộng đồng; xác nhận trạm trên V-Green · <a href="lienhe.html">Liên hệ</a></div></footer>
   <script>
     (function () {
       var form = document.getElementById('charging-area-search');
@@ -33,6 +34,14 @@
       var locality = document.getElementById('charging-locality');
       var frame = document.querySelector('.charging-map-frame iframe');
       var mapDataUrl = 'https://www.google.com/maps/d/embed?mid=1h-GUae7-bU6YfRmNcxkNnKHJBwZnXWE&ehbc=2E312F&noprof=1';
+      var currentPosition = null;
+      var locateButton = document.getElementById('charging-locate');
+      var locationStatus = document.getElementById('charging-location-status');
+      var routeForm = document.getElementById('charging-route-form');
+      var destination = document.getElementById('charging-destination');
+      var routeButton = document.getElementById('charging-route-button');
+      var nearbyLink = document.getElementById('charging-nearby-link');
+      function updateRouteButton() { routeButton.disabled = !currentPosition || !destination.value.trim(); }
       form.addEventListener('submit', function (event) {
         event.preventDefault();
         if (!province.value) { province.focus(); return; }
@@ -45,6 +54,38 @@
         frame.src = mapDataUrl;
         frame.title = 'Bản đồ cộng đồng các trạm sạc xe điện tại Việt Nam';
         form.reset();
+      });
+      locateButton.addEventListener('click', function () {
+        if (!navigator.geolocation) {
+          locationStatus.textContent = 'Trình duyệt này không hỗ trợ chia sẻ vị trí. Hãy chọn tỉnh/thành và nhập khu vực.';
+          return;
+        }
+        locateButton.disabled = true;
+        locationStatus.textContent = 'Đang xin phép lấy vị trí hiện tại…';
+        navigator.geolocation.getCurrentPosition(function (position) {
+          currentPosition = { lat: position.coords.latitude, lon: position.coords.longitude };
+          var coords = currentPosition.lat + ',' + currentPosition.lon;
+          var query = 'VinFast V-Green charging station near ' + coords;
+          frame.src = 'https://www.google.com/maps?q=' + encodeURIComponent(query) + '&t=k&z=14&output=embed';
+          frame.title = 'Tìm điểm sạc gần vị trí được chia sẻ trên Google Maps vệ tinh';
+          nearbyLink.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('VinFast V-Green charging station near ' + coords);
+          nearbyLink.hidden = false;
+          locationStatus.textContent = 'Đã lấy vị trí hiện tại. Bản đồ đang tìm điểm sạc quanh bạn; hãy chọn trạm, rồi nhập tên hoặc địa chỉ bên dưới để lập lộ trình.';
+          locateButton.disabled = false;
+          updateRouteButton();
+        }, function (error) {
+          var messages = { 1: 'Bạn chưa cấp quyền vị trí.', 2: 'Chưa xác định được vị trí hiện tại.', 3: 'Lấy vị trí quá thời gian chờ.' };
+          locationStatus.textContent = (messages[error.code] || 'Không lấy được vị trí.') + ' Bạn có thể chọn tỉnh/thành và nhập khu vực để tìm thủ công.';
+          locateButton.disabled = false;
+        }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+      });
+      destination.addEventListener('input', updateRouteButton);
+      routeForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        if (!currentPosition || !destination.value.trim()) return;
+        var origin = currentPosition.lat + ',' + currentPosition.lon;
+        var routeUrl = 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(origin) + '&destination=' + encodeURIComponent(destination.value.trim()) + '&travelmode=driving';
+        window.open(routeUrl, '_blank', 'noopener,noreferrer');
       });
     })();
   </script>
