@@ -4741,3 +4741,22 @@ body::after {
 @media(max-width:600px){.nearby-charger-tools{grid-template-columns:1fr}.charging-route-form{grid-template-columns:1fr}.charging-route-form button{min-height:46px}}
 
 .charging-nearby-link{grid-column:1/-1;color:var(--apex-champagne);font-size:13px;text-underline-offset:3px}
+
+/* Firebase email authentication screens and header actions */
+.auth-wrap{max-width:620px;margin:0 auto;padding:clamp(34px,7vw,76px) 18px 80px}
+.auth-card{padding:clamp(24px,5vw,44px);border:1px solid var(--apex-line);background:var(--apex-graphite);box-shadow:0 24px 70px #0008}
+.auth-card h1{margin:14px 0 10px;color:var(--apex-ivory);font-family:var(--apex-font-display);font-size:clamp(34px,5vw,48px)}
+.auth-lead{margin-bottom:24px;color:#c4c6c4;line-height:1.7}.auth-card form{display:grid;gap:16px}
+.auth-card label{display:grid;gap:8px;color:var(--apex-ivory);font-size:13px;font-weight:700}
+.auth-card input{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--apex-line);border-radius:4px;background:var(--apex-ink);color:var(--apex-ivory);font:inherit;font-size:14px}
+.auth-card input:focus{outline:2px solid var(--apex-champagne);outline-offset:1px}.auth-card input::placeholder{color:var(--apex-muted)}
+.auth-submit{min-height:48px;margin-top:4px;border:0;background:var(--apex-champagne);color:#101010;font:inherit;font-size:12px;font-weight:800;letter-spacing:.08em;cursor:pointer}
+.auth-submit:hover{filter:brightness(1.08)}.auth-submit:disabled{opacity:.55;cursor:not-allowed}
+.auth-reset{justify-self:end;border:0;background:none;color:var(--apex-champagne);font:inherit;font-size:12px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.auth-status{min-height:20px;color:var(--apex-champagne);font-size:13px;line-height:1.6}.auth-status a{color:var(--apex-champagne)}.auth-status.auth-error{color:#f0a2a2}
+.auth-switch{margin-top:20px;color:#c4c6c4;font-size:13px}.auth-switch a{color:var(--apex-champagne);text-underline-offset:3px}
+.auth-privacy{margin-top:16px;color:var(--apex-muted);font-size:11px;line-height:1.6}
+@media(max-width:760px){.danh-sach-dieu-huong{gap:8px 14px}.danh-sach-dieu-huong a{font-size:13px}}
+.danh-sach-dieu-huong a[href="dangnhap.html"],.danh-sach-dieu-huong a[href="dangky.html"]{padding:9px 12px;border:1px solid var(--apex-champagne);color:var(--apex-champagne);font-size:12px;font-weight:700;white-space:nowrap}
+.danh-sach-dieu-huong a[href="dangky.html"]{background:var(--apex-champagne);color:#111}
+.danh-sach-dieu-huong a[href="dangnhap.html"]:hover,.danh-sach-dieu-huong a[href="dangky.html"]:hover{filter:brightness(1.1);transform:translateY(-1px)}
