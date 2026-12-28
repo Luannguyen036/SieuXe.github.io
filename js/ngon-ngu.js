@@ -11,6 +11,9 @@ var maNgonNgu = {
 var viTriBanDich = { en: 0, ja: 1, zh: 2, ko: 3, fr: 4, es: 5 };
 var banDich = {
     "Ngôn ngữ": ["Language", "言語", "语言", "언어", "Langue", "Idioma"],
+    "APEX Motors | Tìm xe và nhận báo giá": ["APEX Motors | Find a car and get a quote", "APEX Motors | 車探し・見積もり", "APEX Motors | 找车并获取报价", "APEX Motors | 차량 찾기 및 견적", "APEX Motors | Trouver une voiture et obtenir un devis", "APEX Motors | Busca coche y pide presupuesto"],
+    "APEX MOTORS · TƯ VẤN MUA XE": ["APEX MOTORS · CAR BUYING ADVICE", "APEX MOTORS · 車購入のご相談", "APEX MOTORS · 购车咨询", "APEX MOTORS · 차량 구매 상담", "APEX MOTORS · CONSEIL POUR L’ACHAT", "APEX MOTORS · ASESORÍA DE COMPRA"],
+    "THƯƠNG HIỆU · DÒNG XE · NHU CẦU": ["BRANDS · MODELS · NEEDS", "ブランド・車種・ニーズ", "品牌 · 车型 · 需求", "브랜드 · 모델 · 니즈", "MARQUES · MODÈLES · BESOINS", "MARCAS · MODELOS · NECESIDADES"],
     "APEX MOTORS · XUÂN ĐINH MÙI 2027": ["APEX MOTORS · LUNAR NEW YEAR 2027", "APEX MOTORS · 旧正月 2027", "APEX MOTORS · 2027 农历新年", "APEX MOTORS · 2027 설날", "APEX MOTORS · NOUVEL AN LUNAIRE 2027", "APEX MOTORS · AÑO NUEVO LUNAR 2027"],
     "Ưu đãi Tết tới 5%": ["Lunar New Year offer up to 5%", "旧正月特典 最大5%", "新春优惠最高 5%", "설날 혜택 최대 5%", "Offre du Nouvel An lunaire jusqu’à 5 %", "Oferta de Año Nuevo Lunar hasta un 5 %"],
     "Chương trình minh họa · Mức áp dụng cần xác nhận khi liên hệ": ["Demo campaign · Confirm eligibility when contacting us", "デモキャンペーン · 適用条件はお問い合わせ時にご確認ください", "演示活动 · 联系时确认适用条件", "데모 프로모션 · 문의 시 적용 조건을 확인하세요", "Campagne de démonstration · Conditions à confirmer lors du contact", "Campaña de demostración · Confirma las condiciones al contactar"],
