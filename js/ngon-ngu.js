@@ -1422,6 +1422,281 @@ Object.assign(banDich, {
     ]
 } );
 
+Object.assign(banDich, {
+    "Đăng ký | APEX Motors": [
+        "Sign Up | APEX Motors",
+        "新規登録 | APEX Motors",
+        "注册 | APEX Motors",
+        "회원가입 | APEX Motors",
+        "Inscription | APEX Motors",
+        "Registro | APEX Motors"
+    ],
+    "Đăng nhập | APEX Motors": [
+        "Sign In | APEX Motors",
+        "ログイン | APEX Motors",
+        "登录 | APEX Motors",
+        "로그인 | APEX Motors",
+        "Connexion | APEX Motors",
+        "Inicio de sesión | APEX Motors"
+    ],
+    "APEX MOTORS · TÀI KHOẢN": [
+        "APEX MOTORS · ACCOUNT",
+        "APEX MOTORS · アカウント",
+        "APEX MOTORS · 账户",
+        "APEX MOTORS · 계정",
+        "APEX MOTORS · COMPTE",
+        "APEX MOTORS · CUENTA"
+    ],
+    "APEX MOTORS · Xe mới, tư vấn mua xe ·": [
+        "APEX MOTORS · New cars and buying advice ·",
+        "APEX MOTORS · 新車・購入相談 ·",
+        "APEX MOTORS · 新车与购车咨询 ·",
+        "APEX MOTORS · 신차 및 구매 상담 ·",
+        "APEX MOTORS · Véhicules neufs et conseils ·",
+        "APEX MOTORS · Coches nuevos y asesoría ·"
+    ],
+    "APEX MOTORS · DANH MỤC XE": [
+        "APEX MOTORS · CAR CATALOG",
+        "APEX MOTORS · 車種一覧",
+        "APEX MOTORS · 车型目录",
+        "APEX MOTORS · 차량 카탈로그",
+        "APEX MOTORS · CATALOGUE AUTO",
+        "APEX MOTORS · CATÁLOGO DE COCHES"
+    ],
+    "APEX MOTORS · Giá tham khảo; liên hệ xác nhận báo giá và xe sẵn ·": [
+        "APEX MOTORS · Reference prices; contact us to confirm quotes and availability ·",
+        "APEX MOTORS · 参考価格。見積もりと在庫はお問い合わせください ·",
+        "APEX MOTORS · 参考价格；请联系确认报价和库存 ·",
+        "APEX MOTORS · 참고 가격; 견적 및 재고는 문의하여 확인하세요 ·",
+        "APEX MOTORS · Prix indicatifs ; contactez-nous pour confirmer devis et disponibilité ·",
+        "APEX MOTORS · Precios orientativos; consulta cotización y disponibilidad ·"
+    ],
+    "HỖ TRỢ MUA XE": [
+        "BUYING SUPPORT",
+        "購入サポート",
+        "购车支持",
+        "구매 지원",
+        "AIDE À L’ACHAT",
+        "AYUDA PARA COMPRAR"
+    ],
+    "Chính sách bán hàng": [
+        "Sales information",
+        "販売案内",
+        "销售说明",
+        "판매 안내",
+        "Informations commerciales",
+        "Información de venta"
+    ],
+    "Bán tải & SUV": [
+        "Pickups & SUVs",
+        "ピックアップ・SUV",
+        "皮卡与 SUV",
+        "픽업 및 SUV",
+        "Pick-up et SUV",
+        "Pickups y SUV"
+    ],
+    "Crossover & sedan": [
+        "Crossovers & sedans",
+        "クロスオーバー・セダン",
+        "跨界车与轿车",
+        "크로스오버 및 세단",
+        "Crossover et berlines",
+        "Crossover y sedanes"
+    ],
+    "Sedan & SUV cao cấp": [
+        "Premium sedans & SUVs",
+        "高級セダン・SUV",
+        "豪华轿车与 SUV",
+        "프리미엄 세단 및 SUV",
+        "Berlines et SUV premium",
+        "Sedanes y SUV premium"
+    ],
+    "Sedan & xe gầm cao": [
+        "Sedans & SUVs",
+        "セダン・SUV",
+        "轿车与 SUV",
+        "세단 및 SUV",
+        "Berlines et SUV",
+        "Sedanes y SUV"
+    ],
+    "Sedan, SUV & hybrid": [
+        "Sedans, SUVs & hybrids",
+        "セダン・SUV・ハイブリッド",
+        "轿车、SUV 和混合动力",
+        "세단, SUV 및 하이브리드",
+        "Berlines, SUV et hybrides",
+        "Sedanes, SUV e híbridos"
+    ],
+    "Xe điện & xe đô thị": [
+        "Electric & city cars",
+        "電気自動車・シティカー",
+        "电动车与城市车型",
+        "전기차 및 도심형 차량",
+        "Électriques et citadines",
+        "Eléctricos y urbanos"
+    ],
+    "Xe đô thị & gia đình": [
+        "City & family cars",
+        "シティカー・ファミリーカー",
+        "城市与家庭用车",
+        "도심 및 패밀리카",
+        "Citadines et voitures familiales",
+        "Coches urbanos y familiares"
+    ],
+    "Xe đô thị & đa dụng": [
+        "City & multipurpose cars",
+        "シティカー・多目的車",
+        "城市与多用途车型",
+        "도심 및 다목적 차량",
+        "Citadines et polyvalentes",
+        "Urbanos y polivalentes"
+    ],
+    "Gia đình / đa dụng": [
+        "Family / multipurpose",
+        "ファミリー・多目的",
+        "家庭 / 多用途",
+        "가족 / 다목적",
+        "Familial / polyvalent",
+        "Familiar / polivalente"
+    ],
+    "SUV / Crossover": [
+        "SUV / crossover",
+        "SUV・クロスオーバー",
+        "SUV / 跨界车",
+        "SUV / 크로스오버",
+        "SUV / crossover",
+        "SUV / crossover"
+    ],
+    "THÊM VÀO SO SÁNH": [
+        "ADD TO COMPARE",
+        "比較に追加",
+        "加入对比",
+        "비교에 추가",
+        "AJOUTER À LA COMPARAISON",
+        "AÑADIR A COMPARAR"
+    ],
+    "SO SÁNH TRƯỚC KHI CHỌN": [
+        "COMPARE BEFORE YOU CHOOSE",
+        "選ぶ前に比較",
+        "选择前先比较",
+        "선택 전 비교",
+        "COMPAREZ AVANT DE CHOISIR",
+        "COMPARA ANTES DE ELEGIR"
+    ],
+    "BYD · XE ĐIỆN": [
+        "BYD · ELECTRIC",
+        "BYD · 電気自動車",
+        "BYD · 电动汽车",
+        "BYD · 전기차",
+        "BYD · ÉLECTRIQUE",
+        "BYD · ELÉCTRICO"
+    ],
+    "FORD · BÁN TẢI": [
+        "FORD · PICKUP",
+        "FORD · ピックアップ",
+        "FORD · 皮卡",
+        "FORD · 픽업",
+        "FORD · PICK-UP",
+        "FORD · PICKUP"
+    ],
+    "HONDA · SEDAN": [
+        "HONDA · SEDAN",
+        "HONDA · セダン",
+        "HONDA · 轿车",
+        "HONDA · 세단",
+        "HONDA · BERLINE",
+        "HONDA · SEDÁN"
+    ],
+    "HYUNDAI · SEDAN": [
+        "HYUNDAI · SEDAN",
+        "HYUNDAI · セダン",
+        "HYUNDAI · 轿车",
+        "HYUNDAI · 세단",
+        "HYUNDAI · BERLINE",
+        "HYUNDAI · SEDÁN"
+    ],
+    "ISUZU · BÁN TẢI": [
+        "ISUZU · PICKUP",
+        "ISUZU · ピックアップ",
+        "ISUZU · 皮卡",
+        "ISUZU · 픽업",
+        "ISUZU · PICK-UP",
+        "ISUZU · PICKUP"
+    ],
+    "LEXUS · SEDAN": [
+        "LEXUS · SEDAN",
+        "LEXUS · セダン",
+        "LEXUS · 轿车",
+        "LEXUS · 세단",
+        "LEXUS · BERLINE",
+        "LEXUS · SEDÁN"
+    ],
+    "MAZDA · CROSSOVER": [
+        "MAZDA · CROSSOVER",
+        "MAZDA · クロスオーバー",
+        "MAZDA · 跨界车",
+        "MAZDA · 크로스오버",
+        "MAZDA · CROSSOVER",
+        "MAZDA · CROSSOVER"
+    ],
+    "MERCEDES-BENZ · SEDAN": [
+        "MERCEDES-BENZ · SEDAN",
+        "MERCEDES-BENZ · セダン",
+        "MERCEDES-BENZ · 轿车",
+        "MERCEDES-BENZ · 세단",
+        "MERCEDES-BENZ · BERLINE",
+        "MERCEDES-BENZ · SEDÁN"
+    ],
+    "MITSUBISHI · MPV": [
+        "MITSUBISHI · MPV",
+        "MITSUBISHI · ミニバン",
+        "MITSUBISHI · MPV",
+        "MITSUBISHI · MPV",
+        "MITSUBISHI · MONOSPACE",
+        "MITSUBISHI · MONOVOLUMEN"
+    ],
+    "MITSUBISHI · SUV": [
+        "MITSUBISHI · SUV",
+        "MITSUBISHI · SUV",
+        "MITSUBISHI · SUV",
+        "MITSUBISHI · SUV",
+        "MITSUBISHI · SUV",
+        "MITSUBISHI · SUV"
+    ],
+    "PEUGEOT · SUV": [
+        "PEUGEOT · SUV",
+        "PEUGEOT · SUV",
+        "PEUGEOT · SUV",
+        "PEUGEOT · SUV",
+        "PEUGEOT · SUV",
+        "PEUGEOT · SUV"
+    ],
+    "SUZUKI · ĐA DỤNG": [
+        "SUZUKI · MULTI-PURPOSE",
+        "SUZUKI · 多目的車",
+        "SUZUKI · 多用途",
+        "SUZUKI · 다목적",
+        "SUZUKI · POLYVALENTE",
+        "SUZUKI · POLIVALENTE"
+    ],
+    "TÌM XE & GIÁ THAM KHẢO": [
+        "BROWSE CARS & REFERENCE PRICES",
+        "車種・参考価格を見る",
+        "查看车型与参考价格",
+        "차량 및 참고 가격 보기",
+        "VOIR LES MODÈLES ET PRIX INDICATIFS",
+        "VER MODELOS Y PRECIOS DE REFERENCIA"
+    ],
+    "Nguồn ảnh tham khảo": [
+        "Reference photo source",
+        "参考画像の出典",
+        "参考图片来源",
+        "참고 이미지 출처",
+        "Source de l’image de référence",
+        "Fuente de imagen de referencia"
+    ]
+} );
+
 var banDichDacThu = {
     en: "en-US",
     ja: "ja-JP",
