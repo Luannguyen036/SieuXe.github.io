@@ -132,6 +132,45 @@
     cclass: { price: '1,659–2,169 tỷ', trims: 'C 200 Avantgarde · C 200 Avantgarde Plus · C 300 AMG', source: 'https://mercedeshanoi.com.vn/gia-xe/', sourceName: 'Mercedes-Benz Hà Nội · bảng giá 12/2026' }
   };
 
+  var currencyByLanguage = {
+    vi: { code: 'VND', locale: 'vi-VN', unitsPerVnd: 1 },
+    en: { code: 'USD', locale: 'en-US', unitsPerVnd: 1 / 26000 },
+    ja: { code: 'JPY', locale: 'ja-JP', unitsPerVnd: 1 / 180 },
+    zh: { code: 'CNY', locale: 'zh-CN', unitsPerVnd: 1 / 3600 },
+    ko: { code: 'KRW', locale: 'ko-KR', unitsPerVnd: 1 / 19.5 },
+    fr: { code: 'EUR', locale: 'fr-FR', unitsPerVnd: 1 / 30000 },
+    es: { code: 'EUR', locale: 'es-ES', unitsPerVnd: 1 / 30000 }
+  };
+  function parseVndRange(label) {
+    var matches = Array.from(label.matchAll(/([0-9][0-9.,]*)\s*(triệu|tỷ)?/gi));
+    var units = matches.map(function (m) { return m[2] || ''; });
+    var sharedUnit = units.find(Boolean) || 'triệu';
+    var values = matches.map(function (m, index) {
+      var normalized = m[1].replace(/,/g, '.');
+      var amount = Number(normalized);
+      var unit = m[2] || sharedUnit;
+      return amount * (unit.toLowerCase() === 'tỷ' ? 1000000000 : 1000000);
+    }).filter(Number.isFinite);
+    return values.length > 1 ? [Math.min(values[0], values[1]), Math.max(values[0], values[1])] : null;
+  }
+  function formatVnd(value, language) {
+    var prefs = currencyByLanguage[language] || currencyByLanguage.vi;
+    return new Intl.NumberFormat(prefs.locale, { style: 'currency', currency: prefs.code, maximumFractionDigits: 0 }).format(value * prefs.unitsPerVnd);
+  }
+  function updateVehiclePrices(language) {
+    document.querySelectorAll('.xe-vn-price-range').forEach(function (range) {
+      var min = Number(range.dataset.vndMin), max = Number(range.dataset.vndMax);
+      var original = range.querySelector('.gia-goc');
+      var discounted = range.querySelector('.gia-uu-dai');
+      if (!Number.isFinite(min) || !Number.isFinite(max)) return;
+      var factor = 1 - Number(range.dataset.discount || 0.05);
+      if (original) original.textContent = formatVnd(min, language) + ' – ' + formatVnd(max, language);
+      if (discounted) discounted.textContent = formatVnd(min * factor, language) + ' – ' + formatVnd(max * factor, language);
+    });
+  }
+  window.apexUpdateVehiclePrices = updateVehiclePrices;
+  document.addEventListener('apexLanguageChanged', function (event) { updateVehiclePrices(event.detail && event.detail.language || 'vi'); });
+
   cards.forEach(function (card) {
     var id = card.dataset.model;
     var info = card.querySelector('.thong-tin-xe');
@@ -139,11 +178,26 @@
     var brandSource = officialByBrand[card.dataset.brandName] || {};
     var source = officialByModel[id] || [brandSource.url, brandSource.label || 'Trang hãng'];
     var listing = salesByModel[id];
+    var priceRange = listing ? parseVndRange(listing.price) : null;
 
     var details = document.createElement('dl');
     details.className = 'xe-vn-data';
-    [
-      ['Giá niêm yết tham khảo', listing ? listing.price + ' · tham khảo 15/12/2026, chưa gồm chi phí lăn bánh' : 'Liên hệ để được báo giá'],
+    if (listing && priceRange) {
+      var priceRow = document.createElement('div');
+      priceRow.className = 'xe-vn-price-range';
+      priceRow.dataset.vndMin = String(priceRange[0]);
+      priceRow.dataset.vndMax = String(priceRange[1]);
+      priceRow.dataset.discount = '0.05';
+      var priceTerm = document.createElement('dt'); priceTerm.textContent = 'Giá tham khảo · quy đổi theo ngôn ngữ';
+      var priceValue = document.createElement('dd');
+      var originalPrice = document.createElement('del'); originalPrice.className = 'gia-goc';
+      var discountPrice = document.createElement('strong'); discountPrice.className = 'gia-uu-dai';
+      var discountTag = document.createElement('span'); discountTag.className = 'nhan-giam-gia-demo'; discountTag.textContent = '−5% · ưu đãi Tết minh họa';
+      var priceNote = document.createElement('small'); priceNote.className = 'ghi-chu-quy-doi'; priceNote.textContent = 'Tỷ giá quy đổi và mức giảm chỉ để minh họa; chưa phải báo giá bán.';
+      priceValue.append(originalPrice, discountPrice, discountTag, priceNote);
+      priceRow.append(priceTerm, priceValue); details.appendChild(priceRow);
+    }
+    var detailRows = [
       ['Phiên bản tham khảo', listing ? listing.trims : 'Xác nhận theo xe cụ thể'],
       ['Tình trạng xe', 'Liên hệ để xác nhận tồn kho và thời gian giao xe'],
       ['Xuất xứ thương hiệu', brandSource.origin || 'Đối chiếu trang hãng'],
@@ -151,7 +205,9 @@
       ['Số chỗ tham khảo', seatsByModel[id] || 'Tùy phiên bản'],
       ['Động cơ / cấu hình', engineByModel[id] || 'Đối chiếu nguồn hãng theo phiên bản'],
       ['Nhiên liệu / truyền động', card.dataset.drive]
-    ].forEach(function (entry) {
+    ];
+    if (!priceRange) detailRows.unshift(['Giá niêm yết tham khảo', listing ? listing.price + ' · tham khảo 15/12/2026, chưa gồm chi phí lăn bánh' : 'Liên hệ để được báo giá']);
+    detailRows.forEach(function (entry) {
       var wrapper = document.createElement('div');
       var term = document.createElement('dt'); term.textContent = entry[0];
       var description = document.createElement('dd'); description.textContent = entry[1];

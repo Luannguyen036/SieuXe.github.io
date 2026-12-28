@@ -4836,3 +4836,10 @@ body::after {
 @keyframes tet-petal-fall { 0% { transform: translate3d(0,-3vh,0) rotate(0); } 50% { transform: translate3d(var(--sway),52vh,0) rotate(220deg); } 100% { transform: translate3d(calc(var(--sway) * -.5),108vh,0) rotate(480deg); } }
 @media (max-width: 620px) { .tet-campaign { align-items: stretch; flex-direction: column; gap: 9px; padding: 12px 16px; } .tet-campaign-copy { display: grid; gap: 4px; } .tet-campaign strong { font-size: 20px; } .tet-campaign > a { text-align: center; } .tet-petal { width: 8px; height: 11px; } }
 @media (prefers-reduced-motion: reduce) { .tet-petal { display: none; animation: none; } }
+
+/* Localized indicative pricing: old reference crossed out, illustrative seasonal price beside it. */
+.xe-vn-price-range dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+.xe-vn-price-range .gia-goc { color: #aaa39a; font-size: .95em; }
+.xe-vn-price-range .gia-uu-dai { color: #ffcf8e; font-size: 1.12em; font-weight: 800; }
+.nhan-giam-gia-demo { display: inline-block; padding: 3px 7px; border: 1px solid #a54c40; background: #4a1d1a; color: #ffd2bd; font-size: 10px; font-weight: 800; letter-spacing: .03em; }
+.ghi-chu-quy-doi { flex-basis: 100%; color: #b9b4aa; font-size: 10px; line-height: 1.5; }

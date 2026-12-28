@@ -11,6 +11,13 @@ var maNgonNgu = {
 var viTriBanDich = { en: 0, ja: 1, zh: 2, ko: 3, fr: 4, es: 5 };
 var banDich = {
     "Ngôn ngữ": ["Language", "言語", "语言", "언어", "Langue", "Idioma"],
+    "Yêu cầu được gửi tới Gmail tư vấn của APEX Motors dưới dạng thiệp thông tin. Lần kích hoạt đầu, chủ hộp thư cần xác nhận FormSubmit qua email. Giá và ưu đãi minh họa không phải báo giá cam kết; vui lòng xác nhận khi được liên hệ.": ["Your enquiry is sent to APEX Motors Gmail as a formatted card. The mailbox owner must confirm FormSubmit once during setup. Sample prices and offers are not binding; confirm them when contacted.", "相談内容はカード形式でAPEX MotorsのGmailに送信されます。初回設定時にメールボックスの所有者がFormSubmitを確認する必要があります。表示価格・特典は参考で、確定内容はお問い合わせください。", "咨询内容将以卡片形式发送至 APEX Motors Gmail。首次设置时，邮箱所有者需通过邮件确认 FormSubmit。演示价格与优惠不构成承诺，请联系确认。", "상담 내용은 카드 형식으로 APEX Motors Gmail에 전송됩니다. 최초 설정 시 메일함 소유자가 이메일로 FormSubmit을 확인해야 합니다. 예시 가격과 혜택은 확정 사항이 아니므로 문의 시 확인하세요.", "Votre demande est envoyée à Gmail APEX Motors sous forme de carte. Le propriétaire de la boîte doit confirmer FormSubmit lors de la première activation. Les prix et offres présentés sont indicatifs ; confirmez-les lors du contact.", "La consulta se envía a Gmail de APEX Motors en formato de tarjeta. El titular debe confirmar FormSubmit por correo durante la primera activación. Los precios y ofertas son ilustrativos; confírmalos al contactar."],
+    "ĐANG GỬI THIỆP…": ["SENDING CARD…", "カードを送信中…", "正在发送卡片…", "카드 전송 중…", "ENVOI DE LA CARTE…", "ENVIANDO TARJETA…"],
+    "ĐÃ GỬI THIỆP ✓": ["CARD SENT ✓", "カードを送信しました ✓", "卡片已发送 ✓", "카드 전송 완료 ✓", "CARTE ENVOYÉE ✓", "TARJETA ENVIADA ✓"],
+    "GỬI LẠI YÊU CẦU": ["RETRY ENQUIRY", "もう一度送信", "重新提交", "요청 다시 보내기", "RÉESSAYER L’ENVOI", "REINTENTAR ENVÍO"],
+    "Giá tham khảo · quy đổi theo ngôn ngữ": ["Reference price · currency follows selected language", "参考価格 · 選択言語に応じた通貨", "参考价格 · 按所选语言显示货币", "참고 가격 · 선택한 언어의 통화", "Prix indicatif · devise selon la langue choisie", "Precio orientativo · moneda según el idioma elegido"],
+    "−5% · ưu đãi Tết minh họa": ["−5% · demo Lunar New Year offer", "−5% · 旧正月特典（デモ）", "−5% · 新春优惠（演示）", "−5% · 설날 혜택 데모", "−5 % · offre Nouvel An lunaire démo", "−5 % · oferta de Año Nuevo Lunar demo"],
+    "Tỷ giá quy đổi và mức giảm chỉ để minh họa; chưa phải báo giá bán.": ["Exchange rates and discount are illustrative only, not a sales quote.", "換算レートと割引はデモ表示で、販売見積もりではありません。", "汇率和折扣仅为演示，不是销售报价。", "환율과 할인은 예시이며 실제 판매 견적이 아닙니다.", "Taux de conversion et remise illustratifs ; ceci n’est pas un devis de vente.", "El tipo de cambio y el descuento son ilustrativos; no constituyen una cotización."],
     "APEX Motors | Tìm xe và nhận báo giá": ["APEX Motors | Find a car and get a quote", "APEX Motors | 車探し・見積もり", "APEX Motors | 找车并获取报价", "APEX Motors | 차량 찾기 및 견적", "APEX Motors | Trouver une voiture et obtenir un devis", "APEX Motors | Busca coche y pide presupuesto"],
     "APEX MOTORS · TƯ VẤN MUA XE": ["APEX MOTORS · CAR BUYING ADVICE", "APEX MOTORS · 車購入のご相談", "APEX MOTORS · 购车咨询", "APEX MOTORS · 차량 구매 상담", "APEX MOTORS · CONSEIL POUR L’ACHAT", "APEX MOTORS · ASESORÍA DE COMPRA"],
     "THƯƠNG HIỆU · DÒNG XE · NHU CẦU": ["BRANDS · MODELS · NEEDS", "ブランド・車種・ニーズ", "品牌 · 车型 · 需求", "브랜드 · 모델 · 니즈", "MARQUES · MODÈLES · BESOINS", "MARCAS · MODELOS · NECESIDADES"],
@@ -1698,6 +1705,57 @@ Object.assign(banDich, {
         "Source de l’image de référence",
         "Fuente de imagen de referencia"
     ]
+} );
+
+Object.assign(banDich, {
+  "Nhận yêu cầu tư vấn xe | APEX Motors": [
+    "Vehicle enquiry | APEX Motors",
+    "車の相談 | APEX Motors",
+    "购车咨询 | APEX Motors",
+    "차량 상담 | APEX Motors",
+    "Demande de conseil auto | APEX Motors",
+    "Consulta de vehículo | APEX Motors"
+  ],
+  "Ưu đãi Tết minh họa · quy đổi theo ngôn ngữ đã chọn": [
+    "Illustrative Lunar New Year offer · currency follows selected language",
+    "旧正月デモ特典 · 通貨は選択言語に合わせて表示",
+    "新春优惠演示 · 货币按所选语言显示",
+    "설날 혜택 데모 · 통화는 선택 언어 기준",
+    "Offre Nouvel An lunaire démo · devise selon la langue choisie",
+    "Oferta de Año Nuevo Lunar demo · moneda según idioma elegido"
+  ],
+  "Đã gửi thiệp yêu cầu đến Gmail APEX Motors. APEX sẽ liên hệ lại sau khi xác nhận thông tin.": [
+    "Your enquiry card was sent to APEX Motors Gmail. APEX will follow up after reviewing your details.",
+    "相談カードをAPEX MotorsのGmailに送信しました。内容確認後、APEXよりご連絡します。",
+    "咨询卡片已发送至 APEX Motors Gmail。APEX 确认信息后会与您联系。",
+    "상담 요청 카드가 APEX Motors Gmail로 전송되었습니다. 내용을 확인한 뒤 연락드리겠습니다.",
+    "Votre carte de demande a été envoyée au Gmail d’APEX Motors. APEX vous recontactera après examen.",
+    "La tarjeta de consulta se envió al Gmail de APEX Motors. APEX se pondrá en contacto tras revisar los datos."
+  ],
+  "Chưa gửi được tự động. Đang mở email để bạn gửi thiệp thủ công.": [
+    "Automatic sending failed. Opening your email app so you can send the card manually.",
+    "自動送信に失敗しました。メールアプリを開いて手動で送信します。",
+    "自动发送失败。正在打开邮件应用，请手动发送卡片。",
+    "자동 전송에 실패했습니다. 이메일 앱을 열어 직접 보내세요.",
+    "L’envoi automatique a échoué. Ouverture de votre messagerie pour envoyer la carte manuellement.",
+    "Falló el envío automático. Abriendo tu correo para enviar la tarjeta manualmente."
+  ],
+  "Đang gửi yêu cầu bảo mật đến hộp thư APEX Motors…": [
+    "Sending your enquiry securely to APEX Motors…",
+    "APEX Motorsに安全に相談を送信中…",
+    "正在安全发送咨询至 APEX Motors…",
+    "APEX Motors로 상담을 안전하게 전송 중…",
+    "Envoi sécurisé de votre demande à APEX Motors…",
+    "Enviando tu consulta de forma segura a APEX Motors…"
+  ],
+  "Giá gốc tham khảo · Ưu đãi Tết demo −5%": [
+    "Reference price · demo Lunar New Year offer −5%",
+    "参考価格 · 旧正月デモ特典 −5%",
+    "参考价 · 新春优惠演示 −5%",
+    "참고 가격 · 설날 혜택 데모 −5%",
+    "Prix indicatif · offre Nouvel An lunaire démo −5 %",
+    "Precio orientativo · oferta de Año Nuevo Lunar demo −5 %"
+  ]
 } );
 
 var banDichDacThu = {
