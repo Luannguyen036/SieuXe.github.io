@@ -105,13 +105,47 @@
     cclass: 'Xăng tăng áp, có cấu hình hybrid nhẹ tùy phiên bản.'
   };
 
+  // Giá công khai tham khảo tại Việt Nam, tra cứu ngày 15/12/2026; không phải tồn kho thực tế của APEX.
+  var salesByModel = {
+    vf3: { price: '285–296 triệu', trims: 'Eco · Plus', source: 'https://thethao247.vn/248272-bang-gia-xe-o-to-vinfast-gia-lan-banh-c191-d440304.html', sourceName: 'Thể thao 247 · giá VinFast 12/2026' },
+    vf5: { price: '460–548 triệu', trims: 'VF 5 Green · Plus/Premium', source: 'https://thethao247.vn/248272-bang-gia-xe-o-to-vinfast-gia-lan-banh-c191-d440304.html', sourceName: 'Thể thao 247 · giá VinFast 12/2026' },
+    vf6: { price: '646–715 triệu', trims: 'Comfort · Premium', source: 'https://thethao247.vn/248272-bang-gia-xe-o-to-vinfast-gia-lan-banh-c191-d440304.html', sourceName: 'Thể thao 247 · giá VinFast 12/2026' },
+    vf7: { price: '740–920 triệu', trims: 'Eco · Plus FWD/AWD', source: 'https://thethao247.vn/248272-bang-gia-xe-o-to-vinfast-gia-lan-banh-c191-d440304.html', sourceName: 'Thể thao 247 · giá VinFast 12/2026' },
+    vf8: { price: '898 triệu–1,079 tỷ', trims: 'Eco · Plus · VF 8 thế hệ mới', source: 'https://thethao247.vn/248272-bang-gia-xe-o-to-vinfast-gia-lan-banh-c191-d440304.html', sourceName: 'Thể thao 247 · giá VinFast 12/2026' },
+    vios: { price: '458–545 triệu', trims: '1.5E MT · 1.5E CVT · 1.5G CVT', source: 'https://www.techz.vn/220-1226-5-gia-xe-toyota-thang-12-2026-toyota-yaris-cross-tu-650-trieu-vios-khoi-diem-458-trieu-dong-ylt719550.html', sourceName: 'Techz · Toyota 12/2026' },
+    'corolla-cross': { price: '820–865 triệu', trims: '1.8V · 1.8 HEV', source: 'https://www.techz.vn/220-1226-5-gia-xe-toyota-thang-12-2026-toyota-yaris-cross-tu-650-trieu-vios-khoi-diem-458-trieu-dong-ylt719550.html', sourceName: 'Techz · Toyota 12/2026' },
+    city: { price: '539–569 triệu', trims: 'L · RS', source: 'https://www.vietnam.vn/loat-sedan-giam-gia-hang-chuc-trieu-trong-thang-12-co-mau-chi-con-hon-300-trieu', sourceName: 'VietnamNet · giá sedan 12/2026' },
+    accent: { price: '439–569 triệu', trims: '1.5 MT · 1.5 AT · AT Đặc biệt/Cao cấp', source: 'https://giaoto.com.vn/bang-gia/', sourceName: 'GiaOto · bảng giá 2026' },
+    xpander: { price: '568–702 triệu', trims: 'MT · AT · AT Premium · Cross', source: 'https://giaxeoto.vn/gia-xe-mitsubishi-152', sourceName: 'Giaxeoto · Mitsubishi 12/2026' },
+    ranger: { price: '707 triệu–1,448 tỷ', trims: 'XLS · Wildtrak · Raptor', source: 'https://www.vietnam.vn/gia-xe-ford-ranger-thang-11-2026-wildtrak-3-0-giam-100-le-phi-truoc-ba-tu-707-trieu-dong', sourceName: 'Vietnam.vn · Ford Ranger 11/2026' },
+    seltos: { price: '549–689 triệu', trims: '1.5 AT · Deluxe · Luxury · Premium', source: 'https://bonbanh.com/gia-xe-oto-kia-seltos', sourceName: 'Bonbanh · Kia Seltos 12/2026' },
+    cx5: { price: '639 triệu–1,269 tỷ', trims: 'Thế hệ cũ 2.0 · CX-5 2026 2.5 xăng/HEV', source: 'https://vnexpress.net/oto-xe-may/v-car/dong-xe/mazda-cx-5-100', sourceName: 'VnExpress · Mazda CX-5' },
+    crv: { price: '1,039–1,250 tỷ', trims: 'G · L · e:HEV L · L AWD · e:HEV RS', source: 'https://www.honda.com.vn/o-to/san-pham/honda-crv/index.html', sourceName: 'Honda Việt Nam · CR-V' },
+    xforce: { price: '605–720 triệu', trims: 'GLX · Luxury · Ultimate', source: 'https://giaxeoto.vn/gia-xe-mitsubishi-152', sourceName: 'Giaxeoto · Mitsubishi 12/2026' },
+    xl7: { price: '569,9–607,9 triệu', trims: 'XL7 GL · GLX 1/2 tông màu', source: 'https://giaxeoto.vn/xe-o-to-7-cho-gia-re-300', sourceName: 'Giaxeoto · xe 7 chỗ 12/2026' },
+    dmax: { price: '650–880 triệu', trims: 'Prestige · UTZ · Hi-Lander · Type Z', source: 'https://giaxeoto.vn/index.php/isuzu/d-max', sourceName: 'Giaxeoto · Isuzu D-Max 10/2026' },
+    atto3: { price: '766–886 triệu', trims: 'Dynamic · Premium', source: 'https://vnexpress.net/oto-xe-may/v-car/dong-xe/byd-atto-3-266', sourceName: 'VnExpress · BYD Atto 3' },
+    '2008': { price: '779–899 triệu', trims: 'Iconic · Premium · GT', source: 'https://baoquocte.vn/cap-nhat-bang-gia-xe-hang-peugeot-moi-nhat-thang-11-2026-464549.html', sourceName: 'Báo Quốc tế · Peugeot 11/2026' },
+    mg4: { price: '828–948 triệu', trims: 'DEL · LUX', source: 'https://vnexpress.net/oto-xe-may/v-car/dong-xe/mg-mg4-ev-265', sourceName: 'VnExpress · MG4 EV' },
+    es: { price: '2,340–2,940 tỷ', trims: 'ES 350h Premium · 350h Luxury · 500e', source: 'https://vnexpress.net/oto-xe-may/v-car/dong-xe/lexus-es-85', sourceName: 'VnExpress · Lexus ES 2026' },
+    '3series': { price: '1,649–2,099 tỷ', trims: '320i Sportline · 320i M Sport · 330i M Sport', source: 'https://giaxe.net/bmw-3-series/', sourceName: 'Giaxe.net · BMW 3 Series 10/2026' },
+    cclass: { price: '1,659–2,169 tỷ', trims: 'C 200 Avantgarde · C 200 Avantgarde Plus · C 300 AMG', source: 'https://mercedeshanoi.com.vn/gia-xe/', sourceName: 'Mercedes-Benz Hà Nội · bảng giá 12/2026' }
+  };
+
   cards.forEach(function (card) {
     var id = card.dataset.model;
+    var info = card.querySelector('.thong-tin-xe');
+    var title = info.querySelector('h3');
     var brandSource = officialByBrand[card.dataset.brandName] || {};
     var source = officialByModel[id] || [brandSource.url, brandSource.label || 'Trang hãng'];
+    var listing = salesByModel[id];
+
     var details = document.createElement('dl');
     details.className = 'xe-vn-data';
     [
+      ['Giá niêm yết tham khảo', listing ? listing.price + ' · tham khảo 15/12/2026, chưa gồm chi phí lăn bánh' : 'Liên hệ để được báo giá'],
+      ['Phiên bản tham khảo', listing ? listing.trims : 'Xác nhận theo xe cụ thể'],
+      ['Tình trạng xe', 'Liên hệ để xác nhận tồn kho và thời gian giao xe'],
       ['Xuất xứ thương hiệu', brandSource.origin || 'Đối chiếu trang hãng'],
       ['Sản xuất / lắp ráp', assemblyByModel[id] || 'Kiểm tra VIN/COO và giấy tờ của xe cụ thể.'],
       ['Số chỗ tham khảo', seatsByModel[id] || 'Tùy phiên bản'],
@@ -126,8 +160,13 @@
     var sourceRow = document.createElement('div');
     sourceRow.className = 'xe-vn-official-source';
     var link = document.createElement('a'); link.href = source[0]; link.target = '_blank'; link.rel = 'noopener noreferrer';
-    link.textContent = 'Nguồn thông tin hãng: ' + source[1] + ' ↗';
+    link.textContent = 'Thông tin xe: ' + source[1] + ' ↗';
     sourceRow.appendChild(link); details.appendChild(sourceRow);
+    if (listing) {
+      var priceLink = document.createElement('a'); priceLink.href = listing.source; priceLink.target = '_blank'; priceLink.rel = 'noopener noreferrer'; priceLink.textContent = 'Nguồn giá tham khảo: ' + listing.sourceName + ' ↗'; sourceRow.appendChild(document.createElement('br')); sourceRow.appendChild(priceLink);
+      var buyLink = document.createElement('a'); buyLink.className = 'nut-tu-van-xe'; buyLink.href = 'lienhe.html?xe=' + encodeURIComponent(card.dataset.brandName + ' ' + title.textContent.trim()); buyLink.textContent = 'HỎI MUA XE';
+      sourceRow.appendChild(document.createElement('br')); sourceRow.appendChild(buyLink);
+    }
     var info = card.querySelector('.thong-tin-xe');
     var button = info.querySelector('.nut-so-sanh');
     info.insertBefore(details, button);
