@@ -4831,11 +4831,11 @@ body::after {
 .tet-campaign-note { color: #ead9c9; font-size: 11px; }
 .tet-campaign > a { flex: 0 0 auto; padding: 10px 14px; border: 1px solid #dfbf80; color: #ffe6b7; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-decoration: none; }
 .tet-campaign > a:hover,.tet-campaign > a:focus-visible { background: #e0bd7a; color: #251710; }
-.tet-blossoms { position: fixed; inset: 0; z-index: 100; overflow: hidden; pointer-events: none; }
-.tet-petal { position: absolute; top: -24px; width: 11px; height: 15px; border-radius: 75% 15% 75% 20%; background: linear-gradient(135deg,#ffe3bd,#ee9c8c 60%,#c85e5a); opacity: .74; filter: drop-shadow(0 1px 2px #2008); animation: tet-petal-fall var(--fall-duration) linear var(--fall-delay) infinite; }
-@keyframes tet-petal-fall { 0% { transform: translate3d(0,-3vh,0) rotate(0); } 50% { transform: translate3d(var(--sway),52vh,0) rotate(220deg); } 100% { transform: translate3d(calc(var(--sway) * -.5),108vh,0) rotate(480deg); } }
-@media (max-width: 620px) { .tet-campaign { align-items: stretch; flex-direction: column; gap: 9px; padding: 12px 16px; } .tet-campaign-copy { display: grid; gap: 4px; } .tet-campaign strong { font-size: 20px; } .tet-campaign > a { text-align: center; } .tet-petal { width: 8px; height: 11px; } }
-@media (prefers-reduced-motion: reduce) { .tet-petal { display: none; animation: none; } }
+.snowfall-layer { position: fixed; inset: 0; z-index: 100; overflow: hidden; pointer-events: none; }
+.snowflake { position: absolute; top: -14px; width: 7px; height: 7px; border-radius: 50%; background: radial-gradient(circle at 35% 30%,#fff,#dcecff 70%,#a8bfd7); opacity: .82; filter: drop-shadow(0 0 4px #d9edff99); animation: snowflake-fall var(--fall-duration) linear var(--fall-delay) infinite; }
+@keyframes snowflake-fall { 0% { transform: translate3d(0,-3vh,0) rotate(0); } 50% { transform: translate3d(var(--sway),52vh,0) rotate(180deg); } 100% { transform: translate3d(calc(var(--sway) * -.5),108vh,0) rotate(360deg); } }
+@media (max-width: 620px) { .tet-campaign { align-items: stretch; flex-direction: column; gap: 9px; padding: 12px 16px; } .tet-campaign-copy { display: grid; gap: 4px; } .tet-campaign strong { font-size: 20px; } .tet-campaign > a { text-align: center; } .snowflake { width: 5px; height: 5px; } }
+@media (prefers-reduced-motion: reduce) { .snowflake { display: none; animation: none; } }
 
 /* Localized indicative pricing: old reference crossed out, illustrative seasonal price beside it. */
 .xe-vn-price-range dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
