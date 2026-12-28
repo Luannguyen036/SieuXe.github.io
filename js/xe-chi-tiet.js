@@ -86,6 +86,21 @@
       summary.textContent = info.querySelector('.mo-ta-xe').textContent;
       description.append(brandLine, summary);
       dialog.querySelector('.xe-detail-data').replaceChildren(card.querySelector('.xe-vn-data').cloneNode(true));
+      var actions = dialog.querySelector('.xe-purchase-actions');
+      if (!actions) { actions = document.createElement('div'); actions.className = 'xe-purchase-actions'; dialog.querySelector('.xe-detail-info').appendChild(actions); }
+      actions.replaceChildren();
+      var cart = [];
+      try { cart = JSON.parse(localStorage.getItem('apexInquiryCart') || '[]'); } catch (error) { cart = []; }
+      var addCart = document.createElement('button'); addCart.type = 'button'; addCart.className = 'xe-add-cart'; addCart.textContent = 'THÊM VÀO GIỎ HỎI MUA';
+      addCart.addEventListener('click', function () {
+        var item = { model: model, title: title.textContent.trim() + ' · ' + card.dataset.brandName };
+        if (!cart.some(function (entry) { return entry.model === item.model; })) cart.push(item);
+        try { localStorage.setItem('apexInquiryCart', JSON.stringify(cart)); } catch (error) {}
+        addCart.textContent = 'ĐÃ THÊM · ' + cart.length + ' XE TRONG GIỎ';
+      });
+      var buyNow = document.createElement('a'); buyNow.className = 'xe-buy-now'; buyNow.textContent = 'GỬI YÊU CẦU MUA XE';
+      buyNow.href = 'lienhe.html?xe=' + encodeURIComponent(card.dataset.brandName + ' ' + title.textContent.trim());
+      actions.append(addCart, buyNow);
 
       largePhoto.src = image.src;
       largePhoto.alt = image.alt;

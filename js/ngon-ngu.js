@@ -11,7 +11,183 @@ var maNgonNgu = {
 var viTriBanDich = { en: 0, ja: 1, zh: 2, ko: 3, fr: 4, es: 5 };
 var banDich = {
     "Ngôn ngữ": ["Language", "言語", "语言", "언어", "Langue", "Idioma"],
+    "Yêu cầu được gửi tới Gmail tư vấn của APEX Motors dưới dạng thiệp thông tin. Lần kích hoạt đầu, chủ hộp thư cần xác nhận FormSubmit qua email. Giá và ưu đãi minh họa không phải báo giá cam kết; vui lòng xác nhận khi được liên hệ.": ["Your enquiry is sent to APEX Motors Gmail as a formatted card. The mailbox owner must confirm FormSubmit once during setup. Sample prices and offers are not binding; confirm them when contacted.", "相談内容はカード形式でAPEX MotorsのGmailに送信されます。初回設定時にメールボックスの所有者がFormSubmitを確認する必要があります。表示価格・特典は参考で、確定内容はお問い合わせください。", "咨询内容将以卡片形式发送至 APEX Motors Gmail。首次设置时，邮箱所有者需通过邮件确认 FormSubmit。演示价格与优惠不构成承诺，请联系确认。", "상담 내용은 카드 형식으로 APEX Motors Gmail에 전송됩니다. 최초 설정 시 메일함 소유자가 이메일로 FormSubmit을 확인해야 합니다. 예시 가격과 혜택은 확정 사항이 아니므로 문의 시 확인하세요.", "Votre demande est envoyée à Gmail APEX Motors sous forme de carte. Le propriétaire de la boîte doit confirmer FormSubmit lors de la première activation. Les prix et offres présentés sont indicatifs ; confirmez-les lors du contact.", "La consulta se envía a Gmail de APEX Motors en formato de tarjeta. El titular debe confirmar FormSubmit por correo durante la primera activación. Los precios y ofertas son ilustrativos; confírmalos al contactar."],
+    "ĐANG GỬI THIỆP…": ["SENDING CARD…", "カードを送信中…", "正在发送卡片…", "카드 전송 중…", "ENVOI DE LA CARTE…", "ENVIANDO TARJETA…"],
+    "ĐÃ GỬI THIỆP ✓": ["CARD SENT ✓", "カードを送信しました ✓", "卡片已发送 ✓", "카드 전송 완료 ✓", "CARTE ENVOYÉE ✓", "TARJETA ENVIADA ✓"],
+    "GỬI LẠI YÊU CẦU": ["RETRY ENQUIRY", "もう一度送信", "重新提交", "요청 다시 보내기", "RÉESSAYER L’ENVOI", "REINTENTAR ENVÍO"],
+    "Giá tham khảo · quy đổi theo ngôn ngữ": ["Reference price · currency follows selected language", "参考価格 · 選択言語に応じた通貨", "参考价格 · 按所选语言显示货币", "참고 가격 · 선택한 언어의 통화", "Prix indicatif · devise selon la langue choisie", "Precio orientativo · moneda según el idioma elegido"],
+    "−5% · ưu đãi Tết minh họa": ["−5% · demo Lunar New Year offer", "−5% · 旧正月特典（デモ）", "−5% · 新春优惠（演示）", "−5% · 설날 혜택 데모", "−5 % · offre Nouvel An lunaire démo", "−5 % · oferta de Año Nuevo Lunar demo"],
+    "Tỷ giá quy đổi và mức giảm chỉ để minh họa; chưa phải báo giá bán.": ["Exchange rates and discount are illustrative only, not a sales quote.", "換算レートと割引はデモ表示で、販売見積もりではありません。", "汇率和折扣仅为演示，不是销售报价。", "환율과 할인은 예시이며 실제 판매 견적이 아닙니다.", "Taux de conversion et remise illustratifs ; ceci n’est pas un devis de vente.", "El tipo de cambio y el descuento son ilustrativos; no constituyen una cotización."],
+    "APEX Motors | Tìm xe và nhận báo giá": ["APEX Motors | Find a car and get a quote", "APEX Motors | 車探し・見積もり", "APEX Motors | 找车并获取报价", "APEX Motors | 차량 찾기 및 견적", "APEX Motors | Trouver une voiture et obtenir un devis", "APEX Motors | Busca coche y pide presupuesto"],
+    "APEX MOTORS · TƯ VẤN MUA XE": ["APEX MOTORS · CAR BUYING ADVICE", "APEX MOTORS · 車購入のご相談", "APEX MOTORS · 购车咨询", "APEX MOTORS · 차량 구매 상담", "APEX MOTORS · CONSEIL POUR L’ACHAT", "APEX MOTORS · ASESORÍA DE COMPRA"],
+    "THƯƠNG HIỆU · DÒNG XE · NHU CẦU": ["BRANDS · MODELS · NEEDS", "ブランド・車種・ニーズ", "品牌 · 车型 · 需求", "브랜드 · 모델 · 니즈", "MARQUES · MODÈLES · BESOINS", "MARCAS · MODELOS · NECESIDADES"],
+    "APEX MOTORS · XUÂN ĐINH MÙI 2027": ["APEX MOTORS · LUNAR NEW YEAR 2027", "APEX MOTORS · 旧正月 2027", "APEX MOTORS · 2027 农历新年", "APEX MOTORS · 2027 설날", "APEX MOTORS · NOUVEL AN LUNAIRE 2027", "APEX MOTORS · AÑO NUEVO LUNAR 2027"],
+    "Ưu đãi Tết tới 5%": ["Lunar New Year offer up to 5%", "旧正月特典 最大5%", "新春优惠最高 5%", "설날 혜택 최대 5%", "Offre du Nouvel An lunaire jusqu’à 5 %", "Oferta de Año Nuevo Lunar hasta un 5 %"],
+    "Chương trình minh họa · Mức áp dụng cần xác nhận khi liên hệ": ["Demo campaign · Confirm eligibility when contacting us", "デモキャンペーン · 適用条件はお問い合わせ時にご確認ください", "演示活动 · 联系时确认适用条件", "데모 프로모션 · 문의 시 적용 조건을 확인하세요", "Campagne de démonstration · Conditions à confirmer lors du contact", "Campaña de demostración · Confirma las condiciones al contactar"],
+    "XEM XE & NHẬN TƯ VẤN": ["BROWSE CARS & GET ADVICE", "車を見て相談する", "看车并咨询", "차량 둘러보기 및 상담", "VOIR LES VÉHICULES ET ÊTRE CONSEILLÉ", "VER COCHES Y RECIBIR ASESORÍA"],
+    "XEM XE & GIÁ THAM KHẢO": ["BROWSE CARS & REFERENCE PRICES", "車種・参考価格を見る", "查看车型与参考价格", "차량 및 참고 가격 보기", "VOIR LES MODÈLES ET PRIX INDICATIFS", "VER MODELOS Y PRECIOS DE REFERENCIA"],
+    "APEX MOTORS · TÌM XE & NHẬN BÁO GIÁ": ["APEX MOTORS · FIND CARS & GET A QUOTE", "APEX MOTORS · 車を探して見積もり", "APEX MOTORS · 找车并获取报价", "APEX MOTORS · 차량 찾기 및 견적", "APEX MOTORS · TROUVER UN VÉHICULE ET UN DEVIS", "APEX MOTORS · BUSCA COCHE Y PIDE PRESUPUESTO"],
+    "Khám phá mẫu xe mới theo nhu cầu, xem phiên bản và mức giá tham khảo. Gửi yêu cầu để được tư vấn giá chốt, xe sẵn và lịch lái thử.": ["Explore new models by need, compare trims and reference prices. Contact us for a current quote, availability and a test drive.", "ニーズに合う新車、グレード、参考価格をご覧ください。最新見積もり、在庫、試乗はお問い合わせください。", "按需求浏览新车、版本和参考价格。提交咨询以确认实时报价、库存和试驾安排。", "필요에 맞는 신차, 트림 및 참고 가격을 살펴보세요. 최신 견적, 재고 및 시승은 문의하세요.", "Découvrez les modèles, finitions et prix indicatifs. Contactez-nous pour un devis actuel, la disponibilité et un essai.", "Explora modelos, versiones y precios orientativos. Contáctanos para confirmar precio, disponibilidad y prueba."],
+    "TỪ XE ĐIỆN ĐÔ THỊ ĐẾN XE GIA ĐÌNH ·": ["FROM CITY EVS TO FAMILY CARS ·", "都市型EVからファミリーカーまで ·", "从城市电动车到家庭用车 ·", "도심 전기차부터 패밀리카까지 ·", "DES VÉHICULES ÉLECTRIQUES URBAINS AUX VOITURES FAMILIALES ·", "DE ELÉCTRICOS URBANOS A COCHES FAMILIARES ·"],
+    "ẢNH THAM KHẢO": ["REFERENCE IMAGE", "参考画像", "参考图片", "참고 이미지", "IMAGE DE RÉFÉRENCE", "IMAGEN DE REFERENCIA"],
+    "Chọn xe theo thương hiệu bạn quan tâm.": ["Browse cars by the brands you like.", "気になるブランドから車を探す。", "按你关注的品牌查找车型。", "관심 브랜드별 차량 찾기", "Trouvez une voiture par marque.", "Busca coches por marca."],
+    "Khám phá mẫu xe mới theo nhu cầu, xem phiên bản và mức giá tham khảo.": ["Explore new cars by your needs, with trims and reference prices.", "ニーズに合わせて新車、グレード、参考価格を確認。", "按需求探索新车、版本和参考价格。", "필요에 맞는 신차, 트림 및 참고 가격을 확인하세요.", "Découvrez les voitures, finitions et prix indicatifs selon vos besoins.", "Explora coches, versiones y precios de referencia según tus necesidades."],
+    "Mẫu xe mới nhiều thương hiệu": ["New models from multiple brands", "複数ブランドの新型車", "多个品牌的新车型", "다양한 브랜드의 신차", "Nouveaux modèles de plusieurs marques", "Modelos nuevos de varias marcas"],
+    "A single vehicle that fits": ["A car that fits your needs", "あなたに合う一台", "适合你的座驾", "내게 맞는 차량", "La voiture qui vous convient", "El coche ideal para ti"],
+    "Tìm hiểu các dòng xe điện tại Việt Nam": ["Explore electric cars in Vietnam", "ベトナムの電気自動車を見る", "了解越南电动车型", "베트남 전기차 알아보기", "Découvrez les voitures électriques au Vietnam", "Explora los eléctricos en Vietnam"],
+    "XE GIA ĐÌNH": ["FAMILY CARS", "ファミリーカー", "家庭用车", "패밀리카", "VOITURES FAMILIALES", "COCHES FAMILIARES"],
+    "Sedan, hatchback và SUV đô thị": ["Sedans, hatchbacks and urban SUVs", "セダン、ハッチバック、都市型SUV", "轿车、两厢车和城市 SUV", "세단, 해치백 및 도심 SUV", "Berlines, compactes et SUV urbains", "Sedanes, hatchbacks y SUV urbanos"],
+    "ĐA DẠNG HÃNG": ["MANY BRANDS", "多彩なブランド", "多种品牌", "다양한 브랜드", "PLUSIEURS MARQUES", "VARIAS MARCAS"],
+    "Thương hiệu Việt và quốc tế": ["Vietnamese and international brands", "ベトナム・海外ブランド", "越南及国际品牌", "베트남 및 글로벌 브랜드", "Marques vietnamiennes et internationales", "Marcas vietnamitas e internacionales"],
+    "Xem các mẫu xe điện, phiên bản và giá tham khảo; liên hệ để hỏi xe sẵn, khuyến mại và lịch lái thử.": ["Browse electric models, trims and reference prices; contact us about availability, offers and test drives.", "電気自動車の車種・グレード・参考価格をご覧ください。在庫、特典、試乗はお問い合わせください。", "查看电动车型、版本和参考价格；联系确认库存、优惠和试驾。", "전기차 모델, 트림 및 참고 가격을 확인하고 재고, 혜택, 시승은 문의하세요.", "Consultez les modèles électriques, finitions et prix indicatifs ; contactez-nous pour la disponibilité, les offres et un essai.", "Consulta modelos eléctricos, versiones y precios; contáctanos por disponibilidad, ofertas y pruebas."],
+    "Đi phố hay đi xa?": ["City driving or long trips?", "街乗り？長距離？", "城市通勤还是长途出行？", "도심 주행인가요, 장거리인가요?", "Ville ou longs trajets ?", "¿Ciudad o viajes largos?"],
+    "Kích thước xe, mức tiêu hao và hạ tầng sạc có thể ảnh hưởng trải nghiệm.": ["Vehicle size, energy use and charging infrastructure can shape your experience.", "車体サイズ、消費量、充電環境が使い心地に影響します。", "车辆尺寸、能耗和充电设施都会影响使用体验。", "차량 크기, 에너지 소비량 및 충전 인프라가 이용 경험에 영향을 줄 수 있습니다.", "La taille, la consommation et l’infrastructure de recharge influencent l’expérience.", "El tamaño, el consumo y la infraestructura de carga pueden influir en la experiencia."],
+    "Đi một mình hay cả nhà?": ["Driving solo or with family?", "一人で？家族と？", "独自出行还是全家同行？", "혼자 타나요, 가족과 타나요?", "Seul ou en famille ?", "¿Solo o en familia?"],
+    "Cân nhắc số chỗ, khoang hành lý, ghế trẻ em và điều kiện sử dụng thực tế.": ["Consider seating, luggage space, child seats and real-world use.", "座席数、荷室、チャイルドシート、実際の使い方を検討しましょう。", "考虑座位数、行李空间、儿童座椅和实际使用场景。", "좌석 수, 적재 공간, 어린이 좌석 및 실제 사용 조건을 고려하세요.", "Pensez aux places, au coffre, aux sièges enfants et à l’usage réel.", "Ten en cuenta plazas, maletero, sillas infantiles y uso real."],
+    "Phiên bản nào đang bán?": ["Which trim is currently available?", "現在販売中のグレードは？", "目前销售哪个版本？", "현재 판매 중인 트림은 무엇인가요?", "Quelle finition est actuellement proposée ?", "¿Qué versión está disponible actualmente?"],
+    "Đối chiếu trang hãng và đại lý chính thức; giá, trang bị và chính sách có thể cập nhật.": ["Check the manufacturer or authorized dealer; prices, equipment and policies may change.", "メーカー・正規販売店でご確認ください。価格、装備、条件は変更される場合があります。", "请以厂商或授权经销商信息为准；价格、配置和政策可能更新。", "제조사 또는 공식 딜러에서 확인하세요. 가격, 사양 및 정책은 변경될 수 있습니다.", "Vérifiez auprès du constructeur ou d’un concessionnaire agréé ; prix, équipements et politiques peuvent évoluer.", "Consulta al fabricante o concesionario autorizado; precios, equipamiento y políticas pueden cambiar."],
+    "APEX MOTORS · Giá tham khảo có thể thay đổi theo phiên bản, khu vực và chương trình bán hàng.": ["APEX MOTORS · Reference prices may vary by trim, region and sales offer.", "APEX MOTORS · 参考価格はグレード、地域、販売施策により異なります。", "APEX MOTORS · 参考价格可能因版本、地区和销售活动而异。", "APEX MOTORS · 참고 가격은 트림, 지역 및 판매 프로모션에 따라 달라질 수 있습니다.", "APEX MOTORS · Les prix indicatifs varient selon la finition, la région et les offres.", "APEX MOTORS · Los precios de referencia varían según versión, zona y promociones."],
+    "Giá tham khảo từ nguồn công khai · Xác nhận giá và xe sẵn khi liên hệ": ["Publicly sourced reference prices · Confirm current price and availability when contacting us", "公開情報に基づく参考価格 · 現在の価格と在庫はお問い合わせください", "公开来源参考价格 · 联系时确认当前售价和库存", "공개 자료 기준 참고 가격 · 문의 시 현재 가격과 재고를 확인하세요", "Prix indicatifs issus de sources publiques · Confirmez le prix et la disponibilité en nous contactant", "Precios orientativos de fuentes públicas · Confirma precio y disponibilidad al contactarnos"],
+    "DANH MỤC XE ĐANG KINH DOANH": ["CARS AVAILABLE", "取扱車種", "在售车型", "판매 차량", "VÉHICULES PROPOSÉS", "VEHÍCULOS DISPONIBLES"],
+    "Chọn thương hiệu để lọc mẫu xe, xem giá tham khảo và gửi yêu cầu tư vấn mua xe.": ["Choose a brand to filter models, view reference prices and request purchase advice.", "ブランドを選んで車種を絞り込み、参考価格を確認して購入相談をお申し込みください。", "选择品牌以筛选车型、查看参考价格并提交购车咨询。", "브랜드를 선택해 모델을 필터링하고 참고 가격을 확인한 뒤 구매 상담을 요청하세요.", "Choisissez une marque pour filtrer les modèles, consulter les prix indicatifs et demander conseil.", "Elige una marca para filtrar modelos, consultar precios orientativos y solicitar asesoramiento."],
+    "Xe điện phù hợp nhu cầu của bạn.": ["An electric car that fits your needs.", "あなたに合う電気自動車。", "适合你需求的电动汽车。", "필요에 맞는 전기차.", "Un véhicule électrique adapté à vos besoins.", "Un coche eléctrico que se adapta a ti."],
+    "XEM CÁC MẪU XE ĐIỆN": ["BROWSE ELECTRIC CARS", "電気自動車を見る", "查看电动汽车", "전기차 보기", "VOIR LES VOITURES ÉLECTRIQUES", "VER COCHES ELÉCTRICOS"],
+    "Tìm mẫu xe hoặc hãng": ["Search model or brand", "車種・ブランドを検索", "搜索车型或品牌", "모델 또는 브랜드 검색", "Rechercher un modèle ou une marque", "Buscar modelo o marca"],
+    "Tất cả hãng": ["All brands", "すべてのブランド", "全部品牌", "모든 브랜드", "Toutes les marques", "Todas las marcas"],
+    "Tất cả nhóm xe": ["All vehicle types", "すべての車種", "全部车型", "모든 차종", "Tous les types", "Todos los tipos"],
+    "Nhóm xe": ["Vehicle type", "車種", "车型", "차종", "Type de véhicule", "Tipo de vehículo"],
+    "Xe mới nhiều phân khúc, xem giá và hỏi mua.": ["New cars across segments · view prices and enquire", "多彩な新車、価格確認・購入相談", "多种新车，查看价格并咨询购买", "다양한 신차 · 가격 확인 및 구매 문의", "Des nouveautés par segment · prix et demande d’achat", "Novedades de varios segmentos · consulta precios y compra"],
+    "Chọn mẫu xe để xem thông tin, mức giá tham khảo và gửi yêu cầu mua xe. Giá và tình trạng có thể thay đổi theo khu vực, phiên bản và thời điểm.": ["Select a model for details, reference pricing and purchase enquiries. Prices and availability vary by region, trim and date.", "車種を選ぶと詳細、参考価格、購入相談をご覧いただけます。価格や在庫は地域、グレード、時期により異なります。", "选择车型以查看详情、参考价格并提交购车咨询。价格和库存会因地区、版本和时间而异。", "모델을 선택해 상세 정보와 참고 가격을 확인하고 구매 문의를 보내세요. 가격과 재고는 지역, 트림, 시기에 따라 달라질 수 있습니다.", "Sélectionnez un modèle pour consulter les détails, les prix indicatifs et envoyer une demande. Prix et disponibilité varient selon la région, la finition et la date.", "Elige un modelo para ver detalles, precios orientativos y enviar una consulta. El precio y la disponibilidad varían según la zona, versión y fecha."],
+    "Mẫu xe điện cỡ nhỏ hướng đến nhu cầu di chuyển trong đô thị.": ["A small electric car designed for city travel.", "都市移動向けの小型電気自動車。", "面向城市出行的小型电动汽车。", "도심 이동을 위한 소형 전기차입니다.", "Une petite voiture électrique conçue pour la ville.", "Un coche eléctrico pequeño pensado para la ciudad."],
+    "SUV điện cỡ nhỏ trong dải sản phẩm VinFast tại Việt Nam.": ["A small electric SUV in VinFast's Vietnam lineup.", "ベトナム向けVinFastラインアップの小型電動SUV。", "VinFast 在越南销售的小型电动 SUV。", "베트남 VinFast 라인업의 소형 전기 SUV입니다.", "Un petit SUV électrique de la gamme VinFast au Vietnam.", "Un SUV eléctrico pequeño de la gama VinFast en Vietnam."],
+    "SUV điện cỡ B, lựa chọn cho nhu cầu đô thị và gia đình nhỏ.": ["A B-segment electric SUV for city use and small families.", "街乗りや少人数の家族向けBセグメント電動SUV。", "面向城市出行和小家庭的 B 级电动 SUV。", "도심 및 소가족을 위한 B세그먼트 전기 SUV입니다.", "Un SUV électrique du segment B pour la ville et les petites familles.", "Un SUV eléctrico del segmento B para ciudad y familias pequeñas."],
+    "SUV điện cỡ C với thiết kế hướng đến nhóm khách hàng gia đình.": ["A C-segment electric SUV designed with families in mind.", "ファミリー層を想定したCセグメント電動SUV。", "面向家庭用户设计的 C 级电动 SUV。", "가족 고객을 고려한 C세그먼트 전기 SUV입니다.", "Un SUV électrique du segment C pensé pour les familles.", "Un SUV eléctrico del segmento C pensado para familias."],
+    "SUV điện cỡ trung; cần đối chiếu thông số theo phiên bản bán tại Việt Nam.": ["A midsize electric SUV; verify specifications for the Vietnam-market trim.", "ミッドサイズ電動SUV。ベトナム販売仕様の諸元をご確認ください。", "中型电动 SUV；请核对越南销售版本的参数。", "중형 전기 SUV입니다. 베트남 판매 트림의 사양을 확인하세요.", "SUV électrique intermédiaire ; vérifiez les caractéristiques de la version vendue au Vietnam.", "SUV eléctrico mediano; verifica las especificaciones de la versión vendida en Vietnam."],
+    "Sedan cỡ B quen thuộc, thường được cân nhắc cho nhu cầu cá nhân và gia đình.": ["A familiar B-segment sedan often considered for personal and family use.", "個人・家族での利用によく検討される定番Bセダン。", "常见的 B 级轿车，常用于个人和家庭出行选择。", "개인 및 가족용으로 자주 고려되는 친숙한 B세그먼트 세단입니다.", "Une berline du segment B souvent envisagée pour un usage personnel ou familial.", "Un sedán del segmento B habitual para uso personal y familiar."],
+    "Crossover gầm cao; dải phiên bản có thể khác theo năm và thị trường.": ["A raised crossover; available trims may vary by year and market.", "車高のあるクロスオーバー。グレードは年式・市場により異なります。", "高底盘跨界车；版本可能因年份和市场而异。", "차고가 높은 크로스오버로, 연식과 시장에 따라 트림이 다를 수 있습니다.", "Un crossover surélevé ; les finitions varient selon l’année et le marché.", "Un crossover elevado; las versiones varían según el año y el mercado."],
+    "Sedan cỡ B cho nhu cầu di chuyển hàng ngày và sử dụng gia đình.": ["A B-segment sedan for daily travel and family use.", "日常移動や家族利用に適したBセダン。", "适合日常出行和家庭使用的 B 级轿车。", "일상 주행과 가족용에 적합한 B세그먼트 세단입니다.", "Une berline du segment B pour les trajets quotidiens et familiaux.", "Un sedán del segmento B para desplazamientos diarios y uso familiar."],
+    "Sedan cỡ B được nhiều người biết đến trên thị trường xe Việt.": ["A well-known B-segment sedan in Vietnam.", "ベトナム市場でよく知られるBセダン。", "越南市场上广为人知的 B 级轿车。", "베트남 시장에서 잘 알려진 B세그먼트 세단입니다.", "Une berline du segment B bien connue au Vietnam.", "Un sedán del segmento B muy conocido en Vietnam."],
+    "Xe đa dụng hướng đến gia đình và nhu cầu chở nhiều hành khách.": ["A versatile vehicle aimed at families and passenger-carrying needs.", "家族や多人数乗車向けの多目的車。", "面向家庭和多人乘坐需求的多用途车型。", "가족과 다인승 이동에 적합한 다목적 차량입니다.", "Un véhicule polyvalent destiné aux familles et au transport de passagers.", "Un vehículo versátil para familias y transporte de pasajeros."],
+    "Bán tải đa dụng cho công việc, đi đường dài và nhiều điều kiện sử dụng.": ["A versatile pickup for work, long trips and varied conditions.", "仕事や長距離、多様な用途に使えるピックアップ。", "适用于工作、长途和多种场景的多用途皮卡。", "업무, 장거리 및 다양한 환경에 활용할 수 있는 픽업입니다.", "Un pick-up polyvalent pour le travail, les longs trajets et divers usages.", "Una pickup versátil para trabajo, viajes largos y distintos usos."],
+    "SUV đô thị cỡ nhỏ, một ví dụ tiêu biểu trong nhóm xe gầm cao phổ thông.": ["A small urban SUV and a representative mainstream high-riding model.", "小型都市型SUV。一般的な高架型モデルの一例です。", "小型城市 SUV，是主流高底盘车型的代表之一。", "소형 도심 SUV로 대중적인 고차체 모델의 한 예입니다.", "Un petit SUV urbain représentatif des modèles surélevés grand public.", "Un SUV urbano pequeño, representativo de los modelos elevados generalistas."],
+    "Crossover cỡ C thường được cân nhắc cho nhu cầu đi phố và gia đình.": ["A C-segment crossover often considered for city and family use.", "街乗りや家族利用で検討されることが多いCセグメントクロスオーバー。", "常被考虑用于城市和家庭出行的 C 级跨界车。", "도심 및 가족용으로 자주 고려되는 C세그먼트 크로스오버입니다.", "Un crossover du segment C souvent envisagé pour la ville et la famille.", "Un crossover del segmento C habitual para ciudad y familia."],
+    "SUV gia đình; cấu hình động cơ và số chỗ phụ thuộc phiên bản.": ["A family SUV; engine and seating vary by trim.", "ファミリーSUV。エンジンと座席数はグレードにより異なります。", "家庭 SUV；发动机和座位数因版本而异。", "가족용 SUV이며 엔진과 좌석 수는 트림별로 다릅니다.", "Un SUV familial ; moteur et nombre de places selon la finition.", "Un SUV familiar; motor y plazas según versión."],
+    "SUV đô thị cỡ B, bổ sung thêm lựa chọn gầm cao của Mitsubishi.": ["A B-segment urban SUV adding another raised option from Mitsubishi.", "三菱の高架型ラインアップに加わるBセグメント都市型SUV。", "三菱补充的一款 B 级城市高底盘 SUV。", "미쓰비시의 고차체 선택지를 더하는 B세그먼트 도심 SUV입니다.", "Un SUV urbain du segment B qui complète l’offre surélevée de Mitsubishi.", "Un SUV urbano del segmento B que amplía la oferta elevada de Mitsubishi."],
+    "Mẫu xe đa dụng hướng đến gia đình; cấu hình có thể đổi theo đời xe.": ["A family-oriented multipurpose vehicle; configuration varies by model year.", "家族向け多目的車。仕様はモデルイヤーにより異なります。", "面向家庭的多用途车型；配置可能因年款而变化。", "가족용 다목적 차량으로 연식에 따라 구성이 달라질 수 있습니다.", "Un véhicule polyvalent familial ; la configuration varie selon l’année-modèle.", "Un vehículo polivalente familiar; la configuración varía según el año-modelo."],
+    "Bán tải thiên về tính đa dụng, phục vụ công việc và di chuyển đường dài.": ["A practical pickup for work and long-distance travel.", "仕事や長距離移動に適した実用的なピックアップ。", "注重实用性，适合工作和长途出行的皮卡。", "업무 및 장거리 주행에 실용적인 픽업입니다.", "Un pick-up pratique pour le travail et les longs trajets.", "Una pickup práctica para trabajo y viajes largos."],
+    "SUV điện, ví dụ cho lựa chọn xe điện từ thương hiệu quốc tế tại Việt Nam.": ["An electric SUV representing an international EV option in Vietnam.", "ベトナムで選べる海外ブランド電動SUVの一例。", "在越南可选的国际品牌电动 SUV 之一。", "베트남에서 선택 가능한 글로벌 브랜드 전기 SUV의 한 예입니다.", "Un SUV électrique représentant une option internationale au Vietnam.", "Un SUV eléctrico que representa una opción internacional en Vietnam."],
+    "SUV đô thị mang phong cách thiết kế châu Âu; trang bị theo phiên bản.": ["A city SUV with European design; equipment varies by trim.", "欧州デザインの都市型SUV。装備はグレードにより異なります。", "采用欧洲设计风格的城市 SUV；配置因版本而异。", "유럽 디자인의 도심 SUV이며 장비는 트림별로 다릅니다.", "Un SUV urbain au style européen ; équipements selon la finition.", "Un SUV urbano de diseño europeo; equipamiento según versión."],
+    "Hatchback thuần điện, thêm lựa chọn ngoài nhóm SUV điện.": ["A fully electric hatchback, offering an alternative to electric SUVs.", "電動SUV以外の選択肢となる電気ハッチバック。", "纯电动两厢车，为电动 SUV 之外提供另一选择。", "전기 SUV 외의 대안인 순수 전기 해치백입니다.", "Une berline compacte électrique, alternative aux SUV électriques.", "Un hatchback totalmente eléctrico como alternativa a los SUV eléctricos."],
+    "Sedan hạng sang; có các cấu hình khác nhau tùy phiên bản và đời xe.": ["A luxury sedan with configurations varying by trim and model year.", "グレード・年式により仕様が異なる高級セダン。", "豪华轿车，配置因版本和年款而异。", "트림과 연식에 따라 구성이 다른 고급 세단입니다.", "Une berline de luxe dont la configuration varie selon la finition et l’année.", "Un sedán de lujo con configuraciones según versión y año."],
+    "Sedan hạng sang cỡ nhỏ, phù hợp người tìm hiểu xe thiên về cảm giác lái.": ["A compact luxury sedan for drivers interested in a more engaging drive.", "走りを重視する方に向けた小型高級セダン。", "适合注重驾驶感受用户的紧凑型豪华轿车。", "운전의 즐거움을 중시하는 고객을 위한 소형 고급 세단입니다.", "Une berline compacte de luxe pour les amateurs de conduite.", "Un sedán compacto de lujo para quienes valoran la conducción."],
     "Chọn ngôn ngữ": ["Choose language", "言語を選択", "选择语言", "언어 선택", "Choisir la langue", "Elegir idioma"],
+    "Tạo tài khoản": ["Create an account", "アカウントを作成", "创建账户", "계정 만들기", "Créer un compte", "Crear una cuenta"],
+    "Đăng ký bằng email. Bạn cần xác minh email trước lần đăng nhập đầu tiên.": ["Register with email. Verify your email before your first sign-in.", "メールで登録します。初回ログイン前にメール認証が必要です。", "使用电子邮件注册。首次登录前需要验证邮箱。", "이메일로 가입하세요. 첫 로그인 전에 이메일 인증이 필요합니다.", "Inscrivez-vous par e-mail. Vous devez vérifier votre adresse avant la première connexion.", "Regístrate con tu correo. Debes verificarlo antes del primer inicio de sesión."],
+    "Nhập lại mật khẩu": ["Confirm password", "パスワードを再入力", "再次输入密码", "비밀번호 다시 입력", "Confirmer le mot de passe", "Repite la contraseña"],
+    "TẠO TÀI KHOẢN": ["CREATE ACCOUNT", "アカウントを作成", "创建账户", "계정 만들기", "CRÉER UN COMPTE", "CREAR CUENTA"],
+    "Đã có tài khoản?": ["Already have an account?", "すでにアカウントをお持ちですか？", "已有账户？", "이미 계정이 있으신가요?", "Vous avez déjà un compte ?", "¿Ya tienes una cuenta?"],
+    "Mật khẩu được gửi trực tiếp đến Firebase Authentication qua kết nối bảo mật; website không ghi mật khẩu vào mã nguồn hoặc lưu trữ cục bộ.": ["Your password is sent securely to Firebase Authentication; this website does not put it in source code or store it locally.", "パスワードは安全な接続でFirebase Authenticationに送信され、このサイトのソースコードやローカルには保存されません。", "密码通过安全连接直接发送至 Firebase Authentication；网站不会将其写入源代码或本地存储。", "비밀번호는 보안 연결을 통해 Firebase Authentication으로 전송되며 웹사이트 소스 코드나 로컬에 저장되지 않습니다.", "Votre mot de passe est transmis de façon sécurisée à Firebase Authentication ; le site ne l’inscrit pas dans son code ni ne le stocke localement.", "La contraseña se envía de forma segura a Firebase Authentication; el sitio no la incluye en el código ni la guarda localmente."],
+    "Đăng nhập để tiếp tục sử dụng các tiện ích APEX Motors.": ["Sign in to continue using APEX Motors features.", "ログインしてAPEX Motorsの機能を引き続きご利用ください。", "登录以继续使用 APEX Motors 功能。", "로그인하여 APEX Motors 기능을 계속 이용하세요.", "Connectez-vous pour continuer à utiliser les services APEX Motors.", "Inicia sesión para seguir usando las funciones de APEX Motors."],
+    "Quên mật khẩu?": ["Forgot password?", "パスワードをお忘れですか？", "忘记密码？", "비밀번호를 잊으셨나요?", "Mot de passe oublié ?", "¿Olvidaste tu contraseña?"],
+    "ĐĂNG NHẬP": ["SIGN IN", "ログイン", "登录", "로그인", "CONNEXION", "INICIAR SESIÓN"],
+    "Chưa có tài khoản?": ["Don't have an account?", "アカウントをお持ちでないですか？", "还没有账户？", "계정이 없으신가요?", "Vous n’avez pas de compte ?", "¿No tienes una cuenta?"],
+    "Xác thực email và mật khẩu được xử lý trực tiếp bởi Firebase Authentication.": ["Email and password authentication is handled directly by Firebase Authentication.", "メールとパスワードの認証はFirebase Authenticationで直接処理されます。", "电子邮件和密码验证由 Firebase Authentication 直接处理。", "이메일 및 비밀번호 인증은 Firebase Authentication에서 직접 처리됩니다.", "L’authentification de l’adresse e-mail et du mot de passe est gérée par Firebase Authentication.", "Firebase Authentication gestiona directamente la verificación del correo y la contraseña."],
+    "Email": ["Email", "メールアドレス", "电子邮件", "이메일", "E-mail", "Correo electrónico"],
+    "Mật khẩu": ["Password", "パスワード", "密码", "비밀번호", "Mot de passe", "Contraseña"],
+    "Tìm xe phù hợp, nhận tư vấn rõ ràng.": ["Find the right car and get clear advice.", "ぴったりの車を見つけ、分かりやすい相談を。", "找到合适的汽车，获得清晰的购车建议。", "알맞은 차량을 찾고 명확한 상담을 받아보세요.", "Trouvez la voiture qui vous convient et obtenez des conseils clairs.", "Encuentra el coche adecuado y recibe asesoramiento claro."],
+    "VỀ APEX MOTORS": ["ABOUT APEX MOTORS", "APEX MOTORSについて", "关于 APEX MOTORS", "APEX MOTORS 소개", "À PROPOS D’APEX MOTORS", "SOBRE APEX MOTORS"],
+    "Thông tin được tổng hợp từ nguồn công khai, không thay thế báo giá chính thức. Chúng tôi không công bố tồn kho trực tiếp nếu chưa được xác nhận.": ["Information is compiled from public sources and is not an official quote. We do not claim live inventory unless confirmed.", "情報は公開資料に基づくもので、正式な見積もりではありません。確認前にリアルタイム在庫を表示することはありません。", "信息汇编自公开来源，不代替正式报价。未经确认，我们不会声称有实时库存。", "정보는 공개 자료를 바탕으로 하며 공식 견적이 아닙니다. 확인되지 않은 실시간 재고를 표시하지 않습니다.", "Les informations proviennent de sources publiques et ne constituent pas un devis officiel. Aucun stock en temps réel n’est annoncé sans confirmation.", "La información procede de fuentes públicas y no sustituye una cotización oficial. No afirmamos disponibilidad en tiempo real sin confirmación."],
+    "XEM DANH MỤC XE": ["BROWSE CARS", "車種一覧を見る", "查看车型", "차량 목록 보기", "VOIR LES MODÈLES", "VER MODELOS"],
+    "THAM KHẢO": ["REFERENCE", "参考情報", "参考", "참고", "RÉFÉRENCE", "REFERENCIA"],
+    "Giá và phiên bản có nguồn tham chiếu": ["Prices and trims include reference sources", "価格・グレードに参照元を記載", "价格与版本附有参考来源", "가격 및 트림 참고 출처 제공", "Prix et finitions avec sources de référence", "Precios y versiones con fuentes de referencia"],
+    "Quan tâm tới đường sá và nhu cầu tại Việt Nam": ["Focused on Vietnamese roads and needs", "ベトナムの道路事情とニーズを重視", "关注越南道路和实际需求", "베트남 도로와 이용 수요를 고려", "Adapté aux routes et besoins du Vietnam", "Atención a las carreteras y necesidades de Vietnam"],
+    "Xác nhận giá, xe sẵn và lịch lái thử": ["Confirm pricing, availability and test drives", "価格・在庫・試乗を確認", "确认价格、库存和试驾安排", "가격, 재고, 시승 일정을 확인", "Confirmer le prix, la disponibilité et l’essai", "Confirma precio, disponibilidad y prueba"],
+    "Giá rõ ràng, tình trạng cần xác nhận.": ["Clear reference prices; availability must be confirmed.", "参考価格を明示。在庫状況は要確認。", "参考价格清晰，库存情况需确认。", "참고 가격은 명확하게, 재고는 확인이 필요합니다.", "Prix indicatifs clairs ; disponibilité à confirmer.", "Precios de referencia claros; disponibilidad por confirmar."],
+    "Mức giá được ghi kèm nguồn công khai để tham khảo, không phải báo giá cam kết của APEX Motors.": ["Prices cite public sources for reference and are not binding quotes from APEX Motors.", "価格は公開情報を参考として記載しており、APEX Motorsの確定見積もりではありません。", "所列价格附公开来源供参考，并非 APEX Motors 的承诺报价。", "가격은 공개 자료를 참고용으로 표기하며 APEX Motors의 확정 견적이 아닙니다.", "Les prix citent des sources publiques à titre indicatif et ne constituent pas une offre ferme d’APEX Motors.", "Los precios citan fuentes públicas como referencia y no son una oferta vinculante de APEX Motors."],
+    "Phiên bản có thể khác nhau": ["Trims may vary", "グレードは異なる場合があります", "版本可能不同", "트림은 다를 수 있습니다", "Les finitions peuvent varier", "Las versiones pueden variar"],
+    "Trang bị, mức giá, tình trạng phân phối và thông số thay đổi theo thời điểm, phiên bản và chính sách của hãng.": ["Equipment, prices, distribution and specifications vary by date, trim and manufacturer policy.", "装備、価格、販売状況、仕様は時期・グレード・メーカー方針により異なります。", "配置、价格、销售状态和规格会因时间、版本及厂商政策而变化。", "장비, 가격, 판매 상태 및 사양은 시기, 트림, 제조사 정책에 따라 달라집니다.", "Équipements, prix, disponibilité et caractéristiques varient selon la date, la finition et la politique du constructeur.", "Equipamiento, precios, disponibilidad y especificaciones varían según la fecha, versión y política del fabricante."],
+    "Liên hệ để xác nhận phiên bản, giá chốt, ưu đãi, xe sẵn và thời gian giao xe.": ["Contact us to confirm trim, final price, offers, availability and delivery time.", "グレード、最終価格、特典、在庫、納車時期はお問い合わせください。", "请联系确认版本、最终价格、优惠、库存和交付时间。", "트림, 최종 가격, 혜택, 재고 및 인도 시기는 문의해 주세요.", "Contactez-nous pour confirmer la finition, le prix final, les offres, la disponibilité et le délai de livraison.", "Contáctanos para confirmar versión, precio final, ofertas, disponibilidad y plazo de entrega."],
+    "Nhận báo giá & tư vấn": ["Get a quote & advice", "見積もり・相談", "获取报价与咨询", "견적 및 상담 받기", "Obtenir un devis et des conseils", "Pide presupuesto y asesoría"],
+    "Nhận báo giá": ["Get a quote", "見積もりを依頼", "获取报价", "견적 받기", "Obtenir un devis", "Pedir presupuesto"],
+    "Tìm chiếc xe tiếp theo của bạn.": ["Find your next car.", "次の一台を見つけよう。", "寻找你的下一辆车。", "다음 차를 찾아보세요.", "Trouvez votre prochaine voiture.", "Encuentra tu próximo coche."],
+    "Chọn xe phù hợp,": ["Choose the right car,", "ぴったりの車を選び、", "选择合适的汽车，", "알맞은 차량을 선택하고,", "Choisissez la voiture idéale,", "Elige el coche adecuado,"],
+    "nhận báo giá rõ ràng.": ["get a clear quote.", "明確な見積もりを。", "获取清晰报价。", "명확한 견적을 받아보세요.", "obtenez un devis clair.", "recibe un presupuesto claro."],
+    "Tìm xe theo thương hiệu bạn quan tâm.": ["Browse cars by the brands you like.", "気になるブランドから車を探す。", "按你关注的品牌查找车型。", "관심 있는 브랜드별로 차량을 찾아보세요.", "Trouvez une voiture par marque.", "Busca coches por marca."],
+    "Trạm sạc": ["Charging stations", "充電ステーション", "充电站", "충전소", "Bornes de recharge", "Estaciones de carga"],
+    "Xe đang bán": ["Cars for sale", "販売中の車", "在售车辆", "판매 차량", "Voitures à vendre", "Coches en venta"],
+    "Yêu cầu tư vấn mua xe | APEX Motors": ["Car Purchase Enquiry | APEX Motors", "車の購入相談 | APEX Motors", "购车咨询 | APEX Motors", "차량 구매 문의 | APEX Motors", "Demande d’achat | APEX Motors", "Consulta de compra | APEX Motors"],
+    "Để lại nhu cầu của bạn. APEX sẽ liên hệ để xác nhận phiên bản, giá bán hiện tại, tình trạng xe và lịch lái thử.": ["Leave your details and APEX will contact you to confirm trim, current price, availability and test-drive options.", "ご希望をお知らせください。APEXよりグレード、現在価格、在庫、試乗についてご連絡します。", "请留下您的需求，APEX 将联系您确认版本、当前价格、库存和试驾安排。", "요청을 남기시면 APEX가 트림, 현재 가격, 재고 및 시승 일정을 확인해 연락드립니다.", "Laissez-nous votre demande ; APEX vous contactera pour confirmer la finition, le prix actuel, la disponibilité et l’essai.", "Déjanos tu solicitud y APEX te contactará para confirmar versión, precio actual, disponibilidad y prueba de conducción."],
+    "Họ và tên": ["Full name", "氏名", "姓名", "성명", "Nom complet", "Nombre completo"],
+    "Số điện thoại": ["Phone number", "電話番号", "电话号码", "전화번호", "Téléphone", "Teléfono"],
+    "Mẫu xe quan tâm": ["Model of interest", "希望車種", "意向车型", "관심 모델", "Modèle souhaité", "Modelo de interés"],
+    "Chọn mẫu xe": ["Select a model", "車種を選択", "选择车型", "모델 선택", "Choisir un modèle", "Elige un modelo"],
+    "Nhu cầu": ["Enquiry type", "ご希望内容", "咨询事项", "문의 내용", "Votre demande", "Tipo de solicitud"],
+    "Chọn nhu cầu": ["Select an enquiry type", "内容を選択", "选择咨询事项", "문의 유형 선택", "Choisir un motif", "Elige el tipo de solicitud"],
+    "Khu vực nhận xe": ["Delivery area", "納車エリア", "交车区域", "인도 지역", "Zone de livraison", "Zona de entrega"],
+    "Tỉnh / thành, quận / huyện": ["Province/city, district", "省・市、区", "省/市、区县", "시/도, 구/군", "Province/ville, district", "Provincia/ciudad, distrito"],
+    "Ghi chú": ["Notes", "備考", "备注", "메모", "Notes", "Notas"],
+    "GỬI YÊU CẦU": ["SEND ENQUIRY", "問い合わせを送信", "提交咨询", "문의 보내기", "ENVOYER LA DEMANDE", "ENVIAR SOLICITUD"],
+    "Gửi yêu cầu sẽ mở ứng dụng email": ["Submitting opens your email app", "送信するとメールアプリが開きます", "提交后将打开邮件应用", "제출하면 이메일 앱이 열립니다", "L’envoi ouvre votre application e-mail", "Al enviar se abrirá tu aplicación de correo"],
+    "Hãng xe & mẫu xe": ["Brands & models", "ブランド・車種", "品牌与车型", "브랜드 및 모델", "Marques et modèles", "Marcas y modelos"],
+    "Đăng nhập": ["Sign in", "ログイン", "登录", "로그인", "Connexion", "Iniciar sesión"],
+    "Đăng ký": ["Create account", "新規登録", "注册", "가입하기", "Créer un compte", "Crear cuenta"],
+    "Giới thiệu | APEX Motors": ["About | APEX Motors", "紹介 | APEX Motors", "关于 | APEX Motors", "소개 | APEX Motors", "À propos | APEX Motors", "Acerca de | APEX Motors"],
+    "APEX Motors xây dựng danh mục xe nhiều thương hiệu để khách hàng tham khảo phiên bản, mức giá công khai và gửi yêu cầu báo giá, kiểm tra xe sẵn hoặc đặt lịch lái thử. Giá trên website là tham khảo; giá bán cuối cùng và tình trạng xe cần xác nhận tại thời điểm liên hệ.": ["APEX Motors presents cars from multiple brands with public reference prices, quote requests, availability checks and test-drive enquiries. Website prices are indicative; confirm final pricing and availability when contacting us.", "APEX Motorsでは複数ブランドの車種と公開参考価格を紹介し、見積もり・在庫確認・試乗を受け付けます。掲載価格は参考です。最終価格と在庫はお問い合わせ時にご確認ください。", "APEX Motors 汇集多个品牌车型和公开参考价格，可提交报价、库存查询及试驾请求。网站价格仅供参考；最终价格与库存请联系确认。", "APEX Motors는 여러 브랜드 차량과 공개 참고 가격을 소개하며 견적, 재고 확인 및 시승 요청을 받습니다. 웹사이트 가격은 참고용이며 최종 가격과 재고는 문의 시 확인하세요.", "APEX Motors présente plusieurs marques et leurs prix indicatifs publics, et reçoit les demandes de devis, de disponibilité et d’essai. Les prix du site sont indicatifs ; confirmez le prix final et le stock en nous contactant.", "APEX Motors presenta vehículos de varias marcas con precios públicos orientativos y permite solicitar cotización, disponibilidad y pruebas. Los precios son orientativos; confirma precio final y stock al contactarnos."],
+    "THỰC TẾ": ["PRACTICAL", "実用性", "务实", "실용성", "PRATIQUE", "PRÁCTICO"],
+    "TƯ VẤN": ["ADVICE", "ご相談", "咨询", "상담", "CONSEIL", "ASESORÍA"],
+    "THÔNG TIN MUA XE": ["BUYING INFORMATION", "購入情報", "购车信息", "구매 정보", "INFORMATIONS D’ACHAT", "INFORMACIÓN DE COMPRA"],
+    "Xác nhận trước khi mua": ["Confirm before purchase", "購入前に確認", "购买前确认", "구매 전 확인", "À confirmer avant l’achat", "Confirma antes de comprar"],
+    "Xe đang bán | APEX Motors": ["Cars for Sale | APEX Motors", "販売中の車 | APEX Motors", "在售车辆 | APEX Motors", "판매 차량 | APEX Motors", "Voitures à vendre | APEX Motors", "Coches en venta | APEX Motors"],
+    "Xem các thương hiệu và mẫu xe đang được quan tâm, so sánh phiên bản và gửi yêu cầu để nhận tư vấn mua xe.": ["Explore popular brands and models, compare trims and request purchase advice.", "注目のブランド・車種を見て、グレードを比較し購入相談をお申し込みください。", "浏览热门品牌和车型、比较版本并提交购车咨询。", "관심 브랜드와 모델을 살펴보고 트림을 비교한 뒤 구매 상담을 요청하세요.", "Découvrez les marques et modèles, comparez les finitions et demandez conseil pour votre achat.", "Explora marcas y modelos, compara versiones y solicita asesoramiento de compra."],
+    "Giá dưới đây là giá niêm yết/giá công khai tham khảo từ nguồn trực tuyến, chưa gồm lăn bánh và ưu đãi riêng. APEX chưa kết nối dữ liệu tồn kho trực tiếp; vui lòng liên hệ để xác nhận xe sẵn, đời xe, phiên bản và báo giá chốt.": ["Prices below are public online references, exclude on-road costs and individual offers, and are not live inventory. Contact APEX to confirm availability, model year, trim and final quote.", "以下はオンライン公開情報に基づく参考価格で、諸費用や個別特典を含みません。APEXはリアルタイム在庫と連携していません。年式・グレード・在庫・最終価格はお問い合わせください。", "以下为网络公开参考价，不含上牌费用及个别优惠；APEX 未连接实时库存。请联系确认现车、年款、版本和最终报价。", "아래 가격은 온라인 공개 참고 가격이며 등록 비용과 개별 혜택은 포함되지 않습니다. APEX는 실시간 재고와 연결되어 있지 않으므로 재고, 연식, 트림 및 최종 견적을 문의하세요.", "Les prix ci-dessous sont des références publiques en ligne, hors frais de mise en circulation et offres individuelles. APEX n’affiche pas le stock en temps réel ; contactez-nous pour confirmer disponibilité, année, finition et devis final.", "Los precios son referencias públicas en línea, no incluyen gastos de matriculación ni ofertas particulares, y no reflejan inventario en tiempo real. Contacta con APEX para confirmar disponibilidad, año, versión y precio final."],
+    "LIÊN HỆ APEX MOTORS": ["CONTACT APEX MOTORS", "APEX MOTORSに問い合わせ", "联系 APEX MOTORS", "APEX MOTORS 문의", "CONTACTER APEX MOTORS", "CONTACTAR CON APEX MOTORS"],
+    "Tìm hiểu các dòng xe điện tại Việt Nam": ["Explore electric cars in Vietnam", "ベトナムの電気自動車を見る", "了解越南电动车型", "베트남 전기차 알아보기", "Découvrez les voitures électriques au Vietnam", "Explora los eléctricos en Vietnam"],
+    "Không tìm thấy xe phù hợp. Thử đổi từ khóa hoặc bộ lọc nhé.": ["No matching cars found. Try another search or filter.", "該当する車がありません。検索語やフィルターを変更してください。", "未找到匹配车型，请尝试更改关键词或筛选条件。", "일치하는 차량이 없습니다. 검색어나 필터를 바꿔보세요.", "Aucun véhicule correspondant. Modifiez votre recherche ou vos filtres.", "No se encontraron coches. Cambia la búsqueda o los filtros."],
+    "Đặt tối đa ba mẫu xe cạnh nhau.": ["Compare up to three models side by side.", "最大3車種を並べて比較できます。", "最多可并排比较三款车型。", "최대 세 가지 모델을 나란히 비교하세요.", "Comparez jusqu’à trois modèles côte à côte.", "Compara hasta tres modelos en paralelo."],
+    "So sánh ở mức phân khúc và kiểu truyền động; không thay thế bảng thông số chính thức.": ["Compare segments and powertrains; this does not replace official specifications.", "セグメントと駆動方式の比較です。公式諸元の代わりにはなりません。", "比较车型级别和动力形式；不能替代官方参数表。", "세그먼트와 구동 방식을 비교하며 공식 제원을 대체하지 않습니다.", "Compare les segments et motorisations ; cela ne remplace pas les caractéristiques officielles.", "Compara segmentos y sistemas de propulsión; no sustituye las especificaciones oficiales."],
+    "Sedan hạng sang với các lựa chọn phiên bản theo từng thời điểm.": ["A luxury sedan with trims varying over time.", "時期により仕様が異なる高級セダン。", "豪华轿车，版本选择随时间变化。", "시기에 따라 트림이 달라지는 고급 세단입니다.", "Une berline de luxe dont les finitions évoluent selon la période.", "Un sedán de lujo con versiones que varían según la fecha."],
+    "Kiểm tra xe sẵn / thời gian giao": ["Check availability / delivery time", "在庫・納車時期の確認", "查询现车 / 交付时间", "재고 / 인도 시기 확인", "Vérifier la disponibilité / le délai", "Consultar disponibilidad / plazo de entrega"],
+    "Đặt lịch lái thử": ["Book a test drive", "試乗を予約", "预约试驾", "시승 예약", "Réserver un essai", "Reservar prueba de conducción"],
+    "Tư vấn trả góp": ["Financing advice", "ローン相談", "分期付款咨询", "할부 상담", "Conseil financement", "Asesoría de financiación"],
+    "Thu xe cũ đổi xe mới": ["Trade in your car", "下取り・乗り換え", "旧车置换新车", "중고차 보상 및 신차 교체", "Reprise de votre ancien véhicule", "Entrega tu coche usado como parte de pago"],
+    "Bấm gửi sẽ mở ứng dụng email để bạn xem và xác nhận gửi yêu cầu. Giá niêm yết trên trang chỉ để tham khảo; báo giá, khuyến mại và tồn kho cần xác nhận theo thời điểm.": ["Submit opens your email app so you can review and send the request. Listed prices are indicative; quotes, offers and stock must be confirmed at the time.", "送信するとメールアプリが開き、内容を確認して送信できます。掲載価格は参考です。見積もり、特典、在庫はその時点でご確認ください。", "提交后将打开邮件应用，供您检查并发送请求。页面价格仅供参考；报价、优惠和库存需按当时情况确认。", "제출하면 이메일 앱에서 내용을 확인하고 요청을 보낼 수 있습니다. 표시 가격은 참고용이며 견적, 혜택 및 재고는 시점에 따라 확인해야 합니다.", "L’envoi ouvre votre messagerie pour vérifier et transmettre la demande. Les prix affichés sont indicatifs ; devis, offres et stock sont à confirmer au moment de la demande.", "Al enviar se abrirá tu correo para revisar y enviar la solicitud. Los precios son orientativos; cotizaciones, ofertas y disponibilidad deben confirmarse en el momento."],
+    "Email tư vấn:": ["Sales email:", "相談用メール：", "咨询邮箱：", "상담 이메일:", "E-mail conseil :", "Correo de asesoría:"],
+    "Nhắn qua Zalo ↗": ["Message us on Zalo ↗", "Zaloでメッセージ ↗", "通过 Zalo 联系 ↗", "Zalo로 문의하기 ↗", "Écrivez-nous sur Zalo ↗", "Escríbenos por Zalo ↗"],
+    "APEX MOTORS · BẢN ĐỒ TIỆN ÍCH": ["APEX MOTORS · CHARGING MAP", "APEX MOTORS · 充電マップ", "APEX MOTORS · 充电地图", "APEX MOTORS · 충전 지도", "APEX MOTORS · CARTE DE RECHARGE", "APEX MOTORS · MAPA DE CARGA"],
+    "Trạm sạc VinFast": ["VinFast charging stations", "VinFast充電ステーション", "VinFast充电站", "VinFast 충전소", "Bornes VinFast", "Estaciones VinFast"],
+    "gần bạn ở đâu?": ["near you", "お近くの充電スポット", "就在您附近", "내 주변 어디에 있을까요?", "près de chez vous", "cerca de ti"],
+    "TRA CỨU VỊ TRÍ": ["FIND A LOCATION", "場所を検索", "查找位置", "위치 찾기", "RECHERCHER UN LIEU", "BUSCAR UBICACIÓN"],
+    "Bản đồ điểm sạc toàn quốc": ["Nationwide charging map", "全国充電マップ", "全国充电地图", "전국 충전 지도", "Carte nationale des bornes", "Mapa nacional de carga"],
+    "Chọn trạm & chỉ đường trên Google Maps ↗": ["Choose a station & get directions on Google Maps ↗", "Google Mapsで充電スポットを選択してルート検索 ↗", "在 Google 地图选择充电站并导航 ↗", "Google 지도에서 충전소 선택 및 길찾기 ↗", "Choisir une borne et obtenir l’itinéraire sur Google Maps ↗", "Elige una estación y consulta la ruta en Google Maps ↗"],
+    "Chọn tỉnh / thành": ["Select province / city", "省・市を選択", "选择省 / 市", "성 / 시 선택", "Choisir une province / ville", "Selecciona provincia / ciudad"],
+    "Tra cứu điểm sạc xe điện trên bản đồ tương tác toàn quốc. Phóng to, thu nhỏ và di chuyển bản đồ để tìm khu vực; bản đồ cộng đồng có nhiều nhà cung cấp, còn trạm VinFast/V-Green có thể kiểm tra thêm trên công cụ chính thức.": ["Search EV charging locations on the nationwide interactive map. Zoom and pan to explore areas. The community map includes multiple providers; check VinFast/V-Green stations with the official locator as well.", "全国のインタラクティブマップでEV充電スポットを検索できます。地図を拡大・縮小、移動してエリアを探してください。コミュニティマップには複数事業者が含まれます。VinFast/V-Greenの充電スポットは公式検索でもご確認ください。", "在全国互动地图上查找电动汽车充电点。缩放并移动地图以探索区域。社区地图包含多个运营商；VinFast/V-Green 站点也可通过官方查询工具确认。", "전국 대화형 지도에서 전기차 충전소를 검색하세요. 지도를 확대·축소하고 이동해 지역을 찾을 수 있습니다. 커뮤니티 지도에는 여러 운영사가 포함되며 VinFast/V-Green 충전소는 공식 검색 도구에서도 확인하세요.", "Recherchez des bornes sur la carte interactive nationale. Zoomez et déplacez la carte pour explorer. La carte communautaire regroupe plusieurs opérateurs ; vérifiez aussi les bornes VinFast/V-Green avec l’outil officiel.", "Busca puntos de carga en el mapa interactivo nacional. Amplía y desplaza el mapa para explorar zonas. El mapa comunitario incluye varios operadores; consulta también el localizador oficial para VinFast/V-Green."],
+    "MỞ BẢN ĐỒ V-GREEN CHÍNH THỨC ↗": ["OPEN OFFICIAL V-GREEN MAP ↗", "V-GREEN公式マップを開く ↗", "打开 V-GREEN 官方地图 ↗", "V-GREEN 공식 지도 열기 ↗", "OUVRIR LA CARTE OFFICIELLE V-GREEN ↗", "ABRIR MAPA OFICIAL DE V-GREEN ↗"],
+    "Hướng dẫn tìm trạm từ VinFast ↗": ["VinFast station-finder guide ↗", "VinFast充電スポット検索ガイド ↗", "VinFast 充电站查询指南 ↗", "VinFast 충전소 검색 안내 ↗", "Guide VinFast pour trouver une borne ↗", "Guía de VinFast para encontrar estaciones ↗"],
+    "Bản đồ nhúng là": ["The embedded map is", "埋め込みマップは", "嵌入地图是", "삽입된 지도는", "La carte intégrée est", "El mapa integrado es"],
+    "bản đồ cộng đồng được chia sẻ trên diễn đàn VinFast": ["a community map shared on the VinFast forum", "VinFastフォーラムで共有されたコミュニティマップ", "VinFast 论坛分享的社区地图", "VinFast 포럼에서 공유된 커뮤니티 지도", "une carte communautaire partagée sur le forum VinFast", "un mapa comunitario compartido en el foro de VinFast"],
+    ", có điều khiển phóng to/thu nhỏ và lớp nền vệ tinh của Google Maps. Đây không phải nguồn vận hành chính thức; vị trí, độ đầy đủ và trạng thái trạm có thể thay đổi. Hãy xác nhận địa chỉ, tình trạng cổng sạc và khả năng sử dụng trên bản đồ/ứng dụng VinFast hoặc V-Green trước khi khởi hành.": ["with zoom controls and Google Maps satellite imagery. This is not an official live source; station locations, coverage and status can change. Confirm the address, charger status and availability in the VinFast or V-Green app/map before travelling.", "Google Mapsの衛星画像とズーム操作を利用できます。公式のリアルタイム情報ではありません。場所、掲載状況、稼働状態は変わる場合があります。出発前にVinFastまたはV-Greenの地図・アプリで住所と利用状況をご確認ください。", "支持缩放并使用 Google 地图卫星底图。此地图并非官方实时信息源；站点位置、覆盖和状态可能变化。出发前请在 VinFast 或 V-Green 地图/应用中确认地址、充电桩状态和可用性。", "Google 지도 위성 지도를 사용하며 확대/축소할 수 있습니다. 공식 실시간 정보가 아니므로 위치, 정보 범위 및 상태가 바뀔 수 있습니다. 출발 전 VinFast 또는 V-Green 지도/앱에서 주소와 사용 가능 여부를 확인하세요.", "avec commandes de zoom et imagerie satellite Google Maps. Cette source n’est pas officielle ni en temps réel ; les emplacements et statuts peuvent changer. Vérifiez l’adresse et la disponibilité dans l’application VinFast ou V-Green avant le départ.", "con controles de zoom y vista satelital de Google Maps. No es una fuente oficial en tiempo real; las ubicaciones y el estado pueden cambiar. Confirma la dirección y disponibilidad en la aplicación VinFast o V-Green antes de salir."],
+    "Tỉnh / thành": ["Province / city", "省・市", "省 / 市", "성 / 시", "Province / ville", "Provincia / ciudad"],
+    "Phường / xã, quận / huyện hoặc đường": ["Ward, district or street", "区・郡・通り", "街道、区 / 县", "동 / 구 또는 도로", "Quartier, district ou rue", "Barrio, distrito o calle"],
+    "Ví dụ: phường Trấn Biên, Biên Hòa": ["e.g. Tran Bien Ward, Bien Hoa", "例：ビエンホア市チャンビエン坊", "例如：边和市镇边坊", "예: 비엔호아 짠비엔동", "Ex. : quartier Tran Bien, Bien Hoa", "Ej.: barrio Tran Bien, Bien Hoa"],
+    "TÌM TRẠM TRONG KHU VỰC ↗": ["FIND STATIONS NEARBY ↗", "周辺の充電スポットを検索 ↗", "搜索附近充电站 ↗", "주변 충전소 찾기 ↗", "TROUVER DES BORNES À PROXIMITÉ ↗", "BUSCAR ESTACIONES CERCANAS ↗"],
+    "Xem lại bản đồ toàn quốc": ["Show nationwide map", "全国マップに戻る", "查看全国地图", "전국 지도 보기", "Afficher la carte nationale", "Ver mapa nacional"],
+    "Tìm trạm gần vị trí của bạn": ["Find stations near your location", "現在地付近の充電スポット", "查找您附近的充电站", "내 위치 주변 충전소 찾기", "Trouver des bornes près de vous", "Buscar estaciones cerca de tu ubicación"],
+    "DÙNG VỊ TRÍ CỦA TÔI ⌖": ["USE MY LOCATION ⌖", "現在地を使う ⌖", "使用我的位置 ⌖", "내 위치 사용 ⌖", "UTILISER MA POSITION ⌖", "USAR MI UBICACIÓN ⌖"],
+    "Chưa lấy vị trí.": ["Location not yet shared.", "現在地は未取得です。", "尚未获取位置。", "위치 정보가 아직 없습니다.", "Position non récupérée.", "Ubicación aún no obtenida."],
+    "Tên hoặc địa chỉ trạm muốn đến": ["Station name or destination address", "目的地の充電スポット名または住所", "目的地充电站名称或地址", "목적지 충전소 이름 또는 주소", "Nom ou adresse de la borne", "Nombre o dirección de la estación"],
+    "Chỉ đường đến trạm đã chọn ↗": ["Get directions to selected station ↗", "選択した充電スポットへのルート ↗", "前往所选充电站的路线 ↗", "선택한 충전소까지 길찾기 ↗", "Itinéraire vers la borne choisie ↗", "Cómo llegar a la estación seleccionada ↗"],
+    "Cách tìm đúng trạm cần đến": ["How to find the right charging station", "目的の充電スポットの探し方", "如何找到目标充电站", "원하는 충전소 찾는 방법", "Comment trouver la bonne borne", "Cómo encontrar la estación adecuada"],
+    "Mở bản đồ tương tác ↗": ["Open interactive map ↗", "インタラクティブマップを開く ↗", "打开互动地图 ↗", "대화형 지도 열기 ↗", "Ouvrir la carte interactive ↗", "Abrir mapa interactivo ↗"],
+    "Mở công cụ tra cứu chính thức V-Green ↗": ["Open official V-Green locator ↗", "V-Green公式検索を開く ↗", "打开 V-Green 官方查询 ↗", "V-Green 공식 검색 열기 ↗", "Ouvrir le localisateur officiel V-Green ↗", "Abrir buscador oficial de V-Green ↗"],
+    "Nhấn “Chọn trạm & chỉ đường trên Google Maps”, chọn trạm cần đến trong kết quả; trang thông tin của trạm có nút “Chỉ đường”. Hoặc nhập tên/địa chỉ trạm vào ô bên trên để mở lộ trình từ vị trí GPS.": ["Tap “Choose a station & get directions on Google Maps” and select a destination from the results; the station page has a “Directions” button. Or enter a station name/address above to open a route from your GPS location.", "「Google Mapsで充電スポットを選択してルート検索」を押して、検索結果から目的地を選びます。施設情報に「経路」ボタンがあります。または上の欄に充電スポット名・住所を入力し、現在地からのルートを開きます。", "点击“在 Google 地图选择充电站并导航”，从结果中选择目的地；站点页面提供“路线”按钮。也可在上方输入站点名称/地址，查看从 GPS 位置出发的路线。", "“Google 지도에서 충전소 선택 및 길찾기”를 누르고 결과에서 목적지를 선택하세요. 충전소 정보 페이지에 길찾기 버튼이 있습니다. 또는 위 입력란에 충전소 이름/주소를 입력해 GPS 위치에서 경로를 확인하세요.", "Appuyez sur « Choisir une borne et obtenir l’itinéraire sur Google Maps », puis sélectionnez une destination ; sa fiche comporte un bouton « Itinéraire ». Vous pouvez aussi saisir son nom/adresse ci-dessus pour calculer un trajet depuis votre position GPS.", "Pulsa « Elige una estación y consulta la ruta en Google Maps » y selecciona un destino; la ficha de la estación tiene un botón « Cómo llegar ». También puedes escribir arriba el nombre o la dirección para abrir una ruta desde tu ubicación GPS."],
+    "Bản đồ trạm sạc VinFast | APEX Motors": ["VinFast Charging Map | APEX Motors", "VinFast充電マップ | APEX Motors", "VinFast 充电地图 | APEX Motors", "VinFast 충전 지도 | APEX Motors", "Carte des bornes VinFast | APEX Motors", "Mapa de carga VinFast | APEX Motors"],
+    "APEX MOTORS · Bản đồ cộng đồng; xác nhận trạm trên V-Green ·": ["APEX MOTORS · Community map; verify stations on V-Green ·", "APEX MOTORS · コミュニティマップ。V-Greenで要確認 ·", "APEX MOTORS · 社区地图；请在 V-Green 确认站点 ·", "APEX MOTORS · 커뮤니티 지도; V-Green에서 충전소 확인 ·", "APEX MOTORS · Carte communautaire ; vérifiez les bornes sur V-Green ·", "APEX MOTORS · Mapa comunitario; confirma estaciones en V-Green ·"],
+    "Chỉ lấy vị trí khi bạn nhấn nút và cho phép trình duyệt; tọa độ được gửi tới Google Maps để tìm trạm, không lưu trên APEX.": ["Your location is accessed only after you press the button and grant browser permission. Coordinates are sent to Google Maps to search for stations and are not stored by APEX.", "ボタンを押してブラウザーで許可した場合のみ位置情報を取得します。座標は充電スポット検索のためGoogle Mapsに送信され、APEXには保存されません。", "只有在您点击按钮并允许浏览器访问后才会获取位置。坐标会发送至 Google 地图用于搜索充电站，APEX 不会保存。", "버튼을 누르고 브라우저에서 허용한 경우에만 위치를 가져옵니다. 좌표는 충전소 검색을 위해 Google 지도에 전송되며 APEX에는 저장되지 않습니다.", "Votre position n’est utilisée qu’après avoir appuyé sur le bouton et autorisé le navigateur. Les coordonnées sont envoyées à Google Maps pour rechercher des bornes et ne sont pas conservées par APEX.", "La ubicación solo se obtiene cuando pulsas el botón y das permiso al navegador. Las coordenadas se envían a Google Maps para buscar estaciones y APEX no las almacena."],
+    "Nếu bản đồ không tải trong khung này, mở bản đồ cộng đồng hoặc tra cứu trực tiếp từ V-Green.": ["If the map does not load here, open the community map or search directly with V-Green.", "地図が表示されない場合は、コミュニティマップを開くかV-Greenで直接検索してください。", "如果地图未能加载，请打开社区地图或直接使用 V-Green 查询。", "지도가 표시되지 않으면 커뮤니티 지도를 열거나 V-Green에서 직접 검색하세요.", "Si la carte ne se charge pas, ouvrez la carte communautaire ou recherchez directement sur V-Green.", "Si el mapa no se carga, abre el mapa comunitario o consulta directamente en V-Green."],
+    "Mở trạm gần tôi trên Google Maps ↗": ["Open nearby stations on Google Maps ↗", "Google Mapsで近くの充電スポットを開く ↗", "在 Google 地图打开附近充电站 ↗", "Google 지도에서 주변 충전소 열기 ↗", "Voir les bornes proches sur Google Maps ↗", "Abrir estaciones cercanas en Google Maps ↗"],
+    "Mở bản đồ V-Green phía trên hoặc toàn màn hình.": ["Open the V-Green map above or in full screen.", "上のV-Greenマップを開くか全画面表示にします。", "打开上方的 V-Green 地图或全屏查看。", "위 V-Green 지도를 열거나 전체 화면으로 보세요.", "Ouvrez la carte V-Green ci-dessus ou en plein écran.", "Abre el mapa de V-Green de arriba o en pantalla completa."],
+    "Phóng to khu vực, nhập tỉnh/thành hoặc quận/phường nếu bản đồ có ô tìm kiếm.": ["Zoom in and enter a province/city or district/ward if the map provides search.", "地図に検索欄がある場合は、拡大して省・市または区を入力します。", "放大地图；如果有搜索框，可输入省市或区县。", "지도를 확대하고 검색창이 있으면 시·도 또는 구·동을 입력하세요.", "Zoomez et saisissez une province/ville ou un district si la carte propose une recherche.", "Amplía el mapa e introduce provincia/ciudad o distrito si hay un buscador."],
+    "Kiểm tra trạng thái và khả năng sử dụng trạm trên ứng dụng VinFast trước khi đi.": ["Check station status and availability in the VinFast app before travelling.", "出発前にVinFastアプリで充電スポットの状態と利用可否を確認してください。", "出发前请在 VinFast 应用中确认充电站状态和可用性。", "출발 전 VinFast 앱에서 충전소 상태와 이용 가능 여부를 확인하세요.", "Vérifiez l’état et la disponibilité dans l’application VinFast avant de partir.", "Comprueba el estado y la disponibilidad en la aplicación VinFast antes de salir."],
     "Trang chủ": ["Home", "ホーム", "首页", "홈", "Accueil", "Inicio"],
     "Giới thiệu": ["About", "紹介", "介绍", "소개", "À propos", "Acerca de"],
     "Sản phẩm nổi bật": ["Featured cars", "注目の車", "精选车型", "주요 차량", "Modèles en vedette", "Modelos destacados"],
@@ -1101,6 +1277,487 @@ var banDich = {
     "Audi RS 7 Sportback bản tiêu chuẩn": ["Standard Audi RS 7 Sportback", "標準Audi RS 7 Sportback", "标准版 Audi RS 7 Sportback", "표준 Audi RS 7 Sportback", "Audi RS 7 Sportback standard", "Audi RS 7 Sportback estándar"],
 };
 
+Object.assign(banDich, {
+    "Khám phá mẫu xe mới theo nhu cầu, xem phiên bản và mức giá tham khảo. Gửi yêu cầu để được tư vấn giá chốt, xe sẵn và lịch lái thử.": [
+        "Explore new models by need, compare trims and reference prices. Contact us for a current quote, availability and a test drive.",
+        "ニーズに合う新車、グレード、参考価格をご覧ください。最新見積もり、在庫、試乗はお問い合わせください。",
+        "按需求浏览新车、版本和参考价格。提交咨询以确认实时报价、库存和试驾安排。",
+        "필요에 맞는 신차, 트림 및 참고 가격을 살펴보세요. 최신 견적, 재고 및 시승은 문의하세요.",
+        "Découvrez les modèles, finitions et prix indicatifs. Contactez-nous pour un devis actuel, la disponibilité et un essai.",
+        "Explora modelos, versiones y precios orientativos. Contáctanos para confirmar precio, disponibilidad y prueba."
+    ],
+    "Xem các mẫu xe điện, phiên bản và giá tham khảo; liên hệ để hỏi xe sẵn, khuyến mại và lịch lái thử.": [
+        "Browse electric models, trims and reference prices; contact us about availability, offers and test drives.",
+        "電気自動車の車種・グレード・参考価格をご覧ください。在庫、特典、試乗はお問い合わせください。",
+        "查看电动车型、版本和参考价格；联系确认库存、优惠和试驾。",
+        "전기차 모델, 트림 및 참고 가격을 확인하고 재고, 혜택, 시승은 문의하세요.",
+        "Consultez les modèles électriques, finitions et prix indicatifs ; contactez-nous pour la disponibilité, les offres et un essai.",
+        "Consulta modelos eléctricos, versiones y precios; contáctanos por disponibilidad, ofertas y pruebas."
+    ],
+    "Từ xem xe đến nhận tư vấn.": [
+        "From browsing to expert advice.",
+        "車選びから相談まで。",
+        "从看车到获得购车建议。",
+        "차량 탐색부터 상담까지.",
+        "De la découverte aux conseils.",
+        "De explorar coches a recibir asesoría."
+    ],
+    "Đi phố hay đi xa?": [
+        "City driving or long trips?",
+        "街乗り？長距離？",
+        "城市通勤还是长途出行？",
+        "도심 주행인가요, 장거리인가요?",
+        "Ville ou longs trajets ?",
+        "¿Ciudad o viajes largos?"
+    ],
+    "Kích thước xe, mức tiêu hao và hạ tầng sạc có thể ảnh hưởng trải nghiệm.": [
+        "Vehicle size, energy use and charging infrastructure can shape your experience.",
+        "車体サイズ、消費量、充電環境が使い心地に影響します。",
+        "车辆尺寸、能耗和充电设施都会影响使用体验。",
+        "차량 크기, 에너지 소비량 및 충전 인프라가 이용 경험에 영향을 줄 수 있습니다.",
+        "La taille, la consommation et l’infrastructure de recharge influencent l’expérience.",
+        "El tamaño, el consumo y la infraestructura de carga pueden influir en la experiencia."
+    ],
+    "Đi một mình hay cả nhà?": [
+        "Driving solo or with family?",
+        "一人で？家族と？",
+        "独自出行还是全家同行？",
+        "혼자 타나요, 가족과 타나요?",
+        "Seul ou en famille ?",
+        "¿Solo o en familia?"
+    ],
+    "Cân nhắc số chỗ, khoang hành lý, ghế trẻ em và điều kiện sử dụng thực tế.": [
+        "Consider seating, luggage space, child seats and real-world use.",
+        "座席数、荷室、チャイルドシート、実際の使い方を検討しましょう。",
+        "考虑座位数、行李空间、儿童座椅和实际使用场景。",
+        "좌석 수, 적재 공간, 어린이 좌석 및 실제 사용 조건을 고려하세요.",
+        "Pensez aux places, au coffre, aux sièges enfants et à l’usage réel.",
+        "Ten en cuenta plazas, maletero, sillas infantiles y uso real."
+    ],
+    "Phiên bản nào đang bán?": [
+        "Which trim is currently available?",
+        "現在販売中のグレードは？",
+        "目前销售哪个版本？",
+        "현재 판매 중인 트림은 무엇인가요?",
+        "Quelle finition est actuellement proposée ?",
+        "¿Qué versión está disponible actualmente?"
+    ],
+    "Đối chiếu trang hãng và đại lý chính thức; giá, trang bị và chính sách có thể cập nhật.": [
+        "Check the manufacturer or authorized dealer; prices, equipment and policies may change.",
+        "メーカー・正規販売店でご確認ください。価格、装備、条件は変更される場合があります。",
+        "请以厂商或授权经销商信息为准；价格、配置和政策可能更新。",
+        "제조사 또는 공식 딜러에서 확인하세요. 가격, 사양 및 정책은 변경될 수 있습니다.",
+        "Vérifiez auprès du constructeur ou d’un concessionnaire agréé ; prix, équipements et politiques peuvent évoluer.",
+        "Consulta al fabricante o concesionario autorizado; precios, equipamiento y políticas pueden cambiar."
+    ],
+    "Họ và tên": [
+        "Full name",
+        "氏名",
+        "姓名",
+        "성명",
+        "Nom complet",
+        "Nombre completo"
+    ],
+    "Số điện thoại": [
+        "Phone number",
+        "電話番号",
+        "电话号码",
+        "전화번호",
+        "Téléphone",
+        "Teléfono"
+    ],
+    "Mẫu xe quan tâm": [
+        "Model of interest",
+        "希望車種",
+        "意向车型",
+        "관심 모델",
+        "Modèle souhaité",
+        "Modelo de interés"
+    ],
+    "Chọn mẫu xe": [
+        "Select a model",
+        "車種を選択",
+        "选择车型",
+        "모델 선택",
+        "Choisir un modèle",
+        "Elige un modelo"
+    ],
+    "Chọn nhu cầu": [
+        "Select an enquiry type",
+        "内容を選択",
+        "选择咨询事项",
+        "문의 유형 선택",
+        "Choisir un motif",
+        "Elige el tipo de solicitud"
+    ],
+    "Khu vực nhận xe": [
+        "Delivery area",
+        "納車エリア",
+        "交车区域",
+        "인도 지역",
+        "Zone de livraison",
+        "Zona de entrega"
+    ],
+    "Ghi chú": [
+        "Notes",
+        "備考",
+        "备注",
+        "메모",
+        "Notes",
+        "Notas"
+    ],
+    "Ví dụ: phường Trấn Biên, Biên Hòa": [
+        "e.g. Tran Bien Ward, Bien Hoa",
+        "例：ビエンホア市チャンビエン坊",
+        "例如：边和市镇边坊",
+        "예: 비엔호아 짠비엔동",
+        "Ex. : quartier Tran Bien, Bien Hoa",
+        "Ej.: barrio Tran Bien, Bien Hoa"
+    ],
+    "Ví dụ: 09xx xxx xxx": [
+        "e.g. +84 9xx xxx xxx",
+        "例：+84 9xx xxx xxx",
+        "例如：+84 9xx xxx xxx",
+        "예: +84 9xx xxx xxx",
+        "Ex. : +84 9xx xxx xxx",
+        "Ej.: +84 9xx xxx xxx"
+    ],
+    "Phiên bản, màu xe hoặc thông tin bạn cần tư vấn": [
+        "Trim, color or details you would like advice about",
+        "グレード、色、相談したい内容",
+        "版本、颜色或您想咨询的信息",
+        "트림, 색상 또는 상담이 필요한 내용",
+        "Finition, couleur ou renseignements souhaités",
+        "Versión, color o información que necesitas"
+    ]
+} );
+
+Object.assign(banDich, {
+    "Đăng ký | APEX Motors": [
+        "Sign Up | APEX Motors",
+        "新規登録 | APEX Motors",
+        "注册 | APEX Motors",
+        "회원가입 | APEX Motors",
+        "Inscription | APEX Motors",
+        "Registro | APEX Motors"
+    ],
+    "Đăng nhập | APEX Motors": [
+        "Sign In | APEX Motors",
+        "ログイン | APEX Motors",
+        "登录 | APEX Motors",
+        "로그인 | APEX Motors",
+        "Connexion | APEX Motors",
+        "Inicio de sesión | APEX Motors"
+    ],
+    "APEX MOTORS · TÀI KHOẢN": [
+        "APEX MOTORS · ACCOUNT",
+        "APEX MOTORS · アカウント",
+        "APEX MOTORS · 账户",
+        "APEX MOTORS · 계정",
+        "APEX MOTORS · COMPTE",
+        "APEX MOTORS · CUENTA"
+    ],
+    "APEX MOTORS · Xe mới, tư vấn mua xe ·": [
+        "APEX MOTORS · New cars and buying advice ·",
+        "APEX MOTORS · 新車・購入相談 ·",
+        "APEX MOTORS · 新车与购车咨询 ·",
+        "APEX MOTORS · 신차 및 구매 상담 ·",
+        "APEX MOTORS · Véhicules neufs et conseils ·",
+        "APEX MOTORS · Coches nuevos y asesoría ·"
+    ],
+    "APEX MOTORS · DANH MỤC XE": [
+        "APEX MOTORS · CAR CATALOG",
+        "APEX MOTORS · 車種一覧",
+        "APEX MOTORS · 车型目录",
+        "APEX MOTORS · 차량 카탈로그",
+        "APEX MOTORS · CATALOGUE AUTO",
+        "APEX MOTORS · CATÁLOGO DE COCHES"
+    ],
+    "APEX MOTORS · Giá tham khảo; liên hệ xác nhận báo giá và xe sẵn ·": [
+        "APEX MOTORS · Reference prices; contact us to confirm quotes and availability ·",
+        "APEX MOTORS · 参考価格。見積もりと在庫はお問い合わせください ·",
+        "APEX MOTORS · 参考价格；请联系确认报价和库存 ·",
+        "APEX MOTORS · 참고 가격; 견적 및 재고는 문의하여 확인하세요 ·",
+        "APEX MOTORS · Prix indicatifs ; contactez-nous pour confirmer devis et disponibilité ·",
+        "APEX MOTORS · Precios orientativos; consulta cotización y disponibilidad ·"
+    ],
+    "HỖ TRỢ MUA XE": [
+        "BUYING SUPPORT",
+        "購入サポート",
+        "购车支持",
+        "구매 지원",
+        "AIDE À L’ACHAT",
+        "AYUDA PARA COMPRAR"
+    ],
+    "Chính sách bán hàng": [
+        "Sales information",
+        "販売案内",
+        "销售说明",
+        "판매 안내",
+        "Informations commerciales",
+        "Información de venta"
+    ],
+    "Bán tải & SUV": [
+        "Pickups & SUVs",
+        "ピックアップ・SUV",
+        "皮卡与 SUV",
+        "픽업 및 SUV",
+        "Pick-up et SUV",
+        "Pickups y SUV"
+    ],
+    "Crossover & sedan": [
+        "Crossovers & sedans",
+        "クロスオーバー・セダン",
+        "跨界车与轿车",
+        "크로스오버 및 세단",
+        "Crossover et berlines",
+        "Crossover y sedanes"
+    ],
+    "Sedan & SUV cao cấp": [
+        "Premium sedans & SUVs",
+        "高級セダン・SUV",
+        "豪华轿车与 SUV",
+        "프리미엄 세단 및 SUV",
+        "Berlines et SUV premium",
+        "Sedanes y SUV premium"
+    ],
+    "Sedan & xe gầm cao": [
+        "Sedans & SUVs",
+        "セダン・SUV",
+        "轿车与 SUV",
+        "세단 및 SUV",
+        "Berlines et SUV",
+        "Sedanes y SUV"
+    ],
+    "Sedan, SUV & hybrid": [
+        "Sedans, SUVs & hybrids",
+        "セダン・SUV・ハイブリッド",
+        "轿车、SUV 和混合动力",
+        "세단, SUV 및 하이브리드",
+        "Berlines, SUV et hybrides",
+        "Sedanes, SUV e híbridos"
+    ],
+    "Xe điện & xe đô thị": [
+        "Electric & city cars",
+        "電気自動車・シティカー",
+        "电动车与城市车型",
+        "전기차 및 도심형 차량",
+        "Électriques et citadines",
+        "Eléctricos y urbanos"
+    ],
+    "Xe đô thị & gia đình": [
+        "City & family cars",
+        "シティカー・ファミリーカー",
+        "城市与家庭用车",
+        "도심 및 패밀리카",
+        "Citadines et voitures familiales",
+        "Coches urbanos y familiares"
+    ],
+    "Xe đô thị & đa dụng": [
+        "City & multipurpose cars",
+        "シティカー・多目的車",
+        "城市与多用途车型",
+        "도심 및 다목적 차량",
+        "Citadines et polyvalentes",
+        "Urbanos y polivalentes"
+    ],
+    "Gia đình / đa dụng": [
+        "Family / multipurpose",
+        "ファミリー・多目的",
+        "家庭 / 多用途",
+        "가족 / 다목적",
+        "Familial / polyvalent",
+        "Familiar / polivalente"
+    ],
+    "SUV / Crossover": [
+        "SUV / crossover",
+        "SUV・クロスオーバー",
+        "SUV / 跨界车",
+        "SUV / 크로스오버",
+        "SUV / crossover",
+        "SUV / crossover"
+    ],
+    "THÊM VÀO SO SÁNH": [
+        "ADD TO COMPARE",
+        "比較に追加",
+        "加入对比",
+        "비교에 추가",
+        "AJOUTER À LA COMPARAISON",
+        "AÑADIR A COMPARAR"
+    ],
+    "SO SÁNH TRƯỚC KHI CHỌN": [
+        "COMPARE BEFORE YOU CHOOSE",
+        "選ぶ前に比較",
+        "选择前先比较",
+        "선택 전 비교",
+        "COMPAREZ AVANT DE CHOISIR",
+        "COMPARA ANTES DE ELEGIR"
+    ],
+    "BYD · XE ĐIỆN": [
+        "BYD · ELECTRIC",
+        "BYD · 電気自動車",
+        "BYD · 电动汽车",
+        "BYD · 전기차",
+        "BYD · ÉLECTRIQUE",
+        "BYD · ELÉCTRICO"
+    ],
+    "FORD · BÁN TẢI": [
+        "FORD · PICKUP",
+        "FORD · ピックアップ",
+        "FORD · 皮卡",
+        "FORD · 픽업",
+        "FORD · PICK-UP",
+        "FORD · PICKUP"
+    ],
+    "HONDA · SEDAN": [
+        "HONDA · SEDAN",
+        "HONDA · セダン",
+        "HONDA · 轿车",
+        "HONDA · 세단",
+        "HONDA · BERLINE",
+        "HONDA · SEDÁN"
+    ],
+    "HYUNDAI · SEDAN": [
+        "HYUNDAI · SEDAN",
+        "HYUNDAI · セダン",
+        "HYUNDAI · 轿车",
+        "HYUNDAI · 세단",
+        "HYUNDAI · BERLINE",
+        "HYUNDAI · SEDÁN"
+    ],
+    "ISUZU · BÁN TẢI": [
+        "ISUZU · PICKUP",
+        "ISUZU · ピックアップ",
+        "ISUZU · 皮卡",
+        "ISUZU · 픽업",
+        "ISUZU · PICK-UP",
+        "ISUZU · PICKUP"
+    ],
+    "LEXUS · SEDAN": [
+        "LEXUS · SEDAN",
+        "LEXUS · セダン",
+        "LEXUS · 轿车",
+        "LEXUS · 세단",
+        "LEXUS · BERLINE",
+        "LEXUS · SEDÁN"
+    ],
+    "MAZDA · CROSSOVER": [
+        "MAZDA · CROSSOVER",
+        "MAZDA · クロスオーバー",
+        "MAZDA · 跨界车",
+        "MAZDA · 크로스오버",
+        "MAZDA · CROSSOVER",
+        "MAZDA · CROSSOVER"
+    ],
+    "MERCEDES-BENZ · SEDAN": [
+        "MERCEDES-BENZ · SEDAN",
+        "MERCEDES-BENZ · セダン",
+        "MERCEDES-BENZ · 轿车",
+        "MERCEDES-BENZ · 세단",
+        "MERCEDES-BENZ · BERLINE",
+        "MERCEDES-BENZ · SEDÁN"
+    ],
+    "MITSUBISHI · MPV": [
+        "MITSUBISHI · MPV",
+        "MITSUBISHI · ミニバン",
+        "MITSUBISHI · MPV",
+        "MITSUBISHI · MPV",
+        "MITSUBISHI · MONOSPACE",
+        "MITSUBISHI · MONOVOLUMEN"
+    ],
+    "MITSUBISHI · SUV": [
+        "MITSUBISHI · SUV",
+        "MITSUBISHI · SUV",
+        "MITSUBISHI · SUV",
+        "MITSUBISHI · SUV",
+        "MITSUBISHI · SUV",
+        "MITSUBISHI · SUV"
+    ],
+    "PEUGEOT · SUV": [
+        "PEUGEOT · SUV",
+        "PEUGEOT · SUV",
+        "PEUGEOT · SUV",
+        "PEUGEOT · SUV",
+        "PEUGEOT · SUV",
+        "PEUGEOT · SUV"
+    ],
+    "SUZUKI · ĐA DỤNG": [
+        "SUZUKI · MULTI-PURPOSE",
+        "SUZUKI · 多目的車",
+        "SUZUKI · 多用途",
+        "SUZUKI · 다목적",
+        "SUZUKI · POLYVALENTE",
+        "SUZUKI · POLIVALENTE"
+    ],
+    "TÌM XE & GIÁ THAM KHẢO": [
+        "BROWSE CARS & REFERENCE PRICES",
+        "車種・参考価格を見る",
+        "查看车型与参考价格",
+        "차량 및 참고 가격 보기",
+        "VOIR LES MODÈLES ET PRIX INDICATIFS",
+        "VER MODELOS Y PRECIOS DE REFERENCIA"
+    ],
+    "Nguồn ảnh tham khảo": [
+        "Reference photo source",
+        "参考画像の出典",
+        "参考图片来源",
+        "참고 이미지 출처",
+        "Source de l’image de référence",
+        "Fuente de imagen de referencia"
+    ]
+} );
+
+Object.assign(banDich, {
+  "Nhận yêu cầu tư vấn xe | APEX Motors": [
+    "Vehicle enquiry | APEX Motors",
+    "車の相談 | APEX Motors",
+    "购车咨询 | APEX Motors",
+    "차량 상담 | APEX Motors",
+    "Demande de conseil auto | APEX Motors",
+    "Consulta de vehículo | APEX Motors"
+  ],
+  "Ưu đãi Tết minh họa · quy đổi theo ngôn ngữ đã chọn": [
+    "Illustrative Lunar New Year offer · currency follows selected language",
+    "旧正月デモ特典 · 通貨は選択言語に合わせて表示",
+    "新春优惠演示 · 货币按所选语言显示",
+    "설날 혜택 데모 · 통화는 선택 언어 기준",
+    "Offre Nouvel An lunaire démo · devise selon la langue choisie",
+    "Oferta de Año Nuevo Lunar demo · moneda según idioma elegido"
+  ],
+  "Đã gửi thiệp yêu cầu đến Gmail APEX Motors. APEX sẽ liên hệ lại sau khi xác nhận thông tin.": [
+    "Your enquiry card was sent to APEX Motors Gmail. APEX will follow up after reviewing your details.",
+    "相談カードをAPEX MotorsのGmailに送信しました。内容確認後、APEXよりご連絡します。",
+    "咨询卡片已发送至 APEX Motors Gmail。APEX 确认信息后会与您联系。",
+    "상담 요청 카드가 APEX Motors Gmail로 전송되었습니다. 내용을 확인한 뒤 연락드리겠습니다.",
+    "Votre carte de demande a été envoyée au Gmail d’APEX Motors. APEX vous recontactera après examen.",
+    "La tarjeta de consulta se envió al Gmail de APEX Motors. APEX se pondrá en contacto tras revisar los datos."
+  ],
+  "Chưa gửi được tự động. Đang mở email để bạn gửi thiệp thủ công.": [
+    "Automatic sending failed. Opening your email app so you can send the card manually.",
+    "自動送信に失敗しました。メールアプリを開いて手動で送信します。",
+    "自动发送失败。正在打开邮件应用，请手动发送卡片。",
+    "자동 전송에 실패했습니다. 이메일 앱을 열어 직접 보내세요.",
+    "L’envoi automatique a échoué. Ouverture de votre messagerie pour envoyer la carte manuellement.",
+    "Falló el envío automático. Abriendo tu correo para enviar la tarjeta manualmente."
+  ],
+  "Đang gửi yêu cầu bảo mật đến hộp thư APEX Motors…": [
+    "Sending your enquiry securely to APEX Motors…",
+    "APEX Motorsに安全に相談を送信中…",
+    "正在安全发送咨询至 APEX Motors…",
+    "APEX Motors로 상담을 안전하게 전송 중…",
+    "Envoi sécurisé de votre demande à APEX Motors…",
+    "Enviando tu consulta de forma segura a APEX Motors…"
+  ],
+  "Giá gốc tham khảo · Ưu đãi Tết demo −5%": [
+    "Reference price · demo Lunar New Year offer −5%",
+    "参考価格 · 旧正月デモ特典 −5%",
+    "参考价 · 新春优惠演示 −5%",
+    "참고 가격 · 설날 혜택 데모 −5%",
+    "Prix indicatif · offre Nouvel An lunaire démo −5 %",
+    "Precio orientativo · oferta de Año Nuevo Lunar demo −5 %"
+  ]
+} );
+
 var banDichDacThu = {
     en: "en-US",
     ja: "ja-JP",
@@ -1243,3 +1900,30 @@ window.apexGetLanguage = function () {
 };
 
 apDungNgonNgu(ngonNguDaLuu);
+// Capture and translate content inserted later by deferred page scripts (vehicle cards, filters, map statuses).
+var quanSatNoiDungMoi = new MutationObserver(function (danhSachThayDoi) {
+    danhSachThayDoi.forEach(function (thayDoi) {
+        thayDoi.addedNodes.forEach(function (node) {
+            var nodes = [];
+            if (node.nodeType === Node.TEXT_NODE) nodes.push(node);
+            else if (node.nodeType === Node.ELEMENT_NODE) {
+                var walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+                var textNode;
+                while ((textNode = walker.nextNode())) nodes.push(textNode);
+                if (node.matches && node.matches('[aria-label], [alt], [placeholder], [title]')) {
+                    ["aria-label", "alt", "placeholder", "title"].forEach(function (name) {
+                        if (node.hasAttribute(name)) thuocTinhGoc.push({ phanTu: node, ten: name, giaTri: node.getAttribute(name) });
+                    });
+                }
+            }
+            nodes.forEach(function (textNode) {
+                if (textNode.parentElement && textNode.parentElement.closest("script, style")) return;
+                if (vanBanGoc.some(function (entry) { return entry.nut === textNode; })) return;
+                var original = textNode.nodeValue;
+                vanBanGoc.push({ nut: textNode, vanBan: original });
+                if (ngonNguHienTai !== "vi") textNode.nodeValue = layVanBanDaDich(original);
+            });
+        });
+    });
+});
+quanSatNoiDungMoi.observe(document.body, { childList: true, subtree: true });
