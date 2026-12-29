@@ -1,11 +1,5 @@
 (function () {
-  var campaign = document.createElement('aside');
-  campaign.className = 'tet-campaign';
-  campaign.setAttribute('aria-label', 'Ưu đãi Tết APEX Motors');
-  campaign.innerHTML = '<div class="tet-campaign-copy"><span class="tet-campaign-kicker">APEX MOTORS · XUÂN ĐINH MÙI 2027</span><strong>Ưu đãi Tết tới 5% <sup>*</sup></strong><span class="tet-campaign-note">Chương trình minh họa · Mức áp dụng cần xác nhận khi liên hệ</span></div><a href="sanpham.html">XEM XE &amp; NHẬN TƯ VẤN <span aria-hidden="true">↗</span></a>';
-  var header = document.querySelector('.dau-trang');
-  if (header) header.insertAdjacentElement('afterend', campaign);
-
+  // Keep the gentle seasonal snowfall effect without injecting the promotional banner.
   var layer = document.createElement('div');
   layer.className = 'snowfall-layer';
   layer.setAttribute('aria-hidden', 'true');
