@@ -70,7 +70,7 @@ var xe=[
         "Mitsubishi Motors Việt Nam · kiểm tra cấu hình thực tế"
       ]
     ],
-    "image": "https://www.mitsubishi-motors.com.vn/w/wp-content/uploads/2025/09/Thumbnail-3.jpg"
+    "image": "https://www.mitsubishi-motors.com.vn/w/wp-content/uploads/2025/09/H03.jpg"
   },
   {
     "id": "santa-fe",
