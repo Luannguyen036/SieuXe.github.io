@@ -94,3 +94,5 @@ a{color:#38624f}button,.nut{background:#19392f;border-color:#19392f;color:#fff;b
 .trang-tram-sac .thanh-dieu-huong a[href$="dangky.html"]:not(#nav-dangky){display:none!important}
 .trang-tram-sac .charging-area-search label small{display:block;margin-top:6px;color:#66716c;font-size:12px;font-weight:400;line-height:1.4}
 .auth-demo-note{padding:10px 12px;border-left:3px solid var(--gold);background:var(--panel2);font-size:13px}
+/* Vehicle image gallery shown when a card's hero image is opened. */
+.xe-gallery{margin:18px 0 22px;padding:16px;border:1px solid #e5e2d9;border-radius:5px;background:#f7f6f2}.xe-gallery h3{margin:0 0 12px;color:#24382f;font:600 19px/1.3 Georgia,serif}.xe-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.xe-gallery-grid a{display:block;overflow:hidden;border-radius:4px;background:#e5e9e6;aspect-ratio:4/3}.xe-gallery-grid img{width:100%;height:100%;object-fit:cover;transition:transform .25s ease}.xe-gallery-grid a:hover img{transform:scale(1.045)}.xe-gallery .ghi-chu{font-size:12px;margin:8px 0 0}@media(max-width:600px){.xe-gallery{padding:12px}.xe-gallery-grid{gap:6px}.xe-gallery-grid a{aspect-ratio:1/1}}
