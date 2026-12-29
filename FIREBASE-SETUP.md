@@ -4,7 +4,7 @@ APEX AUTO là trang tham khảo độc lập về mẫu MPV/SUV gia đình. Tran
 
 ## Nguồn nội dung và ảnh đã dùng
 
-- Toyota Innova Cross: [trang sản phẩm](https://www.toyota.com.vn/innova-cross) · ảnh từ [Toyota Việt Nam](https://www.toyota.com.vn/tin-tuc/thong-tin-bo-tro/danh-gia-xe-innova-cross-41405).
+- Toyota Innova Cross: [trang sản phẩm](https://www.toyota.com.vn/innova-cross). Ảnh card được lưu cục bộ tại `images/xe-viet-nam/toyota-innova-cross.jpg` để tránh lỗi tải ảnh từ host ngoài; ảnh tìm thấy qua [bài viết Vietnam.vn](https://vietnam.vn/en/danh-gia-toyota-innova-cross-2026-lot-xac-toan-dien-cung-cong-nghe-hybrid-tiet-kiem-xang).
 - Mitsubishi Xpander: [thông tin sản phẩm/ảnh chính hãng](https://www.mitsubishi-motors.com.vn/tin-tuc/mitsubishi-xpander-038-xpander-cross-moi-chinh-thuc-ra-mat-n152295.html).
 - Hyundai Santa Fe: [trang sản phẩm/ảnh chính hãng](https://hyundai.thanhcong.vn/san-pham/santa-fe).
 
@@ -12,7 +12,7 @@ APEX AUTO là trang tham khảo độc lập về mẫu MPV/SUV gia đình. Tran
 
 ## FormSubmit
 
-Form tư vấn gửi tới `ln7504023@gmail.com` qua `js/apex-card.js`. Người nhận có thể cần xác minh email kích hoạt ở lần đầu; thử gửi bằng browser và xác nhận thư đến. Cooldown/honeypot chỉ chạy phía trình duyệt, không chống người sửa mã. Không gửi dữ liệu nhạy cảm.
+Form tư vấn gửi tới `ln462397@gmail.com` qua `js/apex-card.js`. Người nhận có thể cần xác minh email kích hoạt ở lần đầu; thử gửi bằng browser và xác nhận thư đến. Cooldown/honeypot chỉ chạy phía trình duyệt, không chống người sửa mã. Không gửi dữ liệu nhạy cảm.
 
 ## Tài khoản demo và Firebase production
 
