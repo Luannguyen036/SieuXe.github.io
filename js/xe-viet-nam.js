@@ -34,7 +34,8 @@ var xe=[
         "Toyota Việt Nam · kiểm tra cấu hình thực tế"
       ]
     ],
-    "image": "xe-viet-nam/toyota-innova-cross.jpg"
+    "image": "xe-viet-nam/toyota-innova-cross.jpg",
+    "gallery": ["xe-viet-nam/toyota-innova-cross.jpg", "xe-viet-nam/toyota-innova-cross-side.jpg", "xe-viet-nam/toyota-innova-cross-white.jpg"],
   },
   {
     "id": "xpander",
@@ -70,7 +71,8 @@ var xe=[
         "Mitsubishi Motors Việt Nam · kiểm tra cấu hình thực tế"
       ]
     ],
-    "image": "https://www.mitsubishi-motors.com.vn/w/wp-content/uploads/2025/09/Thumbnail-3.jpg"
+    "image": "https://www.mitsubishi-motors.com.vn/w/wp-content/uploads/2025/09/Thumbnail-3.jpg",
+    "gallery": ["https://www.mitsubishi-motors.com.vn/w/wp-content/uploads/2025/09/Thumbnail-3.jpg", "xe-viet-nam/xpander-rear-side.jpg", "xe-viet-nam/xpander-cross-rear.jpg"],
   },
   {
     "id": "santa-fe",
@@ -106,7 +108,8 @@ var xe=[
         "Hyundai Thành Công · kiểm tra cấu hình thực tế"
       ]
     ],
-    "image": "https://hyundai-api.thanhcong.vn/storage/uploads/product/105/blocks/1/Hyundai-Santafe-White-Rung-29.JPG"
+    "image": "https://hyundai-api.thanhcong.vn/storage/uploads/product/105/blocks/1/Hyundai-Santafe-White-Rung-29.JPG",
+    "gallery": ["https://hyundai-api.thanhcong.vn/storage/uploads/product/105/blocks/1/Hyundai-Santafe-White-Rung-29.JPG", "xe-viet-nam/santa-fe-dark.jpg", "xe-viet-nam/santa-fe-white.jpg"],
   },
   {
     "id": "vf3",
@@ -150,7 +153,8 @@ var xe=[
         "Nguồn chính thức VinFast Việt Nam"
       ]
     ],
-    "image": "https://static-cms-prod.vinfastauto.com/statics/car/vf3/xe-dien-vinfast-vf3-chon-mau-nen-trang-logo-desktop.webp"
+    "image": "https://static-cms-prod.vinfastauto.com/statics/car/vf3/xe-dien-vinfast-vf3-chon-mau-nen-trang-logo-desktop.webp",
+    "gallery": ["https://static-cms-prod.vinfastauto.com/statics/car/vf3/xe-dien-vinfast-vf3-chon-mau-nen-trang-logo-desktop.webp", "xe-viet-nam/vinfast-vf3-front.jpg", "xe-viet-nam/vinfast-vf3-side.jpg"],
   },
   {
     "id": "vf5",
@@ -194,7 +198,8 @@ var xe=[
         "Nguồn chính thức VinFast Việt Nam"
       ]
     ],
-    "image": "https://static-cms-prod.vinfastauto.com/statics/car/vf5/xe-dien-vinfast-vf5-ngoai-that-mau-xam-toan-canh-desktop.webp"
+    "image": "https://static-cms-prod.vinfastauto.com/statics/car/vf5/xe-dien-vinfast-vf5-ngoai-that-mau-xam-toan-canh-desktop.webp",
+    "gallery": ["https://static-cms-prod.vinfastauto.com/statics/car/vf5/xe-dien-vinfast-vf5-ngoai-that-mau-xam-toan-canh-desktop.webp", "xe-viet-nam/vinfast-vf5-front.jpg", "xe-viet-nam/vinfast-vf5-real.jpg"],
   },
   {
     "id": "vfmpv7",
@@ -238,12 +243,17 @@ var xe=[
         "Nguồn chính thức VinFast Việt Nam"
       ]
     ],
-    "image": "https://static-cms-prod.vinfastauto.com/vf-mpv-7.jpg"
+    "image": "https://static-cms-prod.vinfastauto.com/vf-mpv-7.jpg",
+    "gallery": ["https://static-cms-prod.vinfastauto.com/vf-mpv-7.jpg", "xe-viet-nam/vinfast-mpv7-front.png", "xe-viet-nam/vinfast-mpv7-front-side.webp"],
   }
 ];
 var xeDangSoSanh=[];
 function dichXe(text){return window.apexTranslate?window.apexTranslate(text):text;}
-function theXe(c,i,small){return '<article class="the-sieu-xe"><a class="anh-the" href="#chi-tiet-'+c.id+'"><img loading="lazy" src="'+(c.image.indexOf('http')===0?c.image:'../images/'+c.image)+'" alt="'+c.name+'"></a><p class="nhan-hang">'+dichXe(c.brand)+'</p><h2>'+dichXe(c.name)+'</h2><p>'+dichXe(c.tagline)+'</p><p class="thong-so-ngan"><b>'+dichXe(c.power)+'</b> · '+dichXe(c.topSpeed)+'</p><p class="gia-sieu-xe">'+dichXe(c.price)+'</p><a class="nut dich" href="lienhe.html?xe='+encodeURIComponent(c.name)+'">Tư vấn mua xe</a> <label class="chon-so-sanh"><input type="checkbox" onchange="chonXeSoSanh(\''+c.id+'\',this.checked,this)"> '+dichXe('So sánh')+'</label><details id="chi-tiet-'+c.id+'"><summary>'+dichXe('Chi tiết kỹ thuật')+'</summary><p>'+dichXe(c.story)+'</p><p>'+dichXe('Bảo hành theo công bố')+': '+dichXe(c.acceleration)+'</p><table class="bang-thong-so"><tbody>'+c.specifications.map(function(row){return '<tr><th>'+dichXe(row[0])+'</th><td>'+dichXe(row[1])+'</td></tr>';}).join('')+'</tbody></table><a class="nguon-chinh-thuc" href="'+c.sourceUrl+'" target="_blank" rel="noopener">'+dichXe(c.sourceLabel)+'</a></details></article>'; }
+window.moBoAnhXe=function(id){var details=document.getElementById('chi-tiet-'+id);if(details)details.open=true;return true;};
+function theXe(c,i,small){
+  var gallery=(c.gallery||[]).map(function(src,index){var url=src.indexOf('http')===0?src:'../images/'+src;return `<a href="${url}" target="_blank" rel="noopener" aria-label="Mở ảnh ${index+1} của ${dichXe(c.name)}"><img loading="lazy" src="${url}" alt="${dichXe(c.name)} · ảnh ${index+1}"></a>`;}).join('');
+  return `<article class="the-sieu-xe"><a class="anh-the" href="#chi-tiet-${c.id}" onclick="moBoAnhXe('${c.id}')" aria-label="Xem ảnh và thông tin ${c.name}"><img loading="lazy" src="${c.image.indexOf('http')===0?c.image:'../images/'+c.image}" alt="${c.name}"></a><p class="nhan-hang">${dichXe(c.brand)}</p><h2>${dichXe(c.name)}</h2><p>${dichXe(c.tagline)}</p><p class="thong-so-ngan"><b>${dichXe(c.power)}</b> · ${dichXe(c.topSpeed)}</p><p class="gia-sieu-xe">${dichXe(c.price)}</p><a class="nut dich" href="lienhe.html?xe=${encodeURIComponent(c.name)}">Tư vấn mua xe</a> <label class="chon-so-sanh"><input type="checkbox" onchange="chonXeSoSanh('${c.id}',this.checked,this)"> ${dichXe('So sánh')}</label><details id="chi-tiet-${c.id}"><summary>${dichXe('Chi tiết kỹ thuật')}</summary>${gallery?`<div class="xe-gallery"><h3>Thư viện ảnh · ${dichXe(c.name)}</h3><div class="xe-gallery-grid">${gallery}</div><p class="ghi-chu">Chọn ảnh để xem kích thước lớn.</p></div>`:''}<p>${dichXe(c.story)}</p><p>${dichXe('Bảo hành theo công bố')}: ${dichXe(c.acceleration)}</p><table class="bang-thong-so"><tbody>${c.specifications.map(function(row){return `<tr><th>${dichXe(row[0])}</th><td>${dichXe(row[1])}</td></tr>`;}).join('')}</tbody></table><a class="nguon-chinh-thuc" href="${c.sourceUrl}" target="_blank" rel="noopener">${dichXe(c.sourceLabel)}</a></details></article>`;
+}
 function veDanhSachXe(){var box=document.getElementById('danh-sach-xe');if(!box)return;var brand=document.getElementById('loc-hang')?document.getElementById('loc-hang').value:'';var q=document.getElementById('tim-xe')?document.getElementById('tim-xe').value.trim().toLowerCase():'';var items=xe.filter(function(c){return (!brand||c.brand.toLowerCase().indexOf(brand.toLowerCase())>=0)&&(!q||(c.name+' '+c.brand+' '+c.tagline).toLowerCase().indexOf(q)>=0);});box.innerHTML=items.map(function(c){return theXe(c,xe.indexOf(c),false);}).join('')||'<p class="thong-bao">'+dichXe('Không tìm thấy mẫu xe phù hợp.')+'</p>';var count=document.getElementById('so-mau-phu-hop');if(count)count.textContent=items.length+' '+dichXe('mẫu xe');}
 function veXeNoiBat(){var box=document.getElementById('sau-xe');if(box)box.innerHTML=xe.slice(0,6).map(function(c,i){return theXe(c,i,true);}).join('');}
 function chonXeSoSanh(id,selected,control){if(selected&&xeDangSoSanh.indexOf(id)<0){if(xeDangSoSanh.length>=3){if(control)control.checked=false;alert(dichXe('Chỉ chọn tối đa 3 mẫu xe.'));return;}xeDangSoSanh.push(id);}if(!selected)xeDangSoSanh=xeDangSoSanh.filter(function(x){return x!==id;});veBangSoSanh();}

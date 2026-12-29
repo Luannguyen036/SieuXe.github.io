@@ -10,6 +10,8 @@ APEX AUTO là trang tham khảo độc lập về mẫu MPV/SUV gia đình. Tran
 
 Ảnh card và hero đang tải trực tiếp từ CDN/site chính thức của nhà sản xuất; đổi đường dẫn phía hãng có thể khiến ảnh không còn hiển thị. Thông số/giá trong danh mục chỉ là tham khảo; mẫu xe, năm sản xuất, phiên bản, giá lăn bánh và khuyến mãi có thể khác.
 
+Thư viện ảnh chi tiết hiện có 3 ảnh cho mỗi mẫu xe trong danh mục; một số ảnh phụ được lưu local để tránh lỗi hotlink. Nguồn tham khảo ảnh phụ gồm [gallery Xpander](https://www.oto.com/en/mobil-baru/mitsubishi/xpander/gambar), [gallery Innova Cross](https://zigwheels.vn/en/new-cars/toyota/innova-cross/images), [ảnh Santa Fe](https://vietnam.vn/en/hyundai-santa-fe-hoan-toan-moi-chinh-thuc-ra-mat-tai-viet-nam), [VinFast VF 3](https://vinfastauto.us/investor-relations/news/vinfast-launches-vf-3-the-mini-electric-car-for-the-mass-market), [gallery VF 5](https://www.oto.com/en/mobil-baru/vinfast/vf-5/gambar) và [press image VF MPV 7](https://vinfastauto.us/investor-relations/news/vinfast-launches-the-all-new-vf-mpv-7-a-spacious-electric-seven-seater-for).
+
 ## FormSubmit
 
 Form tư vấn gửi tới `ln462397@gmail.com` qua `js/apex-card.js`. Người nhận có thể cần xác minh email kích hoạt ở lần đầu; thử gửi bằng browser và xác nhận thư đến. Cooldown/honeypot chỉ chạy phía trình duyệt, không chống người sửa mã. Không gửi dữ liệu nhạy cảm.
