@@ -14,14 +14,18 @@ APEX AUTO là trang tham khảo độc lập về mẫu MPV/SUV gia đình. Tran
 
 Form tư vấn gửi tới `ln7504023@gmail.com` qua `js/apex-card.js`. Người nhận có thể cần xác minh email kích hoạt ở lần đầu; thử gửi bằng browser và xác nhận thư đến. Cooldown/honeypot chỉ chạy phía trình duyệt, không chống người sửa mã. Không gửi dữ liệu nhạy cảm.
 
-## Firebase (tùy chọn)
+## Tài khoản demo và Firebase production
 
-1. Tạo Web App trong Firebase Console; chép `apiKey`, `authDomain`, `projectId`, `appId` vào `js/firebase-config.js`.
-2. Bật Email/Password và thêm domain website trong Authorized domains.
-3. Thử đăng ký, xác minh email, đăng nhập và đặt lại mật khẩu.
+Khi `js/firebase-config.js` còn giá trị `REPLACE_...`, trang đăng ký/đăng nhập chạy ở **chế độ demo cục bộ**. Tài khoản được lưu trong localStorage của cùng trình duyệt; mật khẩu gốc không được lưu, chỉ có verifier PBKDF2 có salt. Chế độ này không đồng bộ thiết bị, không gửi email, không có khôi phục mật khẩu qua email và không phù hợp cho tài khoản/ dữ liệu thật.
 
-Firebase config hiện là placeholder, nên chức năng tài khoản chưa chạy. Không đưa Admin SDK key, service-account key hoặc mật khẩu vào repository.
+Để bật xác thực thật bằng Firebase:
+
+1. Tạo Firebase project và Web App; điền `apiKey`, `authDomain`, `projectId`, `appId` trong `js/firebase-config.js`.
+2. Bật Email/Password trong Authentication và thêm domain triển khai vào Authorized domains.
+3. Thử đăng ký, xác minh email, đăng nhập và đặt lại mật khẩu. Cấu hình Firestore/Storage rules riêng nếu sau này lưu hồ sơ hoặc dữ liệu người dùng.
+
+Firebase Web App config được dùng ở client; tuyệt đối không đưa Admin SDK key, service-account key hoặc mật khẩu quản trị vào repository.
 
 ## Tính năng hiện có
 
-Danh mục gia đình, lọc/tìm kiếm, lưu mẫu xe trên thiết bị, so sánh tối đa ba mẫu và gửi yêu cầu tư vấn. Chưa có thanh toán, tồn kho, đặt cọc hoặc CRM/backend.
+Danh mục gia đình, lọc/tìm kiếm, so sánh tối đa ba mẫu, yêu cầu tư vấn và tài khoản demo cục bộ. Chưa có thanh toán, tồn kho, đặt cọc hoặc CRM/backend.

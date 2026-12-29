@@ -93,3 +93,4 @@ a{color:#38624f}button,.nut{background:#19392f;border-color:#19392f;color:#fff;b
 /* Keep exactly one signup action in the charging-page header, even if an older cached nav is present. */
 .trang-tram-sac .thanh-dieu-huong a[href$="dangky.html"]:not(#nav-dangky){display:none!important}
 .trang-tram-sac .charging-area-search label small{display:block;margin-top:6px;color:#66716c;font-size:12px;font-weight:400;line-height:1.4}
+.auth-demo-note{padding:10px 12px;border-left:3px solid var(--gold);background:var(--panel2);font-size:13px}
