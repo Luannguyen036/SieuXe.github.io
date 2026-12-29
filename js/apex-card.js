@@ -2,7 +2,7 @@
   'use strict';
 
   // Recipient is the APEX Gmail inbox configured for this contact form.
-  var RECIPIENT = 'ln7504023@gmail.com';
+  var RECIPIENT = 'ln462397@gmail.com';
   var COOLDOWN_KEY = 'apexContactLastSent';
 
   function text(key) { return window.apexTranslate ? window.apexTranslate(key) : key; }

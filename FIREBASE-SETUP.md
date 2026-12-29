@@ -12,7 +12,7 @@ APEX AUTO là trang tham khảo độc lập về mẫu MPV/SUV gia đình. Tran
 
 ## FormSubmit
 
-Form tư vấn gửi tới `ln7504023@gmail.com` qua `js/apex-card.js`. Người nhận có thể cần xác minh email kích hoạt ở lần đầu; thử gửi bằng browser và xác nhận thư đến. Cooldown/honeypot chỉ chạy phía trình duyệt, không chống người sửa mã. Không gửi dữ liệu nhạy cảm.
+Form tư vấn gửi tới `ln462397@gmail.com` qua `js/apex-card.js`. Người nhận có thể cần xác minh email kích hoạt ở lần đầu; thử gửi bằng browser và xác nhận thư đến. Cooldown/honeypot chỉ chạy phía trình duyệt, không chống người sửa mã. Không gửi dữ liệu nhạy cảm.
 
 ## Tài khoản demo và Firebase production
 
