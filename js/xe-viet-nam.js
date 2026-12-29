@@ -34,7 +34,7 @@ var xe=[
         "Toyota Việt Nam · kiểm tra cấu hình thực tế"
       ]
     ],
-    "image": "https://www.toyota.com.vn/media/fbpbmknq/danh-gia-innova-cross-thumb.jpg?width=1000"
+    "image": "xe-viet-nam/toyota-innova-cross.jpg"
   },
   {
     "id": "xpander",
