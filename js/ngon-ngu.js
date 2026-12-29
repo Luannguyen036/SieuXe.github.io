@@ -237,6 +237,26 @@ Object.assign(banDich,{
   "Nhập thông tin xe động cơ đốt trong cần so sánh": "Enter the combustion-car details to compare",
   "Nguồn chính thức VinFast Việt Nam": "Official VinFast Vietnam source"
 });
+Object.assign(banDich,{
+  "MPV 7 chỗ linh hoạt; bài ra mắt 2025 nêu các nâng cấp của Xpander AT Premium và Xpander Cross.": "A flexible 7-seat MPV; the 2025 launch article outlines updates to the Xpander AT Premium and Xpander Cross.",
+  "Theo bài công bố chính thức ngày 22/09/2025, Xpander AT Premium và Xpander Cross dùng động cơ 1.5L MIVEC, hộp số tự động 4 cấp, công suất 104 mã lực và mô-men xoắn 141 Nm. Bài nêu khoảng sáng gầm 225 mm, 6 túi khí, màn hình giải trí 10 inch, màn hình người lái 8 inch và mâm 17 inch. AYC được giới thiệu trong bài; trang bị cụ thể cần đối chiếu theo phiên bản. Giá niêm yết trong bài (đã gồm VAT): Xpander AT Premium 659 triệu đồng, Xpander Cross 699 triệu đồng. Đây là giá tại thời điểm bài đăng, không khẳng định là giá hiện hành.": "According to Mitsubishi’s official announcement dated 22 Sep 2025, the Xpander AT Premium and Xpander Cross use a 1.5L MIVEC engine and 4-speed automatic transmission, producing 104 hp and 141 Nm. The article lists 225 mm ground clearance, six airbags, a 10-inch infotainment screen, an 8-inch driver display, and 17-inch wheels. AYC is covered in the article; confirm exact equipment by trim. The listed prices including VAT were VND 659 million for the Xpander AT Premium and VND 699 million for the Xpander Cross. These are prices at publication, not a claim of current pricing.",
+  "Nguồn chính thức Mitsubishi Motors Việt Nam · bài ngày 22/09/2025": "Official Mitsubishi Motors Vietnam source · article dated 22 Sep 2025",
+  "Bài 22/09/2025: AT Premium 659 triệu · Cross 699 triệu (đã gồm VAT)": "Article dated 22 Sep 2025: AT Premium VND 659m · Cross VND 699m (incl. VAT)",
+  "1.5L MIVEC · 104 mã lực / 141 Nm": "1.5L MIVEC · 104 hp / 141 Nm",
+  "7 chỗ · tốc độ tối đa chưa công bố": "7 seats · top speed not published",
+  "Giá và cấu hình cần xác nhận tại đại lý; giá nêu trên là theo bài 22/09/2025.": "Confirm pricing and configuration with a dealer; the listed prices are from the 22 Sep 2025 article.",
+  "1.5L MIVEC · hộp số tự động 4 cấp": "1.5L MIVEC · 4-speed automatic",
+  "104 mã lực / 141 Nm": "104 hp / 141 Nm",
+  "Không thấy công bố trong bài hãng": "Not listed in the manufacturer article",
+  "225 mm": "225 mm",
+  "6 túi khí; AYC được nêu trong bài; ABS, EBD, BA, ASC, TCL, HSA": "6 airbags; AYC noted in the article; ABS, EBD, BA, ASC, TCL, HSA",
+  "Màn hình người lái 8 inch; giải trí cảm ứng 10 inch; Apple CarPlay và Android Auto không dây": "8-inch driver display; 10-inch touchscreen; wireless Apple CarPlay and Android Auto",
+  "17 inch": "17 inches",
+  "Xpander AT Premium: 659.000.000 VNĐ; Xpander Cross: 699.000.000 VNĐ · đã gồm VAT": "Xpander AT Premium: VND 659,000,000; Xpander Cross: VND 699,000,000 · incl. VAT",
+  "Giá theo bài ra mắt ngày 22/09/2025, không đảm bảo là giá hiện hành; hãy xác nhận với đại lý.": "Prices are from the 22 Sep 2025 launch article and may not be current; confirm with a dealer.",
+  "Nguồn chính thức Mitsubishi Motors Việt Nam · Xpander/Xpander Cross": "Official Mitsubishi Motors Vietnam source · Xpander/Xpander Cross"
+});
+Object.assign(banDich,{"Khoảng sáng gầm": "Ground clearance", "An toàn": "Safety", "Màn hình": "Display", "Mâm xe": "Wheels", "Giá trong bài hãng (22/09/2025)": "Price in the manufacturer article (22 Sep 2025)", "Lưu ý giá": "Price note"});
 var ngonNguHienTai='vi',ngonNguLuu='apexMotorsLanguage';
 var nutChonNgonNgu=document.getElementById('chon-ngon-ngu'),vanBanGoc=[],thuocTinhGoc=[],tieuDeGoc=document.title;
 function layBanDich(text){if(ngonNguHienTai!=='en')return text;if(banDich[text])return banDich[text];var count=text.match(/^(\d+) mẫu xe$/);if(count)return count[1]+' models';return text;}
