@@ -320,3 +320,10 @@ if (typeof xe !== 'undefined') {
     });
   });
 }
+
+Object.assign(banDich, {
+  "Liên hệ nhanh": "Quick contact",
+  "Gọi điện 0365 353 455": "Call 0365 353 455",
+  "Gọi 0365 353 455": "Call 0365 353 455",
+  "Nhắn Zalo": "Message on Zalo"
+});
