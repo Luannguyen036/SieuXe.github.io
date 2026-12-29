@@ -13,3 +13,15 @@ var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while
 try{apDungNgonNgu(localStorage.getItem(ngonNguLuu)||'vi');}catch(e){apDungNgonNgu('vi');}if(nutChonNgonNgu)nutChonNgonNgu.addEventListener('change',function(){doiNgonNgu(nutChonNgonNgu.value);});
 window.apexTranslate=layBanDich;window.apexSetLanguage=doiNgonNgu;window.apexGetLanguage=function(){return ngonNguHienTai;};
 new MutationObserver(function(records){records.forEach(function(r){r.addedNodes.forEach(dichThem);});}).observe(document.body,{childList:true,subtree:true});
+
+// Enforce a single signup link per global navigation (prevents stale/dynamic duplicate menu items).
+function apexRemoveDuplicateSignupLinks(){
+  document.querySelectorAll('.thanh-dieu-huong').forEach(function(nav){
+    var signup=Array.from(nav.querySelectorAll('a[href]')).filter(function(link){
+      try{return new URL(link.getAttribute('href'),location.href).pathname.endsWith('/dangky.html');}catch(e){return false;}
+    });
+    if(signup.length>1)signup.slice(0,-1).forEach(function(link){link.remove();});
+  });
+}
+apexRemoveDuplicateSignupLinks();
+new MutationObserver(apexRemoveDuplicateSignupLinks).observe(document.body,{childList:true,subtree:true});
